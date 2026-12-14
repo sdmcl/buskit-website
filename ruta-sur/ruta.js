@@ -95,13 +95,18 @@
       document.getElementById(step.getAttribute('aria-controls')).hidden = !selected;
     });
     map.dataset.stage = index;
-    get('.map-status').textContent = states[index] || 'Trayecto';
+    const point = Number(get('#position').value);
+    const location = ['En origen', 'En ruta', 'Puerto Varas', 'En ruta', 'En destino'];
+    if (index === 1) map.dataset.point = point;
+    else delete map.dataset.point;
+    get('.map-status').textContent = index === 1 ? location[point] : states[index] || 'Trayecto';
     get('.vehicle').hidden = index === -1;
   }
   steps.forEach((step, i) => step.addEventListener('click', () => {
     showStage(step.getAttribute('aria-expanded') === 'true' ? -1 : i);
   }));
   showStage(1);
+  get('#position').addEventListener('gpschange', () => showStage(1));
 
   // Las anclas de la portada original abren el panel correspondiente, incluso con file://.
   const tabs = all('[role=tab]');

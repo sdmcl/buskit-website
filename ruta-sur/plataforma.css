@@ -118,8 +118,10 @@
   box-shadow: 0 0 0 1.5cqw #39eed442,0 0 0 3.2cqw #39eed41f,0 0 3cqw #003a44;
 }
 .vehicle .icon { width: 58%; height: 58%; }
-.map[data-stage="0"] .vehicle { left: 37.5%; top: 18.33%; }
-.map[data-stage="2"] .vehicle { left: 56.25%; top: 82.67%; }
+.map[data-stage="0"] .vehicle, .map[data-point="0"] .vehicle { left: 37.5%; top: 18.33%; }
+.map[data-point="2"] .vehicle { left: 52.08%; top: 68.33%; }
+.map[data-point="3"] .vehicle { left: 53.33%; top: 75%; }
+.map[data-stage="2"] .vehicle, .map[data-point="4"] .vehicle { left: 56.25%; top: 82.67%; }
 @supports (offset-path: shape(from 0% 0%, line to 100% 100%)) {
   /* Posiciones de la carretera normalizadas al tamaño del mapa. */
   .map[data-stage] .vehicle {
@@ -134,8 +136,10 @@
     offset-distance: 41.5%;
     transition: offset-distance .75s ease;
   }
-  .map[data-stage="0"] .vehicle { offset-distance: 0%; }
-  .map[data-stage="2"] .vehicle { offset-distance: 100%; }
+  .map[data-stage="0"] .vehicle, .map[data-point="0"] .vehicle { offset-distance: 0%; }
+  .map[data-point="2"] .vehicle { offset-distance: 78.5%; }
+  .map[data-point="3"] .vehicle { offset-distance: 88%; }
+  .map[data-stage="2"] .vehicle, .map[data-point="4"] .vehicle { offset-distance: 100%; }
 }
 
 /* Sistemas */
@@ -229,22 +233,6 @@
 .seat strong { display: block; font-size: clamp(2rem,4.4vw,5rem); letter-spacing: -.07em; font-weight: 620; line-height: 1; }
 .boleto-code { width: 100%; margin-bottom: .5rem; border: 2px solid white; }
 .seat span:last-child { font-size: clamp(.62rem,.82vw,1rem); overflow-wrap: anywhere; }
-.boleto__acciones { display: flex; justify-content: center; color: white; margin-top: 1.4rem; }
-.boleto__imprimir {
-  display: flex;
-  align-items: center;
-  gap: .6rem;
-  padding: .75rem 1.3rem;
-  background: #052433cc;
-  backdrop-filter: var(--blur);
-  border: 1px solid #ffffff54;
-  border-radius: 999px;
-  font-weight: 550;
-  font-size: .95rem;
-}
-.boleto__imprimir:hover { color: var(--mint); }
-.boleto__imprimir .icon { width: 1.1rem; }
-.boleto__aviso:not(:empty) { background: var(--sea); padding: .5rem; }
 
 /* Integraciones, empresa y consultas */
 .channels, .contact, footer { background: var(--sea); color: white; }
@@ -375,22 +363,4 @@ footer a .icon { transform: rotate(180deg); }
   .ticket { width: 92%; }
   .map .city, .map .lake { font-size: .6rem; }
   .map-status, .map figcaption { font-size: .68rem; }
-}
-@media print {
-  @page { margin: 12mm; }
-  .masthead, .skip, .actions, .locator-layer, .scene-controls, .toggle, .boleto__acciones, .tour { display: none !important; }
-  .imprimir-boleto > :not(main), .imprimir-boleto main > :not(#services),
-  .imprimir-boleto #services .wrap > :not(#pasajes), .imprimir-boleto .panel-copy { display: none !important; }
-  .imprimir-boleto :is(#services,.wrap,.panel,.visual,.ticket) {
-    display: block;
-    padding: 0;
-    min-height: 0;
-    margin: auto;
-    max-width: 100%;
-    width: 166mm;
-    background: white;
-    border-radius: 0;
-  }
-  .imprimir-boleto .paper { mask: none; border: 1px solid var(--ink); break-inside: avoid; overflow: hidden; }
-  .imprimir-boleto .seat { background: white; }
 }

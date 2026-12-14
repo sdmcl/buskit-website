@@ -193,6 +193,10 @@
     layer = prepare(Number(hero.dataset.photo || 0));
     canvas.width = Number(layer.image.getAttribute('width'));
     canvas.height = Number(layer.image.getAttribute('height'));
+    // La misma silueta delimita la zona táctil en cada paisaje.
+    const target = hero.querySelector('.coach-link svg');
+    target.setAttribute('viewBox', '0 0 ' + canvas.width + ' ' + canvas.height);
+    target.querySelector('path').setAttribute('d', layer.body);
     elapsed = paused ? 5000 : 0;
     draw();
     sync();

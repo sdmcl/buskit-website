@@ -10,9 +10,11 @@
   <link rel="preload" href="assets/los-lagos.webp" as="image">
   <link rel="stylesheet" href="ruta.css">
   <link rel="stylesheet" href="plataforma.css">
+  <link rel="stylesheet" href="ingenieria.css">
+  <script src="carroceria.js" defer></script>
+  <script src="ingenieria.js" defer></script>
   <script src="ruta.js" defer></script>
   <script src="particulas.js" defer></script>
-  <script src="../boleto.js" defer></script>
   <script src="../contacto.js" defer></script>
 </head>
 <body id="home">
@@ -36,8 +38,11 @@
     <symbol id="i-pos" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8.5 6h7v4h-7zm0 8h.25m3.25 0h.25m3.25 0h.25M8.5 18h.25M12 18h3.5"/></symbol>
     <symbol id="i-company" viewBox="0 0 24 24"><path d="M4 21V3h11v18M2 21h20m-7-11h5v11M8 7h3m-3 4h3m-3 4h3"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7Zm0 0v6h5M8 12h7m-7 5h5"/></symbol>
-    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6Zm11-3h1"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.6 9A9 9 0 1 1 4 16"/></symbol>
+    <symbol id="i-profile" viewBox="0 0 24 24"><path d="M2 17V9l1-3h17a2 2 0 0 1 2 2v9h-2m-4 0H8m-4 0H2M3 12h19M8 6v6m7-6v6"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
+    <symbol id="i-inside" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m0-3h18M8 8h8m-8 8h8"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
   </svg>
   <a class="skip" href="#contenido">Saltar al contenido</a>
   <header class="masthead">
@@ -54,6 +59,7 @@
             <a href="#convenios"><svg class="icon" aria-hidden="true"><use href="#i-company"/></svg>Convenios</a>
           </div>
         </details>
+        <a href="#ingenieria">Bus interactivo</a>
         <a href="#seguimiento">Control de flota</a>
         <a href="#integraciones">Integraciones</a>
         <a href="#about">Empresa</a>
@@ -107,8 +113,11 @@
         </div>
       </div>
       <div class="locator-layer">
-        <a class="locator" href="#seguimiento" aria-label="Conocer el seguimiento GPS">
-          <svg class="icon" aria-hidden="true"><use href="#i-gps"/></svg> Seguimiento GPS<span></span>
+        <a class="coach-link" href="#ingenieria" tabindex="-1" aria-hidden="true">
+          <svg preserveAspectRatio="none"><path/></svg>
+        </a>
+        <a class="locator" href="#ingenieria">
+          <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Explorar el bus<span></span>
         </a>
       </div>
     </section>
@@ -129,6 +138,99 @@
           <img src="../tpl-cargo-logo.png" alt="TPL Cargo">
           <img src="../buses-bus-sur-cargo-logo.png" alt="Bus-Sur Cargo">
           <img src="../ferreteria-dimasur-logo.png" alt="Ferretería Dimasur">
+        </div>
+      </div>
+    </section>
+
+    <section class="lab" id="ingenieria" aria-labelledby="lab-title">
+      <div class="wrap">
+        <div class="lab-head">
+          <div>
+            <h2 id="lab-title">El software detrás del viaje.</h2>
+            <p>Elige un piso, el GPS o la bodega y prueba cómo funciona cada sistema.</p>
+          </div>
+          <div class="lab-tools">
+            <span>Datos de ejemplo</span>
+            <button type="button" class="restore"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reiniciar</button>
+          </div>
+        </div>
+        <div class="workbench">
+          <div class="model">
+            <div class="drawing">
+              <svg class="coach" viewBox="0 -120 1120 610" role="img" aria-label="Bus BUSKIT de dos pisos con cabina, salones de pasajeros y bodega."></svg>
+              <div class="probes" role="group" aria-label="Selecciona una zona del bus">
+                <button type="button" data-area="gps" aria-controls="lab-location"><svg class="icon" aria-hidden="true"><use href="#i-gps"/></svg>GPS</button>
+                <button type="button" data-area="upper" aria-controls="lab-seats"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>Piso 2</button>
+                <button type="button" data-area="lower" aria-controls="lab-seats"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>Piso 1</button>
+                <button type="button" data-area="cargo" aria-controls="lab-cargo"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Bodega</button>
+              </div>
+            </div>
+            <div class="view-pick" role="group" aria-label="Vista del bus">
+              <button type="button" data-view="exterior"><svg class="icon" aria-hidden="true"><use href="#i-profile"/></svg>Exterior</button>
+              <button type="button" data-view="interior"><svg class="icon" aria-hidden="true"><use href="#i-inside"/></svg>Interior</button>
+              <button type="button" data-view="layers"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Por capas</button>
+            </div>
+          </div>
+
+          <div class="reading">
+            <div id="lab-seats">
+              <p class="reading-title"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg><span id="cab-label"></span></p>
+              <div class="instrument">
+                <h3 id="seat-title" aria-live="polite"></h3>
+                <button type="button" class="circle" aria-label="Asiento anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                <button type="button" class="circle" aria-label="Asiento siguiente"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+              </div>
+              <label class="leg-option">
+                <select id="leg" aria-label="Tramo del pasaje">
+                  <option value="1">Osorno → Puerto Varas</option>
+                  <option value="2" selected>Puerto Varas → Puerto Montt</option>
+                  <option value="3">Osorno → Puerto Montt</option>
+                </select><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg>
+              </label>
+              <div class="segments" aria-hidden="true">
+                <i></i><i></i>
+                <span>Osorno</span><span>Puerto Varas</span><span>Puerto Montt</span>
+              </div>
+              <div role="status" aria-atomic="true">
+                <strong class="seat-state"></strong>
+                <p class="explain" id="seat-hint"></p>
+              </div>
+              <button class="lab-action" type="button"><span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+            </div>
+
+            <div id="lab-location" hidden>
+              <p class="reading-title"><svg class="icon" aria-hidden="true"><use href="#i-gps"/></svg>Seguimiento GPS</p>
+              <div class="instrument">
+                <h3 id="gps-title" aria-live="polite"></h3>
+                <button type="button" class="circle" aria-label="Punto GPS anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+                <button type="button" class="circle" aria-label="Punto GPS siguiente"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+              </div>
+              <div class="telemetry">
+                <svg viewBox="0 0 340 80" aria-hidden="true">
+                  <path class="ticks" d="M0 12H340M0 40H340M0 68H340"/>
+                  <path class="speed" d="M8 68L89 11L170 68L251 16L332 68"/>
+                  <circle r="5"/>
+                </svg>
+                <output id="speed"></output>
+              </div>
+              <input type="range" id="position" min="0" max="4" value="1" aria-label="Punto del recorrido GPS">
+              <p id="gps-hint" class="explain"></p>
+              <a class="lab-action" href="#seguimiento">Ver en el mapa <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+            </div>
+
+            <div id="lab-cargo" hidden>
+              <p class="reading-title"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Trazabilidad de encomiendas</p>
+              <h3>Envío 024</h3>
+              <ol class="custody">
+                <li>Ingreso en Osorno</li>
+                <li>Carga en bodega</li>
+                <li>Recepción en Puerto Montt</li>
+                <li>Retiro en agencia</li>
+              </ol>
+              <p class="explain" id="cargo-hint" role="status"></p>
+              <button class="lab-action" type="button"><span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -184,12 +286,13 @@
             <ul>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Consulta tarifas y asientos por piso y salón.</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Vende el mismo asiento en tramos sucesivos.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><a class="odoo" href="#transbank">Cobra con la integración nativa de Transbank <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Revisa el cierre de caja por medio de pago.</li>
             </ul>
             <a class="text-link" href="#contact" data-consulta="pasajes">Consultar por pasajes <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
           </div>
           <div class="visual">
-            <figure class="ticket boleto" aria-label="Pasaje de Puerto Montt a Santiago con escala en Temuco">
+            <figure class="ticket" aria-label="Pasaje de Puerto Montt a Santiago con escala en Temuco">
               <div class="paper">
                 <div class="stub">
                   <img width="1916" height="460" src="../assets/buskit-logo.svg" alt="BUSKIT">
@@ -209,10 +312,6 @@
                   <span><img class="boleto-code" src="../assets/folio-09.svg" alt="" width="338" height="76">BK-0830-09</span>
                 </div>
               </div>
-              <figcaption class="boleto__acciones" hidden>
-                <button class="boleto__imprimir" type="button"><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg>Imprimir pasaje</button>
-                <span class="boleto__aviso" role="status"></span>
-              </figcaption>
             </figure>
           </div>
         </article>
@@ -264,10 +363,84 @@
       </div>
     </section>
 
-    <section class="channels section" id="integraciones" aria-labelledby="channels-title">
-      <div class="wrap duo">
+    <section class="channels section" id="integraciones" aria-label="Integraciones">
+      <div class="wrap duo payment" id="transbank">
         <div>
-          <h2 id="channels-title">Venta en línea</h2>
+          <h2 id="channels-title">Integración nativa con Transbank</h2>
+          <p class="body-lead">Los sistemas de BUSKIT se conectan directamente con Transbank. En boletería, el equipo inicia el cobro desde la venta y recibe la respuesta del terminal en la misma pantalla.</p>
+          <button class="play-payment pill" type="button"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Ver flujo de pago</span></button>
+        </div>
+        <figure class="payment-path" data-phase="0">
+          <div class="network" aria-hidden="true">
+            <svg viewBox="0 0 640 340">
+              <defs>
+                <radialGradient id="halo">
+                  <stop stop-color="#079caa" stop-opacity=".34"/>
+                  <stop offset="1" stop-color="#049694" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="case" x2=".9" y2="1">
+                  <stop stop-color="#5c8198"/><stop offset=".28" stop-color="#25405a"/>
+                  <stop offset=".58" stop-color="#183044"/><stop offset="1" stop-color="#335778"/>
+                </linearGradient>
+                <linearGradient id="payment-screen" x2=".35" y2="1">
+                  <stop stop-color="#fbffff"/><stop offset="1" stop-color="#c7e2ec"/>
+                </linearGradient>
+                <path id="wire" d="M140 165H211C262 165 254 80 315 80H482"/>
+                <path id="answer" d="M482 254H317C254 254 264 165 211 165H140"/>
+                <rect id="key" width="38" height="18" rx="5"/>
+                <g id="row" fill="#455f75" stroke="#5a788e">
+                  <use href="#key"/><use href="#key" x="46"/><use href="#key" x="92"/>
+                </g>
+                <g id="payment-waves" stroke-linecap="round" stroke-width="3" fill="none">
+                  <path d="M-16 -5q3 5 0 10m7-14q5 9 0 18m7-22q8 13 0 26m8-30q10 17 0 34"/>
+                </g>
+              </defs>
+              <ellipse cx="395" cy="169" rx="258" ry="168" fill="url(#halo)"/>
+              <g fill="none" stroke="#4a9eaa" stroke-width="2">
+                <use href="#wire"/><use href="#answer"/>
+                <g stroke-opacity=".34">
+                  <use href="#wire" y="9"/><use href="#wire" y="-9"/>
+                  <use href="#answer" y="9"/><use href="#answer" y="-9"/>
+                </g>
+                <path d="M140 165H478" stroke-dasharray="3 9" opacity=".65"/>
+              </g>
+              <g fill="none" stroke="#50e9d9" stroke-linecap="round" stroke-width="5">
+                <use href="#wire" class="request"/><use href="#answer" class="answer"/>
+              </g>
+              <g transform="translate(25 112)">
+                <rect width="192" height="106" rx="21" fill="#14394b" stroke="#458093"/>
+                <image href="assets/marca.svg" x="27" y="36" width="138" height="34"/>
+                <circle cx="192" cy="53" r="12" fill="#50e9d9" opacity=".2"/>
+                <circle cx="192" cy="53" r="5" fill="#50e9d9"/>
+              </g>
+              <g font-size="17" font-weight="560" fill="#c1dce5" text-anchor="middle">
+                <text x="351" y="55">Cobro</text>
+                <text x="350" y="291">Respuesta</text>
+              </g>
+              <g transform="rotate(8 514 167) translate(428 17)">
+                <rect x="-7" y="9" width="176" height="299" rx="29" fill="#020e18" stroke="#315871" stroke-width="2"/>
+                <rect width="176" height="301" rx="27" fill="url(#case)" stroke="#8daebb" stroke-width="1.4"/>
+                <rect x="6" y="5" width="164" height="289" rx="23" fill="#102337"/>
+                <path d="M30 20H146" stroke="#607f92" stroke-width="4" stroke-linecap="round"/>
+                <rect x="19" y="37" width="138" height="108" rx="8" fill="url(#payment-screen)"/>
+                <text x="88" y="67" font-size="20" letter-spacing="-.9" text-anchor="middle" font-weight="780" fill="#152848">Transbank</text>
+                <use href="#payment-waves" class="waves-pay" transform="translate(91 107)" stroke="#01756c"/>
+                <g class="pay-check" transform="translate(88 107)">
+                  <circle r="22" fill="#00776e"/><path d="m-10 0 7 7 14-15" stroke="white" fill="none" stroke-width="4"/>
+                </g>
+                <use href="#row" x="23" y="163"/><use href="#row" x="23" y="188"/><use href="#row" x="23" y="213"/>
+                <use href="#key" x="23" y="238" fill="#cf6573"/><use href="#key" x="69" y="238" fill="#ecb663"/>
+                <use href="#key" x="115" y="238" fill="#26bb9c"/>
+                <path d="M47 275H129" stroke="#04121d" stroke-width="5" stroke-linecap="round"/>
+              </g>
+            </svg>
+          </div>
+          <figcaption role="status">Ejemplo de pago con tarjeta en agencia</figcaption>
+        </figure>
+      </div>
+      <div class="wrap duo online">
+        <div>
+          <h2>Venta en línea</h2>
           <p class="body-lead">Las integraciones de BUSKIT con recorrido.cl y kupos.cl permiten que tus pasajeros compren pasajes en ambos portales.</p>
         </div>
         <div class="portals">
