@@ -63,6 +63,7 @@
     const button = document.createElement('button');
     button.type = 'button';
     button.append(get('.place .icon').cloneNode(true), name);
+    if (scene.dataset.detail) button.title = scene.dataset.detail;
     button.addEventListener('click', () => showPhoto(index));
     cities.appendChild(button);
     cityPicker.add(new Option(name, String(index)));
@@ -85,6 +86,7 @@
     destinations.forEach((button, i) => button.setAttribute('aria-pressed', i === photo));
     get('.place span').textContent = current.dataset.city;
     cityPicker.value = String(photo);
+    cityPicker.title = current.dataset.detail || current.dataset.city;
   }
   showPhoto(0);
   cityPicker.addEventListener('change', () => showPhoto(cityPicker.selectedIndex));
@@ -116,6 +118,7 @@
   const steps = all('.steps button');
   const map = get('.map');
   const states = ['En origen', 'En ruta', 'En destino'];
+  let point = 1;
   function showStage(index) {
     steps.forEach((step, i) => {
       const selected = index === i;
@@ -123,7 +126,6 @@
       document.getElementById(step.getAttribute('aria-controls')).hidden = !selected;
     });
     map.dataset.stage = index;
-    const point = Number(get('#position').value);
     const location = ['En origen', 'En ruta', 'Temuco', 'En ruta', 'En destino'];
     if (index === 1) map.dataset.point = point;
     else delete map.dataset.point;
@@ -134,7 +136,10 @@
     showStage(step.getAttribute('aria-expanded') === 'true' ? -1 : i);
   }));
   showStage(1);
-  get('#position').addEventListener('gpschange', () => showStage(1));
+  get('#ingenieria').addEventListener('gpschange', event => {
+    point = event.detail;
+    if (map.dataset.stage === '1') showStage(1);
+  });
 
   // Las anclas de la portada original abren el panel correspondiente, incluso con file://.
   const tabs = all('[role=tab]');
@@ -164,7 +169,15 @@
     });
   });
 
+  // Enlaces directos a cada paisaje (por ejemplo, index.html#chiloe).
+  const landscapes = scenes.map(scene => '#' + scene.dataset.city.toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll(' ', '-'));
   function openSection(hash) {
+    const landscape = landscapes.indexOf(hash);
+    if (landscape !== -1) {
+      showPhoto(landscape);
+      hash = '#operacion';
+    }
     const product = panels.findIndex(panel => '#' + panel.id === hash);
     if (product !== -1) selectTab(product);
     const stage = ['#programacion', '#seguimiento', '#planillas'].indexOf(hash);

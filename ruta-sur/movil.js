@@ -10,7 +10,6 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
   const book = get('#book');
   const cargo = get('#mobile-cargo');
   const capture = get('#capture');
-  const photo = document.querySelector('#lab-cargo .attached-photo');
   const fullTrip = 3;
   let choice, photoStep;
 
@@ -109,7 +108,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
       announce('Compra deshecha. El asiento vuelve a estar libre.');
     } else if (choice && !occupied(choice)) {
       sales.push({ seat: choice, leg: fullTrip, mobile: true });
-      announce('Compra simulada. Asiento ' + format(choice) + ' ocupado en el bus interactivo.');
+      announce('Compra simulada. El asiento ' + format(choice) + ' queda ocupado en ambos tramos.');
     }
     refreshSeats();
     mobile.dispatchEvent(new Event('availabilitychange'));
@@ -126,7 +125,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
     cargo.dataset.step = step;
     get('.photo-hint').textContent = instructions[step][0];
     capture.textContent = instructions[step][1];
-    photo.hidden = get('#mobile-cargo a').hidden = step !== 2;
+    get('#mobile-cargo a').hidden = step !== 2;
   }
   capture.addEventListener('click', () => {
     showPhoto((photoStep + 1) % instructions.length);
@@ -142,5 +141,6 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
     showPhoto(0);
     status.textContent = '';
   }
-  return { refreshSeats, reset };
+  reset();
+  return { hasPhoto: () => photoStep === 2 };
 }

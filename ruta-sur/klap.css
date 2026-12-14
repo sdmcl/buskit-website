@@ -1,0 +1,243 @@
+/* La N96 está construida en un espacio de 100 × 226 unidades. Una unidad es 1em. */
+.klap-show {
+  --cycle: 11s;
+  grid-area: 1 / 1;
+  background: linear-gradient(112deg,#f4f9fa 12%,#e6f4f3 64%,#ceeeed);
+  width: 100%;
+  aspect-ratio: 1.15;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: clamp(1.4rem,2vw,2.5rem);
+}
+.n96-wave {
+  position: absolute;
+  width: 145%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+.n96-wave > use {
+  stroke-dasharray: 46 1800;
+  stroke-dashoffset: -1210;
+  animation: n96-sync var(--cycle) infinite;
+}
+@keyframes n96-sync {
+  0%,44% { stroke-dashoffset: 0; }
+  58%,100% { stroke-dashoffset: -1210; }
+}
+.klap-show::after {
+  content: "";
+  position: absolute;
+  inset: 90% 18% 0;
+  background: radial-gradient(ellipse,#0a53554a,#0b676b15 44%,transparent 71%);
+  z-index: -1;
+}
+.n96 {
+  font-size: .315cqw;
+  width: 100em;
+  height: 226em;
+  position: absolute;
+  left: calc(50% - 52em);
+  top: calc(50% - 111em);
+  transform-style: preserve-3d;
+  color: #112a44;
+  transform: perspective(560em) rotateZ(8deg) rotateX(-19deg) rotateY(-29deg);
+  animation: n96-motion var(--cycle) ease-in-out infinite;
+}
+.n96 > *, .n96-face > * { position: absolute; }
+.n96 svg { display: block; width: 100%; }
+.n96-side {
+  width: 74em;
+  height: 100%;
+  left: 99.5em;
+  transform-origin: left center;
+  transform: rotateY(90deg);
+}
+.n96-side svg:last-child {
+  --k: white;
+  width: 33em;
+  color: #f3fff9;
+  position: absolute;
+  left: 28em;
+  top: 27em;
+}
+.n96-top {
+  top: 0;
+  left: 6em;
+  width: 93.6em;
+  height: 53em;
+  border-radius: 2em 3em 5em 7em;
+  background: linear-gradient(#0c3047 10%,#e8fffc 11%,#15c2a3 13%,#44e4c0 35%,#1fd1b0 88%,#0eb99c 99%);
+  transform-origin: top;
+  transform: rotateX(-90deg);
+}
+.n96-top svg { width: 40%; margin: 9em auto 0; transform: scaleY(-1); }
+.n96-rim {
+  inset: 0;
+  border-radius: 8em;
+  background: linear-gradient(155deg,#f8ffff,#d5dbde 35%,#9da7ac);
+  transform: translateZ(-5em);
+  box-shadow: 0 0 0 .3em #fcffff, .6em .3em .4em #f6fafc, 7em 10em 16em -5em #06384666;
+}
+.n96-face {
+  inset: 0;
+  border-radius: 8em;
+  background: linear-gradient(127deg,#fcfdfb 11%,#bbc2c5 29%,#ebecea 52%,#f1f3f2 84%,#b3b8bc);
+  box-shadow: inset .65em .8em .8em #fff, inset -.9em -1em .86em #848d94, inset -.45em .1em .3em #e7f3ff;
+}
+.n96-printer {
+  left: 1em;
+  right: 1em;
+  top: .25em;
+  height: 26em;
+  border-radius: 7.5em 7.5em 1.5em 1.5em;
+  background: linear-gradient(#08263b,#16334b 4em,#fefefe 4.4em,#e7e6e0 9em,#d8d8d6);
+  box-shadow: inset 0 -.5em .7em #b6b9b8, 0 .42em .25em #71787791;
+}
+.n96-printer::before {
+  content: "";
+  position: absolute;
+  inset: 1.3em 10em auto;
+  height: 2.1em;
+  background: #020e19;
+  box-shadow: 0 .4em .6em #abcddd66;
+  border-radius: 1em;
+}
+.n96-printer svg { width: 30%; margin: 9.2em auto 0; }
+.n96-display {
+  background: #fff;
+  inset: 30em 5em 7em;
+  overflow: hidden;
+  border-radius: 5em;
+  box-shadow: 0 -.75em 1em #646970, 0 .8em 1em #fff, 0 0 0 1.4em #bfc4c4;
+}
+.n96-sales {
+  font-size: 5.38em;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.n96-sales .phone-top { border-radius: 0; }
+.n96-sales .travel-heading {
+  min-height: 10em;
+  background-image: linear-gradient(0deg,#021626fa,#04132205 80%),url(assets/los-lagos.webp);
+}
+.n96-sales .travel-heading .icon { width: 1.1em; height: 1.1em; }
+.n96-sales .phone-action, .n96-place { display: grid; place-items: center; }
+.n96-place:nth-child(9) { animation: n96-pick var(--cycle) infinite; }
+.n96-sales .phone-action { animation: n96-charge var(--cycle) infinite; }
+@keyframes n96-charge {
+  0%,35%,43%,100% { transform: scale(1); background: var(--sea); }
+  38%,41% { transform: scale(.97); background: var(--teal); }
+}
+.n96-display::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 33%, #f8fffc44 46%, #fff2 55%, transparent 56%) 90% center / 400% 100%;
+  animation: n96-glass var(--cycle) infinite;
+}
+.n96-lens {
+  top: 27.6em;
+  left: 45em;
+  width: 10em;
+  height: 6em;
+  background: radial-gradient(circle at 50% 34%, #667898 .42em, #102435 .7em 1.5em, #bfc4c4 1.68em);
+  border-radius: 0 0 5em 5em;
+}
+.n96-done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background: #fafdfd;
+  opacity: 0;
+  animation: n96-complete var(--cycle) infinite;
+}
+.n96-done svg:first-child { width: 38%; }
+.n96-done svg:nth-child(2) { width: 42%; margin-block: 15em 8em; }
+.n96-done b { font-size: 9em; letter-spacing: -.05em; }
+.n96-done strong { font-size: 13em; color: #016755; letter-spacing: -.045em; margin-block: .1em .7em; }
+.n96-done span { font-size: 6.6em; font-weight: 600; }
+.n96-done small { font-size: 5.8em; margin-top: 2em; color: #406174; }
+.n96-roll {
+  width: 76em;
+  left: 12em;
+  top: 2.55em;
+  transform-style: preserve-3d;
+  transform: translateZ(.4em);
+}
+.n96-roll span {
+  position: absolute;
+  width: 100%;
+  height: 9.22em;
+  bottom: 0;
+  overflow: hidden;
+  transform-origin: center bottom;
+}
+.n96-roll span::before {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 90em;
+  top: var(--feed);
+  background: linear-gradient(180deg, #34454533,transparent 33%,transparent 80%,#84909828), url("assets/klap-boleto.svg") center / 100% 100%;
+  transform: translateY(101%);
+  animation: n96-feed var(--cycle) infinite;
+}
+@keyframes n96-motion {
+  0%,100% { transform: perspective(560em) translate3d(-4em,0,0) rotateZ(7deg) rotateX(-20deg) rotateY(-31deg); }
+  29% { transform: perspective(560em) translate3d(1em,-1em,45em) rotateZ(-3deg) rotateX(-12deg) rotateY(-14deg); }
+  47% { transform: perspective(560em) translate3d(2em,1em,25em) rotateZ(-5deg) rotateX(-13deg) rotateY(-18deg); }
+  63% { transform: perspective(560em) translate3d(-2em,31em,-205em) rotateZ(5deg) rotateX(-15deg) rotateY(-31deg); }
+  83% { transform: perspective(560em) translate3d(1em,35em,-181em) rotateZ(10deg) rotateX(-12deg) rotateY(-22deg); }
+}
+@keyframes n96-glass {
+  0%,53%,100% { background-position: 93% center; }
+  28%,80% { background-position: 9% center; }
+}
+@keyframes n96-pick {
+  0%,19%,92%,100% {
+    transform: scale(1);
+    background: #e7faf6;
+    border-color: #86c3bd;
+    color: #025f59;
+  }
+  22% { transform: scale(1.14); box-shadow: 0 0 0 .25em #0dcdb845; }
+  25%,87% {
+    transform: scale(1);
+    background: #006e69;
+    border-color: #00625a;
+    box-shadow: inset 0 -.22em #004d4a;
+    color: white;
+  }
+}
+@keyframes n96-complete {
+  0%,42%,96%,100% { opacity: 0; transform: translateY(10%); }
+  46%,92% { opacity: 1; transform: none; }
+}
+@keyframes n96-feed {
+  0%,56%,94%,100% { transform: translateY(101%); opacity: 1; }
+  70%,84% { transform: translateY(0%); opacity: 1; }
+  89%,93% { transform: translateY(-10%); opacity: 0; }
+}
+.klap-show:not(.playing) .n96-wave > use,
+.klap-show:not(.playing) .n96,
+.klap-show:not(.playing) .n96 *,
+.klap-show:not(.playing) .n96 *::before,
+.klap-show:not(.playing) .n96 *::after { animation-play-state: paused; }
+@media (max-width: 56rem) {
+  .klap-show { grid-area: auto; max-width: 40rem; justify-self: center; }
+}
+@media (max-width: 36rem) {
+  .klap-show { aspect-ratio: .9; }
+  .n96 { font-size: .406cqw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .klap-show .n96-place:nth-child(9) { background: #006e69; color: white; box-shadow: inset 0 -.22em #004d4a; }
+  .n96-wave > use, .klap-show .n96, .klap-show .n96 *, .klap-show .n96 *::after, .klap-show .n96 *::before { animation: none; }
+}

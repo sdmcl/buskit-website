@@ -46,7 +46,19 @@
     }
   };
 
+  // Cada atractivo comparte el reloj de la carretera y se detiene junto con el bus.
+  function invalidate() {
+    trailTime = -Infinity;
+    draw();
+  }
+  const effects = {
+    Santiago: createCableCar(backdrop),
+    'Chiloé': createChiloe(backdrop),
+    ...createSouthernEffects(backdrop, invalidate),
+    'Puerto Natales': createNatales(backdrop, invalidate)
+  };
   const layers = Array.from(hero.querySelectorAll('.scene'), scene => ({
+    effect: effects[scene.dataset.city],
     ...profiles[scene.dataset.lens],
     night: scene.hasAttribute('data-stars'),
     image: scene.querySelector('.finish'),
@@ -218,10 +230,12 @@
     const right = (hero.clientWidth - margin - bounds.left) * px;
     const [nose] = layer.nose;
     const [front, rear] = layer.beam;
-    const maxScale = Math.min(1 / .9, (right - left) / (rear - front));
-    const far = Math.min(layer.travel[0], right - nose - (rear - nose) * maxScale * .9 / 1.38);
+    const lane = layer.effect === effects['Puerto Natales'] ? Math.min(1600, right - 136) : right;
+    const maxScale = Math.min(1 / .9, (lane - left) / (rear - front));
+    const far = Math.min(layer.travel[0], lane - nose - (rear - nose) * maxScale * .9 / 1.38);
     const end = Math.max(-layer.travel[1], left - nose + (nose - front) * maxScale);
-    framing = { maxScale, far, end, sx: bounds.width / canvas.width, sy: bounds.height / canvas.height };
+    const pin = locator.offsetWidth / 2;
+    framing = { left, right, maxScale, far, end, pin, sx: bounds.width / canvas.width, sy: bounds.height / canvas.height };
     trailTime = -Infinity;
   }
 
@@ -397,6 +411,12 @@
     if (layer.night) nightSky(time);
     traceRoad(layer.hills, time, true);
     traceRoad(mobile.matches ? layer.small : layer.asphalt, time, false);
+    if (layer.effect) {
+      backdrop.save();
+      backdrop.globalAlpha = 1;
+      layer.effect(time, framing);
+      backdrop.restore();
+    }
   }
 
   function draw() {
@@ -433,7 +453,9 @@
 
     // La zona pulsable y el indicador del techo usan la misma proyección.
     outline.setAttribute('transform', 'matrix(' + [scale, 0, 0, scale, x, lift].join(' ') + ')');
-    const pinX = (x + layer.roof[0] * scale) * framing.sx;
+    // En el canal el marcador sigue la parte trasera para despejar la vista del agua.
+    const roofX = layer.roof[0] + (layer.effect === effects['Chiloé'] ? 114 : 0);
+    const pinX = Math.min((x + roofX * scale) * framing.sx, framing.right * framing.sx - framing.pin);
     const pinY = (lift + layer.roof[1] * scale) * framing.sy;
     locator.classList.toggle('assembling', split > .48);
     locator.style.transform = 'translate3d(' + pinX + 'px,' + pinY + 'px,0) translate(-50%, -100%)';
@@ -524,8 +546,8 @@
   });
   new MutationObserver(changePhoto).observe(hero, { attributes: true, attributeFilter: ['data-photo'] });
   new MutationObserver(sync).observe(tour, { attributes: true, attributeFilter: ['open'] });
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  new IntersectionObserver(entries => {
+    visible = entries.at(-1).isIntersecting;
     if (!visible) interrupt();
     sync();
   }).observe(hero);

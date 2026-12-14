@@ -244,7 +244,7 @@ h1 span { color: var(--mint); }
 .counter i::before {
   content: "";
   display: block;
-  width: calc(100% / var(--total, 5));
+  width: calc(100% / var(--total, 6));
   background: var(--mint);
   height: 100%;
   transform: translateX(calc(var(--index, 0) * 100%));
@@ -254,7 +254,7 @@ h1 span { color: var(--mint); }
   display: flex;
   align-items: center;
   margin-left: auto;
-  gap: clamp(2.05rem, 3.25vw, 4.2rem);
+  gap: clamp(1.65rem, 2.7vw, 3.8rem);
 }
 .destinations button {
   position: relative;
@@ -515,8 +515,8 @@ html:has(dialog[open]) { overflow: hidden; }
       linear-gradient(0deg, rgb(2 20 29 / .92), transparent 20%),
       linear-gradient(0deg, transparent calc(var(--photo-height) * var(--horizon, .66)), var(--sea) var(--photo-height));
   }
-  /* Deja a la vista las tres torres por encima del indicador del bus. */
-  .hero:has(.scene.current[data-city="Puerto Natales"]) {
+  /* Mantiene el cielo despejado sobre el indicador del bus. */
+  .hero:not(.starry) {
     --horizon: .84;
     --roof-gap: .65rem;
   }
@@ -547,6 +547,11 @@ html:has(dialog[open]) { overflow: hidden; }
   .story-actions .pill { padding-inline: 1rem; font-size: .9rem; min-height: 2.8rem; gap: .5rem; }
   .frame { object-position: 66% center; }
   .frame[src*="encomiendas-buskit"] { object-position: 34% center; }
+}
+.hero:has(.scene.current[data-city="Chiloé"]) .locator { --stem: clamp(.55rem, 1.5vw, 1.6rem); }
+.hero:has(.scene.current[data-city="Puerto Natales"]) { --align: 94%; }
+@media (min-width: 46.01rem) and (max-width: 56rem) {
+  .hero:has(.scene.current[data-city="Puerto Natales"]) { --align: 81%; }
 }
 @media (max-width: 25rem) {
   .brand { width: 6.45rem; }

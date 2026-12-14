@@ -1,0 +1,113 @@
+/* Trayectoria. El bus queda por detrás de las letras metálicas. */
+.milestone.journey {
+  --journey-motion: paused;
+  container-type: inline-size;
+  isolation: isolate;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  width: 100%;
+  min-height: 0;
+  aspect-ratio: 1.15;
+  background: #041825;
+}
+.milestone.journey-moving { --journey-motion: running; }
+.milestone.journey > img {
+  width: 106%;
+  max-width: none;
+  height: 82%;
+  top: -14%;
+  left: -3%;
+  object-position: 50% 34%;
+  mask-image: linear-gradient(#000 65%, transparent);
+  z-index: -2;
+  animation: journey-pan 12s ease-in-out infinite var(--journey-motion);
+}
+@keyframes journey-pan {
+  0%, 100% { transform: scale(1) translateX(-1%); }
+  50% { transform: scale(1.045) translateX(1%); }
+}
+.milestone.journey::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 58% 23% at 50% 66%, #00797e57, transparent),
+    linear-gradient(180deg, #05182615, #0415231c 21%, #031322ca 50%, #041825 75%);
+}
+.milestone.journey > p {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  padding: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+.journey-volume {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  font-size: 5.1cqw;
+  line-height: 1.12;
+  font-weight: 610;
+  letter-spacing: -.043em;
+}
+.journey-volume canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 900/430;
+  margin-bottom: -2.2cqw;
+}
+.journey-years {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.4cqw;
+  padding: 6cqw 6cqw 5.4cqw;
+  color: #bee5e9;
+  font-size: max(.78rem, 3cqw);
+  letter-spacing: -.019em;
+  font-weight: 530;
+}
+.journey-years time {
+  color: var(--mint);
+  font-weight: 710;
+  font-variant-numeric: tabular-nums;
+}
+.journey-years i {
+  position: relative;
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, #50e9d9, #50e9d945);
+}
+.journey-years i + span + i { transform: rotate(180deg); }
+.journey-years i::before {
+  content: "";
+  position: absolute;
+  width: 1.05cqw;
+  aspect-ratio: 1;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border: 1px solid var(--mint);
+  background: var(--mint);
+  border-radius: 50%;
+  box-shadow: 0 0 1.7cqw #50e9d998;
+}
+.journey-years i + span + i::before { background: #041825; }
+.journey-years i::after {
+  content: "";
+  position: absolute;
+  width: 25%;
+  height: 2px;
+  top: -.5px;
+  background: linear-gradient(90deg, transparent, #f1fffe, transparent);
+  animation: journey-light 6s ease-in-out infinite var(--journey-motion);
+}
+.journey-years i + span + i::after { animation-direction: reverse; }
+@keyframes journey-light {
+  0%,100% { opacity: 0; }
+  12%,34% { opacity: 1; }
+  0% { transform: translateX(0); }
+  46%,100% { opacity: 0; transform: translateX(300%); }
+}

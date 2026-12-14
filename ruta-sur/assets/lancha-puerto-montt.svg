@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 60" width="120" height="60" stroke-linejoin="round" stroke-linecap="round">
+<defs>
+  <linearGradient id="hull" x2=".05" y2="1">
+    <stop stop-color="#ff9e64"/><stop offset=".35" stop-color="#e94228"/><stop offset=".64" stop-color="#bc241c"/>
+    <stop offset=".88" stop-color="#851524"/><stop offset="1" stop-color="#411727"/>
+  </linearGradient>
+  <linearGradient id="prow" x1="0" x2="1" y2=".15">
+    <stop stop-color="#f53917" stop-opacity="0"/><stop offset=".57" stop-color="#ff5826"/>
+    <stop offset=".86" stop-color="#ff9671"/><stop offset="1" stop-color="#d1200d"/>
+  </linearGradient>
+  <linearGradient id="paint" x2="0" y2="1">
+    <stop stop-color="#627b90"/><stop offset=".2" stop-color="#a9bdc9"/><stop offset=".66" stop-color="#e1e8eb"/>
+    <stop offset=".86" stop-color="#a0b2c1"/><stop offset="1" stop-color="#63798e"/>
+  </linearGradient>
+  <linearGradient id="glass" x2=".18" y2="1">
+    <stop stop-color="#092033"/><stop offset=".42" stop-color="#103653"/><stop offset=".68" stop-color="#2c6385"/><stop offset="1" stop-color="#081d39"/>
+  </linearGradient>
+  <linearGradient id="sun" x2=".32" y2=".91">
+    <stop stop-color="#d8faff"/><stop offset=".34" stop-color="#488db6"/><stop offset=".6" stop-color="#184264"/><stop offset="1" stop-color="#142b40"/>
+  </linearGradient>
+  <linearGradient id="rubber" x2=".86" y2=".15">
+    <stop stop-color="#0a111e"/><stop offset=".64" stop-color="#243449"/><stop offset=".81" stop-color="#536579"/><stop offset="1" stop-color="#0b1421"/>
+  </linearGradient>
+</defs>
+<!-- Cubierta, pasamanos de popa y barandilla opuesta -->
+<path d="M3 38l11-6 72-2q19-.3 31 4-12 11-41 12L9 43Z" fill="#ae6743" stroke="#442b24"/>
+<path d="M87 31q16-.4 30 3l-6 3-27 3Z" fill="#ffe4b0"/>
+<g fill="none" stroke="#cadbe0" stroke-width=".88">
+  <path d="M5 39v-8l12-7h12M11 35v-7m6 5v-9"/>
+  <path d="M87 27q11-1 29 1v6m-6-6.5v5M99 27v5"/>
+</g>
+<!-- Antenas, radar y bandera de popa -->
+<path d="M20 28 14 7" fill="none" stroke="#604436" stroke-width="1.15"/>
+<path d="M15 9Q8 7 5 13l-4-.4 1.8 4.2-1 4.4Q8 22 11 17l6-.5Z" fill="#d82520"/>
+<path d="M15 9Q8 7 5 13l-4-.4 1.8 4.2q3.4.5 6.5-3.3l6.7-.7Z" fill="#fff"/>
+<path d="M15 9q-3.2-1-5-.1l1.1 4.4 4.9-.5Z" fill="#134485"/>
+<path d="m13 9.3.6.9 1.1-.2-.7.9.5 1.1-1.1-.5-.8.8v-1l-1-.6 1.1-.3Z" fill="white"/>
+<g fill="none" stroke="#2f4351" stroke-width=".75">
+  <path d="M43 23 55 7l14 12M55 5v15m-7-10h12M72 13 71 2M81 14V5"/>
+  <path d="M50 25 55 4l4 14" stroke="#e2dcc8" stroke-width="1.5"/>
+</g>
+<path d="M54 7V2h2v5zM60 14v-4h6v4Z" fill="#c7d7dd" stroke="#42505e" stroke-width=".6"/>
+<path d="M58 9h10v2H58z" fill="#fdf7df"/>
+<circle cx="55" cy="2.4" r="1.1" fill="#fff9cb"/>
+<!-- Salón de pasajeros, techo soleado y mando elevado -->
+<path d="m16 43 2-16 63 .5 9 3-1 15Z" fill="url(#paint)" stroke="#465668" stroke-width=".55"/>
+<path d="m80 28 12-6 7 16-12 7Z" fill="#fff7e0"/>
+<path d="m17 27 9-5 67-.3-11 7Z" fill="#fff6e2"/>
+<path d="m16 26 66 1.4-.4 2-65.6-1Z" fill="#d6e0eb"/>
+<path d="m16 28.6 66 1" stroke="#354b5b" fill="none"/>
+<path d="m16 26 9.5-5 68-.1-11.5 6.5Z" stroke="#ecf7f2" stroke-width=".85" fill="#f4e6ca"/>
+<path d="M24 25.2 30 22H49l-5 3Z" fill="#8699a3"/>
+<path d="M27 24 32 21h15l-5 3Z" fill="#fef4e0"/>
+<path d="M47 27V16l27 1v10Z" fill="url(#paint)"/>
+<path d="m74 17 12-4 1 11-13 3Z" fill="#fdf6df"/>
+<path d="M49 18.4 73 19v5l-24-.4Z" fill="url(#glass)"/>
+<path d="m75 19 10-3.7.6 5.4L75 24Z" fill="url(#sun)"/>
+<path d="M56 18v6m8-6v6m16-7 .3 5" stroke="#d6dedf" fill="none" stroke-width="1.28"/>
+<path d="m45 16 11-4 31 .4-13 4.6Z" fill="#fffbe2"/>
+<path d="m45 16 29 1 13-4.6" fill="none" stroke="#e7f5f9" stroke-width="1.65"/>
+<path d="M45 17.3 74 18l13-4.4" fill="none" stroke="#576472" stroke-width=".75"/>
+<path d="M72 16h-4v-1.7h4Z" fill="#0e9675"/>
+<path d="m21 30 58 .9 3 7.2-62-1.2Z" fill="url(#glass)" stroke="#172d40" stroke-width=".65"/>
+<path d="m31 30-4 7m22-6-4 7m22-7-4 7m9-7-3 7" stroke="#aad9ec" opacity=".3" stroke-width="2"/>
+<path d="M29 29v9m8-9v9m8-9v9m9-9v10m9-10v10m9-9v9" fill="none" stroke="#c9d6df" stroke-width="1.7"/>
+<path d="m83 30 9-5.6 3.3 8-9.3 5.3Z" fill="url(#sun)" stroke="#15344c" stroke-width=".6"/>
+<path d="m87.5 27.1 3 8.4" stroke="#fff6d9" stroke-width="1.1"/>
+<path d="M17 40 85 42l11-6" fill="none" stroke="#45647a" stroke-width="1.35"/>
+<circle cx="21" cy="36.2" r="3.8" fill="none" stroke="#c33219" stroke-width="2.3"/>
+<path d="M21 31.3v2.1m0 5.6v2.2m-5-5h2.3m5.6 0H26" stroke="#ffffeb" stroke-width="1.3"/>
+<!-- Casco y cintón de goma -->
+<path d="M3 38q18 4.5 67 5 24 0 48-9-5 13-17 21-12 2-29 2H27Q8 55 3 38Z" fill="url(#hull)" stroke="#60231e" stroke-width=".8"/>
+<path d="M68 43q25 0 50-9-5 13-17 21l-31 1Z" fill="url(#prow)"/>
+<path d="M6.3 43q76 14 109-4" fill="none" stroke="#361e23" stroke-width=".9"/>
+<path d="M3 39q21 5 68 5c23 0 39-6 47-9" stroke="#111f2e" fill="none" stroke-width="3.25"/>
+<path d="M3 37.4Q35 44 72 42.5q25-.5 46-9" stroke="#ffdfbe" fill="none" stroke-width="1.2"/>
+<path d="M11 49q20 5 57 4t42-7" fill="none" stroke="#f47656" opacity=".48" stroke-width=".8"/>
+<path d="M15 53q37 4 90-.8l-4 3q-11 2-29 2H27Z" fill="#181b29"/>
+<path d="M19 53.7Q69 57 104 52" fill="none" stroke="#60252a" stroke-width=".7"/>
+<path d="M112 40q-5 7-11 8" fill="none" stroke="#ffbd9b"/>
+<g fill="url(#rubber)" stroke="#09192a" stroke-width=".52">
+  <rect x="10" y="39.5" width="3.4" height="8" rx="1.7" transform="rotate(-17 10 40)"/>
+  <rect x="33" y="41.5" width="3.6" height="9" rx="1.8" transform="rotate(-7 33 43)"/>
+  <rect x="62" y="42.5" width="3.6" height="9" rx="1.8"/>
+  <rect x="88" y="41" width="3.5" height="8" rx="1.7" transform="rotate(8 88 41)"/>
+</g>
+<path d="M3.8 37.4v-6l12 1m-6-.6v6.5M93 40v-6q16-3 24-6v5m-17 0v6m8-9v7" stroke="#deedeb" fill="none" stroke-width="1.05"/>
+<path d="M93 37q16-3 24-6" stroke="#fff8d7" fill="none" stroke-width=".57"/>
+</svg>

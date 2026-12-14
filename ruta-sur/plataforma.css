@@ -208,9 +208,9 @@
   font-size: clamp(.95rem,1.25vw,1.4rem);
 }
 .milestone strong { display: block; font-size: clamp(2.5rem,4.5vw,5.2rem); letter-spacing: -.06em; font-weight: 610; line-height: 1.18; }
-.odoo { font-weight: 650; color: var(--teal); }
-.odoo .icon { height: .9em; width: .9em; stroke-width: 2; }
-.odoo:hover, footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.related-demo { font-weight: 650; color: var(--teal); }
+.related-demo .icon { height: .9em; width: .9em; stroke-width: 2; }
+.related-demo:hover, footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .contact {
   background: linear-gradient(90deg, #061e2ad9, #061e2af2 65%), linear-gradient(transparent 56%, var(--sea)),
     url("assets/santiago.webp") center / cover;
