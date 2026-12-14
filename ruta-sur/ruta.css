@@ -513,8 +513,14 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero::before {
     background:
       linear-gradient(0deg, rgb(2 20 29 / .92), transparent 20%),
-      linear-gradient(0deg, transparent calc(var(--photo-height) * .66), var(--sea) var(--photo-height));
+      linear-gradient(0deg, transparent calc(var(--photo-height) * var(--horizon, .66)), var(--sea) var(--photo-height));
   }
+  /* Deja a la vista las tres torres por encima del indicador del bus. */
+  .hero:has(.scene.current[data-city="Puerto Natales"]) {
+    --horizon: .84;
+    --roof-gap: .65rem;
+  }
+  .hero:has(.scene.current[data-city="Puerto Natales"])::after { background-size: auto max(100%, 91vw); }
   .stage { padding-bottom: 1.25rem; }
   .statement { align-self: center; padding: 2rem 0 calc(var(--photo-height) * .83); }
   .intro { font-size: .87rem; gap: .55rem; }
@@ -527,7 +533,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .scene-controls { gap: .5rem; }
   .counter { display: none; }
   .place { font-size: .82rem; gap: .4rem; }
-  .locator { --stem: 1.25rem; padding: .45rem .82rem; font-size: .73rem; }
+  .locator { --stem: var(--roof-gap, 1.25rem); padding: .45rem .82rem; font-size: .73rem; }
   .locator span { width: .45rem; }
   .operators { gap: 1.3rem .5rem; padding-block: 1.4rem 2rem; }
   .operators h2 { font-size: .94rem; }
