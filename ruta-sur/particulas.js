@@ -2,7 +2,9 @@
   const hero = document.querySelector('.hero');
   const canvas = hero.querySelector('.particles');
   const ctx = canvas.getContext('2d');
-  if (!ctx || !window.Path2D) return;
+  const lights = hero.querySelector('.starlight');
+  const backdrop = lights.getContext('2d');
+  if (!ctx || !backdrop || !window.Path2D) return;
 
   const motion = hero.querySelector('.motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -11,8 +13,8 @@
 
   // Coordenadas de diseño por paisaje. El eje de avance sigue la pendiente
   // del carril. La pintura se proyecta dentro de un contorno vectorial cerrado.
-  const layers = [
-    {
+  const profiles = {
+    lago: {
       body: 'M1084 666Q1078 645 1084 591L1098 497Q1111 437 1130 408Q1142 383 1200 379L1504 349Q1548 344 1590 350Q1605 350 1607 373Q1611 413 1605 526L1572 548Q1567 576 1547 570Q1539 588 1518 577L1393 628Q1380 666 1350 653Q1332 689 1302 671L1230 691Q1126 680 1084 666Z',
       nose: [1155,690], slope: .39, travel: [248,130], lamps: [[1086,657],[1217,675]],
       roof: [1320,371], contact: [1592,539],
@@ -22,7 +24,7 @@
       road: 'M1610 522C1468 586 1355 647 1160 694C973 732 938 830 744 830S428 743 208 913',
       near: 'M1609 522C1393 629 1290 662 1152 689C991 716 916 667 760 859'
     },
-    {
+    curva: {
       body: 'M936 706Q930 653 941 562Q953 493 971 467Q983 449 1027 444L1347 416L1420 420Q1448 418 1451 466L1454 608L1423 626Q1419 648 1396 641Q1388 662 1367 649L1235 689Q1223 719 1193 700Q1185 728 1156 719L1082 728Q986 724 936 706Z',
       nose: [1010,726], slope: .32, travel: [275,45], lamps: [[938,698],[1072,713]],
       roof: [1214,428], contact: [1440,620],
@@ -32,7 +34,7 @@
       road: 'M1455 583C1268 647 1151 691 1003 731C843 769 813 855 652 844S362 709 164 920',
       near: 'M1455 583C1253 658 1168 681 1007 724C817 768 772 678 590 896'
     },
-    {
+    recta: {
       body: 'M1064 680Q1055 647 1062 589L1075 485Q1090 416 1108 390Q1128 356 1247 349L1338 348L1729 409Q1747 412 1749 464L1753 645L1708 659Q1700 685 1675 676Q1661 693 1635 674L1449 692Q1438 715 1392 701Q1370 728 1338 705L1212 702Q1111 707 1064 680Z',
       nose: [1157,708], slope: .126, travel: [223,153], lamps: [[1068,664],[1220,679]],
       roof: [1383,356], contact: [1740,649],
@@ -42,16 +44,59 @@
       road: 'M1775 642C1480 670 1311 704 1148 706C971 715 821 836 680 821S363 736 160 898',
       near: 'M1767 641C1490 673 1333 697 1145 704C965 705 880 685 688 885'
     }
-  ];
+  };
+
+  const layers = Array.from(hero.querySelectorAll('.scene'), scene => ({
+    ...profiles[scene.dataset.lens],
+    night: scene.hasAttribute('data-stars'),
+    image: scene.querySelector('.finish'),
+    background: scene.querySelector('.landscape'),
+    curve: scene.querySelector('.trace path').getAttribute('d')
+  }));
 
   const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  function sample(d, step) {
+  // La calzada es continua. Basta una muestra cada 12 unidades e interpolar
+  // entre ellas para que las luces puedan recorrer fracciones de píxel.
+  function sample(d) {
     path.setAttribute('d', d);
     const length = path.getTotalLength();
+    const segments = Math.max(1, Math.ceil(length / 12));
+    return Array.from({ length: segments + 1 }, (_, i) => {
+      const { x, y } = path.getPointAtLength(length * i / segments);
+      return { x, y };
+    });
+  }
+
+  function position(points, u) {
+    const distance = u * (points.length - 1);
+    const i = Math.min(Math.floor(distance), points.length - 2);
+    const t = distance - i;
+    const a = points[i], b = points[i + 1];
+    return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+  }
+
+  // Una máscara pequeña y solo vectorial evita recorrer el trazado SVG
+  // completo por cada chispa. Las fotos locales quedan en su propio lienzo.
+  function contour(layer) {
+    const [left, right] = layer.beam;
+    const step = 2.6;
+    const mask = document.createElement('canvas');
+    mask.width = Math.ceil((right - left) / step);
+    mask.height = Math.ceil(450 / step);
+    const pen = mask.getContext('2d', { willReadFrequently: true });
+    pen.scale(1 / step, 1 / step);
+    pen.translate(-left, -300);
+    pen.lineWidth = step;
+    pen.stroke(layer.mask);
+    pen.stroke(layer.shell);
+    const pixels = pen.getImageData(0, 0, mask.width, mask.height).data;
     const points = [];
-    for (let distance = 0; distance < length; distance += step) {
-      const { x, y } = path.getPointAtLength(distance);
-      points.push({ x, y });
+    for (let i = 0; i < pixels.length / 4; i++) {
+      if (pixels[i * 4 + 3] < 120) continue;
+      points.push({
+        x: left + (i % mask.width + .5) * step,
+        y: 300 + (Math.floor(i / mask.width) + .5) * step
+      });
     }
     return points;
   }
@@ -60,12 +105,9 @@
   function prepare(index) {
     const layer = layers[index];
     if (layer.mask) return layer;
-    const scene = hero.querySelectorAll('.scene')[index];
-    layer.image = scene.querySelector('.finish');
-    layer.background = scene.querySelector('.landscape');
     layer.mask = new Path2D(layer.body);
-    layer.edges = sample(layer.body + layer.lines, 2.6);
     layer.shell = new Path2D(layer.lines);
+    layer.edges = contour(layer);
     layer.fragments = [];
     const [left, right] = layer.beam;
     const step = 7;
@@ -87,10 +129,9 @@
         layer.edges.push({ x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) });
       }
     }
-    const curve = hero.querySelectorAll('.trace path')[index].getAttribute('d');
-    layer.hills = sample(curve, 1);
-    layer.asphalt = sample(layer.road, 1);
-    layer.small = sample(layer.near, 1);
+    layer.hills = sample(layer.curve);
+    layer.asphalt = sample(layer.road);
+    layer.small = sample(layer.near);
     return layer;
   }
 
@@ -114,19 +155,20 @@
   light.fillStyle = radial;
   light.fillRect(0, 0, 32, 32);
 
-  function spark(x, y, radius, alpha) {
+  function spark(x, y, radius, alpha, surface = ctx) {
     if (alpha < .015) return;
-    ctx.globalAlpha = Math.min(alpha, 1);
-    ctx.drawImage(glow, x - radius, y - radius, 2 * radius, 2 * radius);
+    surface.globalAlpha = Math.min(alpha, 1);
+    surface.drawImage(glow, x - radius, y - radius, 2 * radius, 2 * radius);
   }
 
   function traceRoad(points, time, distant) {
     const rows = distant ? 6 : 17;
-    const columns = mobile.matches ? 108 : 176;
+    const small = mobile.matches;
+    const columns = small ? 108 : 176;
     const drift = time * (distant ? .12 : .055);
     for (let i = 0; i < columns; i++) {
       const u = (i / columns + drift) % 1;
-      const { x, y } = points[Math.floor(u * points.length)];
+      const { x, y } = position(points, u);
       const depth = distant ? .15 + .33 * u : .16 + .96 * u;
       const fade = Math.min(1, u * 11, (1 - u) * 9);
       const phase = 12 * u - time * .95;
@@ -137,17 +179,17 @@
         const dx = scale * (.35 * wave + v * .58);
         const dy = scale * (v + .65 * wave + .3 * Math.sin(phase * 1.5 + v));
         const brightness = fade * (distant ? .7 : 1.1) * (.66 + .3 * Math.sin(phase - v * 3));
-        spark(x + dx, y + dy, (1.45 + depth * 2.3) * (mobile.matches ? 1.48 : 1), brightness);
+        spark(x + dx, y + dy, (1.45 + depth * 2.3) * (small ? 1.48 : 1), brightness, backdrop);
       }
     }
     for (const point of dust) {
       const u = (point.u + drift * (.4 + .65 * point.size)) % 1;
-      const { x, y } = points[Math.floor(u * points.length)];
+      const { x, y } = position(points, u);
       const s = point.phase + time;
       const reach = (distant ? 35 : 166) * (.36 + u);
       const fade = Math.min(1, u * 12, (1 - u) * 10);
       spark(x + Math.cos(s) * reach * .15, y + point.spread * reach + 9 * Math.sin(s),
-        1.5 + point.size * point.size * 5, fade * (.44 + .33 * Math.sin(s)));
+        1.5 + point.size * point.size * 5, fade * (.44 + .33 * Math.sin(s)), backdrop);
     }
   }
 
@@ -179,7 +221,8 @@
     const maxScale = Math.min(1 / .9, (right - left) / (rear - front));
     const far = Math.min(layer.travel[0], right - nose - (rear - nose) * maxScale * .9 / 1.38);
     const end = Math.max(-layer.travel[1], left - nose + (nose - front) * maxScale);
-    framing = { maxScale, far, end };
+    framing = { maxScale, far, end, sx: bounds.width / canvas.width, sy: bounds.height / canvas.height };
+    trailTime = -Infinity;
   }
 
   // Las dos huellas de luz, la sombra de contacto y las ruedas son independientes.
@@ -258,6 +301,10 @@
     } else {
       ctx.drawImage(layer.image, 0, 0);
     }
+    if (layer.night) {
+      ctx.fillStyle = 'rgba(15, 43, 91, .19)';
+      ctx.fillRect(left, 300, span, 450);
+    }
     for (const axle of layer.wheels) wheel(...axle, angle);
     // Reflejo en movimiento sobre la carrocería.
     const x = left - 150 + (span + 450) * ((time / 4.7) % 1);
@@ -285,7 +332,7 @@
     ctx.stroke(layer.shell);
 
     // Cada partícula conserva la textura del lugar exacto de donde salió.
-    // No se leen píxeles del canvas, para que funcione también desde file://.
+    // La textura se dibuja sin leer píxeles de fotos cargadas desde file://.
     for (const p of layer.fragments) {
       const age = (split - p.delay) / .45;
       if (age <= 0 || age >= 1) continue;
@@ -307,6 +354,51 @@
     ctx.globalAlpha = 1;
   }
 
+  // Cielo fijo. Solo cambia la intensidad de cada estrella, sin seguir el puntero.
+  const stars = Array.from({ length: 380 }, () => ({
+    x: random() * 1817, y: random() * 282, size: 1 + random() ** 3 * 5.5,
+    phase: random() * Math.PI * 2, frequency: .9 + random() * 2.3
+  }));
+  function nightSky(time) {
+    backdrop.save();
+    backdrop.globalCompositeOperation = 'lighter';
+    for (const s of stars) {
+      const pulse = .5 + .5 * Math.sin(s.phase + time * s.frequency);
+      backdrop.globalAlpha = .08 + .85 * pulse ** 3;
+      backdrop.drawImage(glow, s.x - s.size, s.y - s.size, s.size * 2, s.size * 2);
+    }
+    // Dos destellos cortos sobre la Vía Láctea durante el paso por Atacama.
+    for (const [start, x, y] of [[2.2, 1220, 65], [7.4, 1698, 99]]) {
+      const t = (time - start) / .95;
+      if (t <= 0 || t >= 1) continue;
+      const headX = x - t * 290, headY = y + t * 135;
+      const beam = backdrop.createLinearGradient(headX, headY, headX + 125, headY - 58);
+      beam.addColorStop(0, '#ffffff');
+      beam.addColorStop(1, '#a3cfff00');
+      backdrop.strokeStyle = beam;
+      backdrop.globalAlpha = Math.sin(t * Math.PI) ** 2;
+      backdrop.lineWidth = 1.6;
+      backdrop.beginPath();
+      backdrop.moveTo(headX, headY);
+      backdrop.lineTo(headX + 125, headY - 58);
+      backdrop.stroke();
+      backdrop.drawImage(glow, headX - 8, headY - 8, 16, 16);
+    }
+    backdrop.restore();
+  }
+
+  // La estela tiene su propio lienzo y reloj. El vehículo se actualiza en
+  // cada cuadro sin tener que volver a trazar todos los puntos de la carretera.
+  let trailTime = -Infinity;
+  function drawLandscape(time) {
+    if (time >= trailTime && time - trailTime < .03) return;
+    trailTime = time;
+    backdrop.clearRect(0, 0, lights.width, lights.height);
+    if (layer.night) nightSky(time);
+    traceRoad(layer.hills, time, true);
+    traceRoad(mobile.matches ? layer.small : layer.asphalt, time, false);
+  }
+
   function draw() {
     if (!ready) return;
     const time = elapsed / 1000;
@@ -321,15 +413,16 @@
     const scale = maxScale * .9 / depth;
     const progress = .9 * u / depth;
     const drift = far - progress * (far - end);
-    const suspension = Math.sin(time * 5.3) * .68 + Math.sin(time * 8.6) * .42;
+    const suspension = scale * (.23 * Math.sin(time * 3.2) + .09 * Math.sin(time * 5.7));
     const x = frontX * (1 - scale) + drift;
     const y = frontY * (1 - scale) - drift * layer.slope;
     const lift = y + suspension;
-    const angle = -u * (far - end) / (layer.wheels[0][3] * maxScale);
+    // Integra el avance sobre el radio proyectado de la rueda delantera.
+    const angle = -Math.hypot(1, layer.slope) * (far - end) * 1.38 * Math.log(1.38 / depth)
+      / (.48 * layer.wheels[0][3] * maxScale);
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    traceRoad(layer.hills, time, true);
-    traceRoad(mobile.matches ? layer.small : layer.asphalt, time, false);
+    drawLandscape(time);
     ctx.save();
     ctx.setTransform(scale, 0, 0, scale, x, y);
     onPavement(1 - smooth(clamp(split * 1.8)));
@@ -340,8 +433,10 @@
 
     // La zona pulsable y el indicador del techo usan la misma proyección.
     outline.setAttribute('transform', 'matrix(' + [scale, 0, 0, scale, x, lift].join(' ') + ')');
-    locator.style.left = 100 * (x + layer.roof[0] * scale) / canvas.width + '%';
-    locator.style.top = 'calc(' + 100 * (lift + layer.roof[1] * scale) / canvas.height + '% - var(--stem))';
+    const pinX = (x + layer.roof[0] * scale) * framing.sx;
+    const pinY = (lift + layer.roof[1] * scale) * framing.sy;
+    locator.classList.toggle('assembling', split > .48);
+    locator.style.transform = 'translate3d(' + pinX + 'px,' + pinY + 'px,0) translate(-50%, -100%)';
   }
   function finishExit() {
     const navigate = follow;
@@ -356,8 +451,9 @@
   }
   function tick(now) {
     frame = requestAnimationFrame(tick);
-    if (now - last < 30) return;
-    const dt = Math.min(72, now - last);
+    // requestAnimationFrame sigue la frecuencia nativa. Limita únicamente los
+    // saltos grandes al recuperar el foco o después de una pausa del navegador.
+    const dt = Math.max(0, Math.min(50, now - last));
     last = now;
     if (leaving) {
       leaving += dt;
@@ -391,8 +487,8 @@
   function changePhoto() {
     interrupt();
     layer = prepare(Number(hero.dataset.photo || 0));
-    canvas.width = Number(layer.image.getAttribute('width'));
-    canvas.height = Number(layer.image.getAttribute('height'));
+    canvas.width = lights.width = Number(layer.image.getAttribute('width'));
+    canvas.height = lights.height = Number(layer.image.getAttribute('height'));
     target.setAttribute('viewBox', '0 0 ' + canvas.width + ' ' + canvas.height);
     outline.setAttribute('d', layer.body);
     elapsed = paused ? duration * .75 : 0;
@@ -405,12 +501,14 @@
       ready = true;
       fit();
       scenery.classList.add('driving');
+      locator.classList.add('tracking');
       draw();
       sync();
     }).catch(() => {
       if (layer === current) {
         scenery.classList.remove('driving');
         outline.removeAttribute('transform');
+        locator.classList.remove('tracking', 'assembling');
         locator.removeAttribute('style');
       }
     });

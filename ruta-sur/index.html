@@ -7,8 +7,8 @@
   <meta name="description" content="Gestiona tu flota, vende pasajes y sigue tus buses en ruta. Conoce los sistemas de BUSKIT y sus complementos para el celular.">
   <meta name="theme-color" content="#071e29">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/ruta-los-lagos.webp" as="image">
-  <link rel="preload" href="assets/los-lagos.webp" as="image">
+  <link rel="preload" href="assets/ruta-atacama-noche.webp" as="image">
+  <link rel="preload" href="assets/atacama.webp" as="image">
   <link rel="stylesheet" href="ruta.css">
   <link rel="stylesheet" href="plataforma.css">
   <link rel="stylesheet" href="ingenieria.css">
@@ -74,30 +74,45 @@
   </header>
 
   <main id="contenido" tabindex="-1">
-    <section id="operacion" class="hero" aria-labelledby="headline">
+    <section id="operacion" class="hero" data-lens="curva" data-photo="0" aria-labelledby="headline">
       <div class="scenery" aria-hidden="true">
-        <div class="scene current">
-          <img class="landscape" src="assets/ruta-los-lagos.webp" alt="" width="1811" height="868" fetchpriority="high">
-          <img class="finish" src="assets/los-lagos.webp" alt="" width="1811" height="868" fetchpriority="high">
-          <svg viewBox="0 0 1811 868" preserveAspectRatio="none" class="trace">
-            <path d="M1616 287C1518 290 1551 312 1640 337C1746 367 1726 454 1608 524" pathLength="1"/>
-          </svg>
-        </div>
-        <div class="scene">
-          <img class="landscape" src="assets/ruta-atacama.webp" alt="" width="1817" height="866" fetchpriority="low">
-          <img class="finish" src="assets/atacama.webp" alt="" width="1817" height="866" fetchpriority="low">
+        <div class="scene current" data-city="Atacama" data-lens="curva" data-stars>
+          <img class="landscape" src="assets/ruta-atacama-noche.webp" alt="" width="1817" height="866" fetchpriority="high">
+          <img class="finish" hidden src="assets/atacama.webp" alt="" width="1817" height="866" fetchpriority="high">
           <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
-            <path d="M1549 398C1478 406 1507 410 1580 420C1726 439 1705 517 1455 583" pathLength="1"/>
+            <path d="M1371 449C1468 446 1652 444 1690 474C1729 504 1628 548 1455 591" pathLength="1"/>
           </svg>
         </div>
-        <div class="scene">
+        <div class="scene" data-city="Santiago" data-lens="recta">
           <img class="landscape" src="assets/ruta-santiago.webp" alt="" width="1817" height="866" fetchpriority="low">
-          <img class="finish" src="assets/santiago.webp" alt="" width="1817" height="866" fetchpriority="low">
+          <img class="finish" hidden src="assets/santiago.webp" alt="" width="1817" height="866" fetchpriority="low">
           <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
             <path d="M693 476C816 502 944 516 1068 530" pathLength="1"/>
           </svg>
         </div>
-        <canvas class="particles" width="1811" height="868"></canvas>
+        <div class="scene" data-city="Temuco" data-lens="recta">
+          <img class="landscape" src="assets/ruta-temuco.webp" alt="" width="1817" height="866" fetchpriority="low">
+          <img class="finish" hidden src="assets/santiago.webp" alt="" width="1817" height="866" fetchpriority="low">
+          <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
+            <path d="M967 679C1110 663 1480 639 1799 613" pathLength="1"/>
+          </svg>
+        </div>
+        <div class="scene" data-city="Puerto Montt" data-lens="lago">
+          <img class="landscape" src="assets/ruta-puerto-montt.webp" alt="" width="1811" height="868" fetchpriority="low">
+          <img class="finish" hidden src="assets/los-lagos.webp" alt="" width="1811" height="868" fetchpriority="low">
+          <svg viewBox="0 0 1811 868" preserveAspectRatio="none" class="trace">
+            <path d="M1616 287C1518 290 1551 312 1640 337C1746 367 1726 454 1608 524" pathLength="1"/>
+          </svg>
+        </div>
+        <div class="scene" data-city="Puerto Natales" data-lens="curva">
+          <img class="landscape" src="assets/ruta-puerto-natales.webp" alt="" width="1817" height="866" fetchpriority="low">
+          <img class="finish" hidden src="assets/atacama.webp" alt="" width="1817" height="866" fetchpriority="low">
+          <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
+            <path d="M1549 398C1478 406 1507 410 1580 420C1726 439 1705 517 1455 583" pathLength="1"/>
+          </svg>
+        </div>
+        <canvas class="starlight" width="1817" height="866"></canvas>
+        <canvas class="particles" width="1817" height="866"></canvas>
       </div>
 
       <div class="wrap stage">
@@ -113,11 +128,17 @@
         <div class="scene-controls" role="group" aria-label="Paisajes de Chile">
           <button type="button" class="circle" aria-label="Paisaje anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
           <button type="button" class="circle" aria-label="Paisaje siguiente"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
-          <span class="counter" aria-hidden="true"><b>01</b><i></i>03</span>
+          <span class="counter" aria-hidden="true"><b>01</b><i></i><span>05</span></span>
           <button type="button" class="motion" aria-label="Pausar animación" hidden>
             <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
           </button>
-          <span class="place" aria-live="polite" aria-atomic="true"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> <span>Región de Los Lagos, Chile</span></span>
+          <div class="destinations" role="group" aria-label="Ir al paisaje"></div>
+          <label class="place">
+            <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
+            <span>Atacama</span>
+            <svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg>
+            <select aria-label="Elegir paisaje"></select>
+          </label>
         </div>
       </div>
       <div class="locator-layer">

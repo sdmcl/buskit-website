@@ -145,7 +145,7 @@ img { display: block; max-width: 100%; height: auto; }
 .talk:hover .icon, .text-link:hover .icon, .contact button:hover .icon { transform: translate(2px,-2px); }
 .toggle { display: none; }
 
-/* Las tres escenas comparten el mismo encuadre y el marcador sigue el techo del bus. */
+/* Las escenas comparten el mismo encuadre y el marcador sigue el techo del bus. */
 .hero {
   --height: max(39.5rem, clamp(46vw, 84svh, 58vw));
   --x: 73%;
@@ -158,8 +158,8 @@ img { display: block; max-width: 100%; height: auto; }
   background: var(--sea);
   color: white;
 }
-.hero[data-photo="1"] { --x: 67%; --y: 50%; }
-.hero[data-photo="2"] { --x: 76%; --y: 42.5%; }
+.hero[data-lens="curva"] { --x: 67%; --y: 50%; }
+.hero[data-lens="recta"] { --x: 76%; --y: 42.5%; }
 .scenery, .locator-layer {
   position: absolute;
   left: var(--align);
@@ -179,9 +179,9 @@ img { display: block; max-width: 100%; height: auto; }
 .scene { opacity: 0; transition: opacity .65s; }
 .scene.current { opacity: 1; }
 .scene img { max-width: none; }
-.scenery.driving .finish { visibility: hidden; }
+.scene .finish { display: none; }
 .driving .trace { display: none; }
-.hero.departing .locator { opacity: 0; }
+.hero.departing .locator, .locator.assembling { opacity: 0; }
 .hero.departing .coach-link { pointer-events: none; }
 .trace {
   fill: none;
@@ -244,14 +244,44 @@ h1 span { color: var(--mint); }
 .counter i::before {
   content: "";
   display: block;
-  width: calc(100% / 3);
+  width: calc(100% / var(--total, 5));
   background: var(--mint);
   height: 100%;
+  transform: translateX(calc(var(--index, 0) * 100%));
   transition: transform .5s;
 }
-.hero[data-photo="1"] .counter i::before { transform: translateX(100%); }
-.hero[data-photo="2"] .counter i::before { transform: translateX(200%); }
+.destinations {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  gap: clamp(2.05rem, 3.25vw, 4.2rem);
+}
+.destinations button {
+  position: relative;
+  min-height: 2.8rem;
+  white-space: nowrap;
+  color: #e7eff3;
+  font-size: clamp(.9rem, 1.1vw, 1.18rem);
+  font-weight: 540;
+  letter-spacing: -.018em;
+  text-shadow: 0 1px 6px #021724, 0 0 16px #021724;
+  transition: color .24s;
+}
+.destinations .icon {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + .35rem);
+  width: 1.15em;
+  transform: translateY(-15%);
+  opacity: 0;
+  transition: transform .32s ease, opacity .25s;
+}
+.destinations button:is([aria-pressed="true"],:hover) { color: var(--mint); }
+.destinations button[aria-pressed="true"] .icon { opacity: 1; transform: translateY(-50%); }
 .place {
+  display: none;
+  position: relative;
+  min-height: 2.75rem;
   margin-left: auto;
   font-size: .92rem;
   font-weight: 500;
@@ -259,6 +289,22 @@ h1 span { color: var(--mint); }
   text-shadow: 0 1px 8px #001216;
 }
 .place .icon { color: var(--mint); width: 1.15rem; }
+.place .icon:last-of-type { color: white; width: 1rem; }
+.place select {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  font-size: 1rem;
+  color: var(--ink);
+  background: white;
+}
+.place:focus-within { outline: 2px solid var(--mint); outline-offset: 3px; }
+@media (max-width: 65rem) {
+  .destinations { display: none; }
+  .place { display: flex; }
+}
 .locator {
   --stem: clamp(2rem, 3.3vw, 4rem);
   position: absolute;
@@ -278,6 +324,7 @@ h1 span { color: var(--mint); }
   white-space: nowrap;
   transition: opacity .22s, background-color .2s;
 }
+.locator.tracking { left: 0; top: calc(0px - var(--stem)); will-change: transform; }
 .locator .icon { color: var(--mint); width: 1.38em; height: 1.38em; }
 .locator:hover { background: var(--ink); border-color: var(--mint); }
 .locator::after {
@@ -386,7 +433,7 @@ html:has(dialog[open]) { overflow: hidden; }
   :root { --gap: 4.8vw; }
   #menu { gap: 1.6rem; }
   .hero { --align: 68%; }
-  .hero[data-photo="2"] { --align: 76%; }
+  .hero[data-lens="recta"] { --align: 76%; }
   .operators { column-gap: 4vw; }
 }
 @media (max-width: 61.99rem) {
@@ -417,8 +464,8 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @media (max-width: 56rem) {
   .hero { --align: 72%; --height: 38rem; }
-  .hero[data-photo="1"] { --align: 46%; }
-  .hero[data-photo="2"] { --align: 76%; }
+  .hero[data-lens="curva"] { --align: 46%; }
+  .hero[data-lens="recta"] { --align: 76%; }
   h1 { font-size: 8.25vw; }
   .statement { padding-bottom: 3.6rem; }
   .actions { gap: 1.25rem; }
@@ -440,19 +487,23 @@ html:has(dialog[open]) { overflow: hidden; }
     --align: 92%;
     --height: min(100svh,58rem);
   }
-  .hero[data-photo="1"] { --align: 80%; }
-  .hero[data-photo="2"] { --align: 100%; }
+  .hero[data-lens="curva"] { --align: 80%; }
+  .hero[data-lens="recta"] { --align: 100%; }
   .hero::after {
     content: "";
     position: absolute;
     inset: 0 0 var(--photo-height);
     z-index: -1;
     opacity: .36;
-    background: url(assets/ruta-los-lagos.webp) left center / cover;
+    background: var(--panorama, url(assets/ruta-atacama-noche.webp)) left center / cover;
     mask-image: linear-gradient(to bottom, black 45%, transparent);
   }
-  .hero[data-photo="1"]::after { background-image: url(assets/ruta-atacama.webp); }
-  .hero[data-photo="2"]::after { background-image: url(assets/ruta-santiago.webp); }
+  .hero.starry::after {
+    opacity: .78;
+    background-size: auto 240%;
+    background-position: 71% top;
+    mask-image: linear-gradient(to bottom, black, #0009 45%, transparent);
+  }
   .scenery, .locator-layer {
     top: auto;
     bottom: 0;
@@ -522,7 +573,7 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 
 /* La estela tiene su propia capa. El lienzo nunca intercepta gestos ni clics. */
-.particles {
+.particles, .starlight {
   position: absolute;
   bottom: 0;
   left: 0;
@@ -544,5 +595,5 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (max-width: 25rem) {
   .scene-controls { gap: .25rem; }
   .motion { width: 2rem; }
-  .place { max-width: calc(100% - 8.25rem); }
+  .place { max-width: calc(100% - 8.25rem); gap: .32rem; white-space: nowrap; }
 }

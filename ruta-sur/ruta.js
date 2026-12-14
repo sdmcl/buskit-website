@@ -52,20 +52,47 @@
 
   const hero = get('.hero');
   const scenes = all('.scene');
-  const landscapes = ['Región de Los Lagos, Chile', 'Desierto de Atacama, Chile', 'Santiago, Chile'];
+  const cities = get('.destinations');
+  const cityPicker = get('.place select');
+  const counter = get('.counter');
+  const number = n => String(n).padStart(2, '0');
   let photo = 0;
-  function showPhoto(direction) {
+
+  const destinations = scenes.map((scene, index) => {
+    const name = scene.dataset.city;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.append(get('.place .icon').cloneNode(true), name);
+    button.addEventListener('click', () => showPhoto(index));
+    cities.appendChild(button);
+    cityPicker.add(new Option(name, String(index)));
+    return button;
+  });
+  counter.style.setProperty('--total', scenes.length);
+  counter.querySelector('span').textContent = number(scenes.length);
+
+  function showPhoto(index) {
     scenes[photo].classList.remove('current');
-    photo = (photo + direction + scenes.length) % scenes.length;
-    scenes[photo].classList.add('current');
+    photo = (index + scenes.length) % scenes.length;
+    const current = scenes[photo];
+    current.classList.add('current');
+    hero.dataset.lens = current.dataset.lens;
     hero.dataset.photo = photo;
-    get('.counter b').textContent = String(photo + 1).padStart(2, '0');
-    get('.place span').textContent = landscapes[photo];
+    hero.style.setProperty('--panorama', 'url("' + current.querySelector('.landscape').src + '")');
+    hero.classList.toggle('starry', current.hasAttribute('data-stars'));
+    counter.style.setProperty('--index', photo);
+    counter.querySelector('b').textContent = number(photo + 1);
+    destinations.forEach((button, i) => button.setAttribute('aria-pressed', i === photo));
+    get('.place span').textContent = current.dataset.city;
+    cityPicker.value = String(photo);
   }
-  hero.addEventListener('nextlandscape', () => showPhoto(1));
-  const [back, forward] = all('.scene-controls button');
-  back.addEventListener('click', () => showPhoto(-1));
-  forward.addEventListener('click', () => showPhoto(1));
+  showPhoto(0);
+  cityPicker.addEventListener('change', () => showPhoto(cityPicker.selectedIndex));
+  const nextScene = () => showPhoto(photo + 1);
+  hero.addEventListener('nextlandscape', nextScene);
+  const [back, forward] = all('.scene-controls > .circle');
+  back.addEventListener('click', () => showPhoto(photo - 1));
+  forward.addEventListener('click', nextScene);
   let touch;
   hero.addEventListener('touchstart', event => {
     touch = event.touches.length === 1 ? event.touches[0] : null;
@@ -74,7 +101,7 @@
     if (!touch) return;
     const dx = event.changedTouches[0].clientX - touch.clientX;
     const dy = event.changedTouches[0].clientY - touch.clientY;
-    if (Math.abs(dx) > Math.max(60, Math.abs(dy) * 1.6)) showPhoto(dx > 0 ? -1 : 1);
+    if (Math.abs(dx) > Math.max(60, Math.abs(dy) * 1.6)) showPhoto(photo + (dx > 0 ? -1 : 1));
     touch = null;
   }, { passive: true });
 
