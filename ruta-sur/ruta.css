@@ -336,7 +336,7 @@ h1 span { color: var(--mint); }
   height: var(--stem);
   background: linear-gradient(white, var(--mint));
 }
-.locator span, .map-status::before {
+.locator span {
   width: .6rem;
   aspect-ratio: 1;
   border-radius: 100%;

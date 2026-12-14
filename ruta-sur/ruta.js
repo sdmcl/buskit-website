@@ -117,8 +117,6 @@
 
   const steps = all('.steps button');
   const map = get('.map');
-  const states = ['En origen', 'En ruta', 'En destino'];
-  let point = 1;
   function showStage(index) {
     steps.forEach((step, i) => {
       const selected = index === i;
@@ -126,20 +124,12 @@
       document.getElementById(step.getAttribute('aria-controls')).hidden = !selected;
     });
     map.dataset.stage = index;
-    const location = ['En origen', 'En ruta', 'Temuco', 'En ruta', 'En destino'];
-    if (index === 1) map.dataset.point = point;
-    else delete map.dataset.point;
-    get('.map-status').textContent = index === 1 ? location[point] : states[index] || 'Trayecto';
-    get('.vehicle').hidden = index === -1;
+    map.dispatchEvent(new Event('fleetstage'));
   }
   steps.forEach((step, i) => step.addEventListener('click', () => {
     showStage(step.getAttribute('aria-expanded') === 'true' ? -1 : i);
   }));
   showStage(1);
-  get('#ingenieria').addEventListener('gpschange', event => {
-    point = event.detail;
-    if (map.dataset.stage === '1') showStage(1);
-  });
 
   // Las anclas de la portada original abren el panel correspondiente, incluso con file://.
   const tabs = all('[role=tab]');

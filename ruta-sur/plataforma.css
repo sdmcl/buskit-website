@@ -60,93 +60,6 @@
   border-radius: clamp(1.4rem,2vw,2.5rem);
   background: var(--sea);
 }
-.map { color: white; isolation: isolate; container-type: inline-size; }
-.map > img { width: 100%; aspect-ratio: 6/5; }
-.map span, .map figcaption { position: absolute; }
-.map figcaption, .map-status {
-  display: flex;
-  align-items: center;
-  gap: .7em;
-  font-size: clamp(.78rem,2.4cqw,1.12rem);
-  font-weight: 580;
-}
-.map figcaption { left: 5%; top: 6%; }
-.map figcaption svg { color: var(--mint); width: 1.4em; }
-.map-note { bottom: 6%; right: 5%; color: #c8dbdf; font-size: clamp(.68rem,2.2cqw,1rem); }
-.map-status {
-  bottom: 5%;
-  left: 5%;
-  padding: .6em 1.1em;
-  background: #021a27cc;
-  border-radius: 2rem;
-  border: 1px solid #d7ffff44;
-  backdrop-filter: blur(12px);
-  color: white;
-}
-.map-status::before { content: ""; width: .54em; box-shadow: 0 0 .6rem #50e9d9b0; }
-.city {
-  font-weight: 600;
-  font-size: clamp(.8rem,3.1cqw,1.6rem);
-  letter-spacing: -.02em;
-  text-shadow: 0 1px 8px #001121, 0 1px 2px #00121e;
-}
-.start { top: 82%; left: 48%; transform: translateY(-50%); }
-.stop { top: 60%; right: 66%; transform: translateY(-50%); }
-.end { top: 15%; right: 40%; transform: translateY(-50%); }
-.pacific {
-  left: 14%;
-  top: 40%;
-  transform: translate(-50%,-50%);
-  color: #93c9dd;
-  text-align: center;
-  line-height: 1.16;
-  font-size: clamp(.65rem,2.25cqw,1.15rem);
-  font-style: italic;
-}
-.vehicle {
-  display: grid;
-  place-items: center;
-  left: 37.5%;
-  top: 70%;
-  transform: translate(-50%,-50%);
-  width: 8.5%;
-  aspect-ratio: 1;
-  border-radius: 100%;
-  color: #062938;
-  background: var(--mint);
-  border: 2px solid #ccfffb;
-  box-shadow: 0 0 0 1.5cqw #39eed442,0 0 0 3.2cqw #39eed41f,0 0 3cqw #003a44;
-}
-.vehicle .icon { width: 58%; height: 58%; }
-.map[data-stage="0"] .vehicle, .map[data-point="0"] .vehicle { left: 40%; top: 82%; }
-.map[data-point="2"] .vehicle { left: 41.667%; top: 60%; }
-.map[data-point="3"] .vehicle { left: 53.333%; top: 40%; }
-.map[data-stage="2"] .vehicle, .map[data-point="4"] .vehicle { left: 67.5%; top: 15%; }
-@supports (offset-path: shape(from 0% 0%, line to 100% 100%)) {
-  /* Posiciones de la carretera normalizadas al tamaño del mapa. */
-  .map[data-stage] .vehicle {
-    top: 0;
-    left: 0;
-    transform: none;
-    offset-rotate: 0deg;
-    offset-path: shape(from 40% 82%, line to 39.167% 80%, line to 37.5% 78.5%, line to 37.083% 77%,
-      line to 37.5% 74%, line to 37.083% 72.5%, line to 37.5% 70%, line to 38.75% 68.5%,
-      line to 39.167% 66.5%, line to 40% 65.5%, line to 40% 63.5%, line to 41.667% 60%,
-      line to 41.667% 58%, line to 42.5% 56.5%, line to 44.167% 55%, line to 45% 53.5%,
-      line to 45% 51%, line to 45.833% 49.5%, line to 48.333% 47%, line to 49.583% 46.5%,
-      line to 50.833% 45%, line to 51.667% 42%, line to 53.333% 40%, line to 56.25% 38%,
-      line to 57.083% 37%, line to 57.5% 34%, line to 58.333% 33%, line to 60% 32%,
-      line to 61.25% 30%, line to 61.667% 27.5%, line to 61.25% 25.5%, line to 61.667% 23.5%,
-      line to 63.333% 21.5%, line to 64.167% 19.5%, line to 66.25% 18%, line to 67.5% 15%);
-    offset-distance: 16.103%;
-    transition: offset-distance .75s ease;
-  }
-  .map[data-stage="0"] .vehicle, .map[data-point="0"] .vehicle { offset-distance: 0%; }
-  .map[data-point="2"] .vehicle { offset-distance: 29.985%; }
-  .map[data-point="3"] .vehicle { offset-distance: 61.031%; }
-  .map[data-stage="2"] .vehicle, .map[data-point="4"] .vehicle { offset-distance: 100%; }
-}
-
 /* Sistemas */
 .products { padding-top: clamp(4.3rem,5.5vw,7rem); }
 .products h2 { text-align: center; }
@@ -275,8 +188,6 @@ footer a .icon { transform: rotate(180deg); }
   .steps button .icon:first-child { width: 1.25rem; }
   .steps p { font-size: .94rem; padding: 0 0 1.15rem; }
   .text-link { font-size: .98rem; margin-top: 1.15rem; }
-  .map .city { font-size: .75rem; }
-  .vehicle { border-width: 1px; }
   .tabs { width: 100%; margin: 1.6rem 0 2.2rem; padding: .28rem; }
   .tabs button { font-size: clamp(.8rem,3.4vw,1rem); padding: .8rem 0; gap: .4rem; justify-content: center; }
   .tabs .icon { width: 1.05rem; height: 1.05rem; }
@@ -292,6 +203,4 @@ footer a .icon { transform: rotate(180deg); }
 }
 @media (max-width: 23rem) {
   .tabs .icon { display: none; }
-  .map .city, .map .pacific { font-size: .68rem; }
-  .map-status, .map figcaption { font-size: .68rem; }
 }

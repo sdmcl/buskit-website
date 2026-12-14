@@ -149,7 +149,7 @@
   const modal = document.querySelector('.tour');
   const seconds = 6;
   let scene, elapsed, frame, previous, visible = false;
-  let seat, point, currentStatus;
+  let seat, currentStatus;
   const clamp = n => Math.min(1, Math.max(0, n));
   const ease = t => .5 - .5 * Math.cos(Math.PI * clamp(t));
 
@@ -211,11 +211,6 @@
     const u = t / seconds;
     const moving = scene === 2 || scene === 4;
     const distance = [0, 0, ease(u) / 2, .5, .5 + ease(u) / 2, 1][scene];
-    const nextPoint = Math.round(distance * 4);
-    if (nextPoint !== point) {
-      point = nextPoint;
-      lab.dispatchEvent(new CustomEvent('gpschange', { detail: point }));
-    }
     route.style.setProperty('--distance', distance * 100 + '%');
     milestones.forEach((stop, i) => stop.classList.toggle('reached', distance >= i / 2));
     bars[scene].style.setProperty('--fill', u);
