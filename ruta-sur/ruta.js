@@ -6,7 +6,7 @@
   const toggle = get('.toggle');
   const solutions = get('.solutions');
   const menu = get('#menu');
-  const smallScreen = matchMedia('(max-width: 56rem)');
+  const smallScreen = matchMedia('(max-width: 61.99rem)');
 
   function setMenu(open) {
     toggle.setAttribute('aria-expanded', String(open));
@@ -62,6 +62,7 @@
     get('.counter b').textContent = String(photo + 1).padStart(2, '0');
     get('.place span').textContent = landscapes[photo];
   }
+  hero.addEventListener('nextlandscape', () => showPhoto(1));
   const [back, forward] = all('.scene-controls button');
   back.addEventListener('click', () => showPhoto(-1));
   forward.addEventListener('click', () => showPhoto(1));
@@ -96,7 +97,7 @@
     });
     map.dataset.stage = index;
     const point = Number(get('#position').value);
-    const location = ['En origen', 'En ruta', 'Puerto Varas', 'En ruta', 'En destino'];
+    const location = ['En origen', 'En ruta', 'Temuco', 'En ruta', 'En destino'];
     if (index === 1) map.dataset.point = point;
     else delete map.dataset.point;
     get('.map-status').textContent = index === 1 ? location[point] : states[index] || 'Trayecto';
@@ -154,19 +155,26 @@
     if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey ||
         event.altKey || event.shiftKey) return;
     event.preventDefault();
-    if (location.hash !== link.hash) history.pushState(null, '', link.hash);
-    openSection(link.hash);
+    function follow() {
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      openSection(link.hash);
+    }
+    if (link.closest('.locator-layer')) {
+      const request = new CustomEvent('explorecoach', { cancelable: true, detail: follow });
+      if (!hero.dispatchEvent(request)) return;
+    }
+    follow();
   });
   window.addEventListener('hashchange', () => openSection(location.hash || '#home'));
   if (location.hash) window.addEventListener('load', () => openSection(location.hash), { once: true });
 
   // Un recorrido por las áreas del sistema. El avance automático solo empieza al abrirlo.
   const story = [
-    ['marcopolo-g8-tec-buskit', 'Antes de salir', 'Tráfico programa el servicio, asigna un bus y define la tripulación que hará el viaje.', 'programacion'],
-    ['agencia-bus', 'En la boletería', 'La agencia consulta los asientos disponibles para el tramo y registra el pasaje en la caja del turno.', 'pasajes'],
-    ['despacho-encomiendas', 'En la bodega', 'El equipo de carga registra cada bulto y prepara el manifiesto de despacho hacia la agencia de destino.', 'encomiendas'],
-    ['venta-a-bordo', 'A bordo', 'La tripulación verifica los pasajes y puede vender, cobrar e imprimir nuevos boletos con KLAP.', 'venta-a-bordo'],
-    ['buskit-en-ruta', 'En carretera', 'Tráfico consulta la ubicación del bus por GPS e informa a la próxima agencia para que pueda recibirlo.', 'seguimiento']
+    ['../assets/marcopolo-g8-tec-buskit.webp', 'Antes de salir', 'Tráfico programa el viaje de Puerto Montt a Santiago con escala en Temuco y asigna el bus y la tripulación.', 'programacion'],
+    ['../assets/agencia-bus.webp', 'En la boletería', 'La agencia consulta los asientos disponibles para el tramo y registra el pasaje en la caja del turno.', 'pasajes'],
+    ['assets/encomiendas-buskit.webp', 'En la bodega', 'El equipo de carga identifica cada bulto y prepara el manifiesto de despacho hacia la agencia de destino.', 'encomiendas'],
+    ['../assets/venta-a-bordo.webp', 'A bordo', 'La tripulación verifica los pasajes y puede vender, cobrar e imprimir nuevos boletos con KLAP.', 'venta-a-bordo'],
+    ['../assets/buskit-en-ruta.webp', 'En carretera', 'Tráfico consulta la ubicación del bus por GPS e informa a la próxima agencia para que pueda recibirlo.', 'seguimiento']
   ];
   const tour = get('.tour');
   const pause = get('.pause');
@@ -196,7 +204,7 @@
   function showScene(index) {
     current = (index + story.length) % story.length;
     const [image, title, detail, target] = story[current];
-    get('.frame').src = '../assets/' + image + '.webp';
+    get('.frame').src = image;
     get('.story-copy h2').textContent = title;
     get('.story-copy p').textContent = detail;
     storyLink.href = '#' + target;

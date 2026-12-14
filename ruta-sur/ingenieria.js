@@ -115,15 +115,17 @@
     const trip = Number(leg.value);
     const mask = occupied(seat);
     const unavailable = Boolean(mask & trip);
-    const ownSale = sales.some(order => order.seat === seat && order.leg === trip);
+    const ownSale = sales.find(order => order.seat === seat && order.leg === trip);
     const label = find('.seat-state');
     const hint = find('#seat-hint');
     find('#cab-label').textContent = decks[area].label + ' · Disponibilidad por tramo';
     find('#seat-title').textContent = 'Asiento ' + format(seat);
     label.textContent = ownSale ? 'Venta simulada' : unavailable ? 'Ocupado' : 'Disponible';
     label.classList.toggle('taken', unavailable);
-    if (mask === 1) hint.textContent = 'El pasajero que subió en Osorno baja en Puerto Varas. Desde ahí puedes vender el asiento otra vez.';
-    else if (mask === 2) hint.textContent = 'Libre hasta Puerto Varas. Desde allí viaja otro pasajero hasta Puerto Montt.';
+    if (ownSale?.mobile) {
+      hint.textContent = 'Pasaje de convenio emitido desde el celular. El asiento queda ocupado desde Puerto Montt hasta Santiago.';
+    } else if (mask === 1) hint.textContent = 'El pasajero que subió en Puerto Montt baja en Temuco. Desde ahí puedes vender el asiento otra vez.';
+    else if (mask === 2) hint.textContent = 'Libre hasta Temuco. Desde allí viaja otro pasajero hasta Santiago.';
     else if (mask === 3) hint.textContent = 'Ambos tramos están ocupados. El sistema evita vender el mismo asiento dos veces en un tramo.';
     else hint.textContent = 'Hay cupo en ambos tramos. Selecciona un recorrido y observa qué parte se ocupa.';
 
@@ -189,6 +191,22 @@
     const { start, count } = decks[area];
     chooseSeat(start + (selected[area] - start + (index ? 1 : -1) + count) % count);
   }));
+  const mobile = connectMobile({
+    deck: decks.lower, format, occupied, sales,
+    showSale(sale) {
+      if (!sale) return;
+      leg.value = String(sale.leg);
+      chooseSeat(sale.seat);
+      setMode('layers');
+    },
+    showCargo() {
+      inspect('cargo');
+      setMode('layers');
+    }
+  });
+  document.getElementById('celular').addEventListener('availabilitychange', () => {
+    if (decks[area]) updateSeats();
+  });
   leg.addEventListener('change', updateSeats);
   seatAction.addEventListener('click', () => {
     const seat = selected[area];
@@ -205,15 +223,16 @@
     }
     if (mode === 'exterior') setMode('interior');
     updateSeats();
+    mobile.refreshSeats();
   });
 
   // Los puntos del gráfico y el mapa representan el mismo recorrido ilustrativo.
   const locations = [
-    ['Osorno', 0, 'El bus está en el terminal de origen. Tráfico identifica el vehículo asignado.'],
-    ['En ruta', 86, 'El último reporte ubica el bus entre Osorno y Puerto Varas.'],
-    ['Puerto Varas', 0, 'El bus se detiene en la escala. Aquí termina el primer tramo del servicio.'],
-    ['En ruta', 78, 'El bus salió de Puerto Varas y se acerca a la agencia de destino.'],
-    ['Puerto Montt', 0, 'El vehículo llegó al terminal de destino. El equipo puede cerrar el servicio.']
+    ['Puerto Montt', 0, 'El bus está en el terminal de origen. Tráfico identifica el vehículo asignado.'],
+    ['En ruta', 86, 'El último reporte ubica el bus entre Puerto Montt y Temuco.'],
+    ['Temuco', 0, 'El bus se detiene en la escala. Aquí termina el primer tramo del servicio.'],
+    ['En ruta', 78, 'El bus salió de Temuco y avanza por la Ruta 5 Sur hacia Santiago.'],
+    ['Santiago', 0, 'El vehículo llegó al terminal de destino. El equipo puede cerrar el servicio.']
   ];
   const position = find('#position');
   const gpsArrows = all('#lab-location .circle');
@@ -264,12 +283,20 @@
   function reset() {
     selected = { lower: 9, upper: 13 };
     sales.length = 0;
+    mobile.reset();
     leg.value = '2';
     locate(1);
     track(0);
     inspect('lower');
     setMode('exterior');
   }
+  lab.addEventListener('assemble', () => {
+    setMode('layers');
+    lab.classList.add('assembling');
+  });
+  coach.addEventListener('animationend', event => {
+    if (event.animationName === 'blueprint') lab.classList.remove('assembling');
+  });
   find('.restore').addEventListener('click', reset);
   reset();
 })();

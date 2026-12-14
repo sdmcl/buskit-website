@@ -108,7 +108,7 @@ img { display: block; max-width: 100%; height: auto; }
 #menu, #menu > a, .solutions summary, .submenu a { display: flex; align-items: center; }
 #menu {
   font-size: clamp(.93rem, 1.1vw, 1.08rem);
-  gap: clamp(1.4rem, 3vw, 3.4rem);
+  gap: clamp(1.25rem, 2.1vw, 2.75rem);
   letter-spacing: -.015em;
   font-weight: 550;
 }
@@ -179,6 +179,10 @@ img { display: block; max-width: 100%; height: auto; }
 .scene { opacity: 0; transition: opacity .65s; }
 .scene.current { opacity: 1; }
 .scene img { max-width: none; }
+.scenery.driving .finish { visibility: hidden; }
+.driving .trace { display: none; }
+.hero.departing .locator { opacity: 0; }
+.hero.departing .coach-link { pointer-events: none; }
 .trace {
   fill: none;
   stroke: #63ffed;
@@ -272,7 +276,7 @@ h1 span { color: var(--mint); }
   font-size: clamp(.82rem, .97vw, 1.08rem);
   font-weight: 590;
   white-space: nowrap;
-  transition: left .64s, top .64s, background-color .2s;
+  transition: opacity .22s, background-color .2s;
 }
 .locator .icon { color: var(--mint); width: 1.38em; height: 1.38em; }
 .locator:hover { background: var(--ink); border-color: var(--mint); }
@@ -385,7 +389,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero[data-photo="2"] { --align: 76%; }
   .operators { column-gap: 4vw; }
 }
-@media (max-width: 56rem) {
+@media (max-width: 61.99rem) {
   :root { --bar: 4.75rem; --gap: max(1.3rem,5.6vw); }
   .bar { grid-template-columns: 1fr auto auto; gap: 1.25rem; }
   .brand { width: 7.45rem; }
@@ -410,6 +414,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .submenu a { padding-block: .75rem; }
   .submenu .icon { color: var(--mint); }
   .submenu a:hover, .submenu a:focus-visible { background: #ffffff14; }
+}
+@media (max-width: 56rem) {
   .hero { --align: 72%; --height: 38rem; }
   .hero[data-photo="1"] { --align: 46%; }
   .hero[data-photo="2"] { --align: 76%; }
@@ -431,22 +437,22 @@ html:has(dialog[open]) { overflow: hidden; }
   .hero {
     --photo-height: clamp(19rem, 90vw, 30rem);
     --picture: calc(var(--photo-height) * 2.09);
-    --align: 80%;
+    --align: 92%;
     --height: min(100svh,58rem);
   }
-  .hero[data-photo="1"] { --align: 67%; }
-  .hero[data-photo="2"] { --align: 94%; }
+  .hero[data-photo="1"] { --align: 80%; }
+  .hero[data-photo="2"] { --align: 100%; }
   .hero::after {
     content: "";
     position: absolute;
     inset: 0 0 var(--photo-height);
     z-index: -1;
     opacity: .36;
-    background: url(assets/los-lagos.webp) left center / cover;
+    background: url(assets/ruta-los-lagos.webp) left center / cover;
     mask-image: linear-gradient(to bottom, black 45%, transparent);
   }
-  .hero[data-photo="1"]::after { background-image: url(assets/atacama.webp); }
-  .hero[data-photo="2"]::after { background-image: url(assets/santiago.webp); }
+  .hero[data-photo="1"]::after { background-image: url(assets/ruta-atacama.webp); }
+  .hero[data-photo="2"]::after { background-image: url(assets/ruta-santiago.webp); }
   .scenery, .locator-layer {
     top: auto;
     bottom: 0;
@@ -483,6 +489,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .story-actions { gap: .5rem; }
   .story-actions .pill { padding-inline: 1rem; font-size: .9rem; min-height: 2.8rem; gap: .5rem; }
   .frame { object-position: 66% center; }
+  .frame[src*="encomiendas-buskit"] { object-position: 34% center; }
 }
 @media (max-width: 25rem) {
   .brand { width: 6.45rem; }
@@ -502,7 +509,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .actions { gap: .7rem; }
   .actions .pill .icon { display: none; }
   .actions > * { white-space: nowrap; }
-  .hero { --align: 82%; }
+  .hero { --align: 96%; }
   .scene-controls .circle { width: 2.35rem; height: 2.35rem; }
   .actions .pill { font-size: .8rem; padding-inline: .7rem; }
   .watch { font-size: .78rem; }

@@ -9,8 +9,8 @@
   transition: stroke .3s;
 }
 .coach-link:hover path { stroke: #58fff0a8; }
-@media (min-width: 56.01rem) and (max-width: 68rem) {
-  #menu { gap: 1.1rem; font-size: .87rem; }
+@media (min-width: 62rem) and (max-width: 71rem) {
+  #menu { gap: clamp(.68rem, 4vw - 1.55rem, 1.15rem); font-size: .85rem; }
 }
 
 .lab {
@@ -33,7 +33,16 @@
 .lab-tools span { color: var(--faint); }
 .restore { gap: .55rem; font-weight: 520; min-height: 2.75rem; }
 .restore .icon { width: 1.05rem; color: var(--mint); }
-.restore:hover { color: var(--mint); }
+.back-road { display: flex; align-items: center; gap: .4rem; min-height: 2.75rem; }
+.back-road .icon { width: 1.05rem; color: var(--mint); }
+.restore:hover, .back-road:hover { color: var(--mint); }
+@media (max-width: 76rem) {
+  .lab-tools { gap: .7rem; font-size: .85rem; }
+}
+@media (max-width: 26rem) {
+  .lab-tools { flex-wrap: wrap; row-gap: 0; }
+  .lab-tools span { width: 100%; }
+}
 .workbench {
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(21rem,30vw,32rem);
@@ -66,6 +75,16 @@
   cursor: pointer;
 }
 .floor-light { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .lab.assembling .coach { animation: blueprint .85s ease-out; }
+  .lab.assembling .probes { animation: connect-pins .9s ease-out; }
+  @keyframes blueprint {
+    0% { opacity: .22; filter: brightness(2.5) drop-shadow(0 0 16px #25ffe3); }
+    37% { opacity: .94; filter: brightness(1.45) drop-shadow(0 0 7px #25ffe3); }
+    100% { opacity: 1; filter: none; }
+  }
+  @keyframes connect-pins { 0%, 27% { opacity: 0; } 100% { opacity: 1; } }
+}
 .guides { stroke: #88e9e699; stroke-width: 1.1; stroke-dasharray: 6 6; }
 .guides, .cutaway, .waves, .shipment {
   opacity: 0;

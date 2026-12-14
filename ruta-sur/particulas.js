@@ -9,11 +9,13 @@
   const mobile = matchMedia('(max-width: 46rem)');
   const tour = document.querySelector('.tour');
 
-  // Trazados en coordenadas originales. La carrocería tapa la estela de la ruta.
-  // Los puntos de luz del primer plano recorren la silueta y sus detalles interiores.
+  // Coordenadas de diseño por paisaje. El eje de avance sigue la pendiente
+  // del carril. La pintura se proyecta dentro de un contorno vectorial cerrado.
   const layers = [
     {
-      body: 'M1084 670Q1073 589 1100 490Q1112 438 1129 410Q1144 383 1203 378L1520 346L1585 349Q1605 349 1607 373Q1612 427 1606 526L1572 550Q1562 577 1547 571Q1530 592 1517 577L1395 630Q1376 673 1346 650Q1328 688 1303 671L1231 692Q1159 687 1084 670Z',
+      body: 'M1084 666Q1078 645 1084 591L1098 497Q1111 437 1130 408Q1142 383 1200 379L1504 349Q1548 344 1590 350Q1605 350 1607 373Q1611 413 1605 526L1572 548Q1567 576 1547 570Q1539 588 1518 577L1393 628Q1380 666 1350 653Q1332 689 1302 671L1230 691Q1126 680 1084 666Z',
+      nose: [1155,690], slope: .39, travel: [248,130], lamps: [[1086,657],[1217,675]],
+      roof: [1320,371], contact: [1592,539],
       lines: 'M1128 411Q1178 426 1264 416L1606 361M1098 494Q1174 513 1244 503L1598 407Q1608 404 1606 367M1084 594Q1156 626 1235 602Q1238 510 1265 421Q1272 391 1327 390L1591 354M1081 626Q1126 704 1259 629M1258 668L1300 591L1606 480M1307 560L1350 473Q1383 451 1594 409M1326 521L1556 459',
       wheels: [[1324,638,17,31],[1372,616,15,27],[1536,549,10,21],[1560,541,9,20]],
       beam: [1050,1620],
@@ -21,7 +23,9 @@
       near: 'M1609 522C1393 629 1290 662 1152 689C991 716 916 667 760 859'
     },
     {
-      body: 'M936 708Q925 573 961 489Q972 449 1027 444L1346 416L1424 419Q1448 419 1451 455L1455 608L1422 626Q1417 652 1398 640Q1387 663 1369 647L1237 685Q1223 715 1194 697Q1182 727 1158 718L1083 729Q998 729 936 708Z',
+      body: 'M936 706Q930 653 941 562Q953 493 971 467Q983 449 1027 444L1347 416L1420 420Q1448 418 1451 466L1454 608L1423 626Q1419 648 1396 641Q1388 662 1367 649L1235 689Q1223 719 1193 700Q1185 728 1156 719L1082 728Q986 724 936 706Z',
+      nose: [1010,726], slope: .32, travel: [275,45], lamps: [[938,698],[1072,713]],
+      roof: [1214,428], contact: [1440,620],
       lines: 'M970 468L1106 469L1446 427M945 547Q1012 564 1086 555L1141 516L1100 526M936 632Q1003 662 1085 645Q1081 534 1107 470Q1116 447 1168 451L1432 422M936 672Q1000 731 1109 663M1106 705L1142 638L1452 559M1151 610L1191 526Q1262 502 1447 477M1170 569L1406 528',
       wheels: [[1170,688,15,24],[1217,671,13,23],[1384,623,9,19],[1410,616,9,18]],
       beam: [916,1475],
@@ -29,7 +33,9 @@
       near: 'M1455 583C1253 658 1168 681 1007 724C817 768 772 678 590 896'
     },
     {
-      body: 'M1063 690Q1052 515 1107 391Q1120 356 1247 348L1338 347L1730 409Q1747 411 1749 464L1753 644L1707 659Q1698 686 1674 675Q1658 693 1635 672L1450 689Q1439 716 1390 701Q1370 728 1339 704L1212 702L1063 690Z',
+      body: 'M1064 680Q1055 647 1062 589L1075 485Q1090 416 1108 390Q1128 356 1247 349L1338 348L1729 409Q1747 412 1749 464L1753 645L1708 659Q1700 685 1675 676Q1661 693 1635 674L1449 692Q1438 715 1392 701Q1370 728 1338 705L1212 702Q1111 707 1064 680Z',
+      nose: [1157,708], slope: .126, travel: [223,153], lamps: [[1068,664],[1220,679]],
+      roof: [1383,356], contact: [1740,649],
       lines: 'M1109 389L1271 377L1746 420M1074 480Q1156 494 1249 475L1265 439L1320 438M1065 594Q1163 610 1245 594Q1248 458 1275 378Q1285 348 1349 368L1743 418M1061 637Q1118 706 1279 622M1280 674L1326 595L1754 580M1335 566L1385 466Q1444 447 1746 479M1364 519L1688 528',
       wheels: [[1361,671,20,34],[1422,662,19,34],[1657,642,11,25],[1693,633,12,25]],
       beam: [1040,1760],
@@ -54,9 +60,28 @@
   function prepare(index) {
     const layer = layers[index];
     if (layer.mask) return layer;
-    layer.image = hero.querySelectorAll('.scene img')[index];
+    const scene = hero.querySelectorAll('.scene')[index];
+    layer.image = scene.querySelector('.finish');
+    layer.background = scene.querySelector('.landscape');
     layer.mask = new Path2D(layer.body);
     layer.edges = sample(layer.body + layer.lines, 2.6);
+    layer.shell = new Path2D(layer.lines);
+    layer.fragments = [];
+    const [left, right] = layer.beam;
+    const step = 7;
+    for (let y = 330; y < 736; y += step) {
+      for (let x = left; x < right; x += step) {
+        if (!ctx.isPointInPath(layer.mask, x, y)) continue;
+        // El frente de desintegración avanza desde la cola hacia los faros.
+        const delay = .42 * (right - x) / (right - left) + random() * .13;
+        const angle = random() * Math.PI * 2;
+        const radius = 75 + random() * 325;
+        layer.fragments.push({
+          x, y, delay, vx: radius * Math.cos(angle) + 115, vy: radius * Math.sin(angle) - 88,
+          spin: random() * 2 - 1, light: random()
+        });
+      }
+    }
     for (const [cx, cy, rx, ry] of layer.wheels) {
       for (let angle = 0; angle < Math.PI * 2; angle += .115) {
         layer.edges.push({ x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) });
@@ -75,7 +100,7 @@
     seed = (seed * 16807) % 2147483647;
     return seed / 2147483647;
   }
-  const dust = Array.from({ length: 940 }, () => ({
+  const dust = Array.from({ length: 650 }, () => ({
     u: random(), spread: random() - .5, size: random(), phase: random() * 6.28
   }));
   const glow = document.createElement('canvas');
@@ -96,8 +121,8 @@
   }
 
   function traceRoad(points, time, distant) {
-    const rows = distant ? 5 : 23;
-    const columns = mobile.matches ? 122 : 213;
+    const rows = distant ? 6 : 17;
+    const columns = mobile.matches ? 108 : 176;
     const drift = time * (distant ? .12 : .055);
     for (let i = 0; i < columns; i++) {
       const u = (i / columns + drift) % 1;
@@ -126,93 +151,303 @@
     }
   }
 
-  function drawCoach(layer, time) {
-    // El recorte deja la fotografía intacta y evita que la carretera atraviese el bus.
-    ctx.save();
-    ctx.clip(layer.mask);
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    const [left, right] = layer.beam;
-    const scan = right + 170 - (right - left + 340) * (time % 16 - .3) / 3.7;
-    if (scan > left - 170 && scan < right + 170) {
-      const band = ctx.createLinearGradient(scan - 150, 0, scan + 150, 0);
-      band.addColorStop(0, '#06203300');
-      band.addColorStop(.48, '#012839bd');
-      band.addColorStop(.57, '#033f51ce');
-      band.addColorStop(1, '#00384a00');
-      ctx.fillStyle = band;
-      ctx.globalAlpha = 1;
-      ctx.fillRect(left, 310, right - left, 440);
-      ctx.fillStyle = '#70fff0';
-      for (let x = left; x < right; x += 5) {
-        const strength = 1 - Math.abs(x - scan) / 134;
-        if (strength <= 0) continue;
-        for (let y = 320; y <= 730; y += 5) {
-          ctx.globalAlpha = strength * (.4 + .31 * Math.sin(y * .7 + x * 6 + time));
-          ctx.fillRect(x, y, 1.5, 1.5);
-        }
-      }
-    }
-    ctx.restore();
-    for (let i = 0; i < layer.edges.length; i++) {
-      const { x, y } = layer.edges[i];
-      const energy = Math.max(0, 1 - Math.abs(x - scan) / 165);
-      const scatter = energy * energy * Math.sin(i * 1.32);
-      const twinkle = Math.sin(time * 1.3 + i * .023);
-      spark(x + scatter * 1.7, y - scatter * 2.5, 1.9 + energy * 3.3, .09 + .09 * twinkle + energy);
-      if (energy > 0 && i % 3 === 0) {
-        spark(x + scatter * 62, y + Math.cos(i) * energy * 49, 4, energy * .8);
-      }
-    }
+  const scenery = canvas.parentElement;
+  const target = hero.querySelector('.coach-link svg');
+  const outline = target.querySelector('path');
+  const locator = hero.querySelector('.locator');
+  const clamp = x => Math.min(1, Math.max(0, x));
+  const smooth = x => x * x * (3 - 2 * x);
+  const duration = 10800;
+  const assembly = 1380;
+  let layer, elapsed = 0, frame, last, entering = 0, leaving = 0, follow;
+  let paused = reduced.matches;
+  let visible = true;
+  let ready = false;
+  let framing;
+
+  // El encuadre se mide al cambiar de paisaje o de pantalla, fuera del ciclo de dibujo.
+  function fit() {
+    const bounds = canvas.getBoundingClientRect();
+    const margin = 12;
+    const available = mobile.matches ? margin : Math.max(...['h1', '.actions', '.lead'].map(
+      selector => hero.querySelector(selector).getBoundingClientRect().right)) + margin;
+    const px = canvas.width / bounds.width;
+    const left = (available - bounds.left) * px;
+    const right = (hero.clientWidth - margin - bounds.left) * px;
+    const [nose] = layer.nose;
+    const [front, rear] = layer.beam;
+    const maxScale = Math.min(1 / .9, (right - left) / (rear - front));
+    const far = Math.min(layer.travel[0], right - nose - (rear - nose) * maxScale * .9 / 1.38);
+    const end = Math.max(-layer.travel[1], left - nose + (nose - front) * maxScale);
+    framing = { maxScale, far, end };
   }
 
-  let layer, elapsed = 0, last = 0, frame = 0, visible = true;
-  let paused = reduced.matches;
+  // Las dos huellas de luz, la sombra de contacto y las ruedas son independientes.
+  function pool(x, y, width, height, rotation, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rotation);
+    ctx.scale(width, height);
+    const fill = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    fill.addColorStop(0, color);
+    fill.addColorStop(1, 'transparent');
+    ctx.fillStyle = fill;
+    ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
+  }
+
+  function onPavement(alpha) {
+    const [x, y] = layer.nose;
+    const dx = layer.contact[0] - x;
+    const dy = layer.contact[1] - y;
+    const heading = Math.atan2(dy, dx);
+    ctx.globalAlpha = alpha;
+    pool(x + dx * .48, y + dy * .47, dx * .78, 48, heading, '#00050aff');
+    pool(x + dx * .44, y + dy * .42, dx * .64, 24, heading, '#010407ef');
+    for (const [cx, cy, rx, ry] of layer.wheels) {
+      pool(cx, cy + ry, rx * 2.4, 10, heading, '#00040afa');
+    }
+    ctx.globalCompositeOperation = 'lighter';
+    for (const [lx, ly] of layer.lamps) {
+      const ground = ly + 54;
+      pool(lx - 66, ground + 19, 131, 27, heading, '#c86e2da0');
+      pool(lx - 32, ground + 5, 50, 11, heading, '#ffb75ad9');
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+  }
+
+  function wheel(cx, cy, rx, ry, angle) {
+    // En coordenadas circulares gira solo la llanta. La luz del metal no gira.
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.scale(rx / ry, 1);
+    ctx.beginPath();
+    ctx.arc(0, 0, ry * .78, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.rotate(angle);
+    ctx.drawImage(layer.image, cx - rx, cy - ry, rx * 2, ry * 2, -ry, -ry, ry * 2, ry * 2);
+    ctx.rotate(-angle);
+    const sheen = ctx.createLinearGradient(0, -ry, 0, ry);
+    sheen.addColorStop(0, '#efffff80');
+    sheen.addColorStop(.47, '#709ecc00');
+    sheen.addColorStop(1, '#0116277a');
+    ctx.fillStyle = sheen;
+    ctx.fillRect(-ry, -ry, ry * 2, ry * 2);
+    ctx.restore();
+  }
+
+  function body(time, angle, split) {
+    ctx.save();
+    ctx.clip(layer.mask);
+    const [left, right] = layer.beam;
+    const span = right - left;
+    if (split > 0) {
+      // El borde iluminado mantiene continua la pintura entre los fragmentos.
+      const edge = right - span * split / .42;
+      const reveal = ctx.createLinearGradient(edge - 22, 0, edge + 140, 0);
+      reveal.addColorStop(0, '#6beaff00');
+      reveal.addColorStop(.42, '#36fff8bb');
+      reveal.addColorStop(1, '#062b4300');
+      ctx.beginPath();
+      ctx.rect(left, 300, Math.max(0, edge + 85 - left), 450);
+      ctx.clip();
+      ctx.drawImage(layer.image, 0, 0);
+      ctx.fillStyle = reveal;
+      ctx.fillRect(left, 300, span, 450);
+    } else {
+      ctx.drawImage(layer.image, 0, 0);
+    }
+    for (const axle of layer.wheels) wheel(...axle, angle);
+    // Reflejo en movimiento sobre la carrocería.
+    const x = left - 150 + (span + 450) * ((time / 4.7) % 1);
+    const reflection = ctx.createLinearGradient(x - 80, 360, x + 40, 409);
+    reflection.addColorStop(0, '#c4f8ff00');
+    reflection.addColorStop(.6, '#e6ffff21');
+    reflection.addColorStop(1, '#c4f8ff00');
+    ctx.fillStyle = reflection;
+    ctx.fillRect(left, 308, span, 440);
+    ctx.restore();
+    ctx.globalAlpha = clamp(1 - split * 3);
+    for (const [lx, ly] of layer.lamps) {
+      pool(lx, ly, 22, 19, 0, '#ffbe5a98');
+      pool(lx, ly, 36, 2.5, 0, '#fff8cdde');
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function scatter(split) {
+    const energy = Math.sin(Math.PI * split);
+    ctx.globalAlpha = energy * .58;
+    ctx.strokeStyle = '#65fff1';
+    ctx.lineWidth = 1.5;
+    ctx.stroke(layer.mask);
+    ctx.stroke(layer.shell);
+
+    // Cada partícula conserva la textura del lugar exacto de donde salió.
+    // No se leen píxeles del canvas, para que funcione también desde file://.
+    for (const p of layer.fragments) {
+      const age = (split - p.delay) / .45;
+      if (age <= 0 || age >= 1) continue;
+      const distance = age * age;
+      const turn = Math.sin(age * Math.PI) * p.spin;
+      const x = p.x + p.vx * distance + turn * 45;
+      const y = p.y + p.vy * distance + turn * 38 + 78 * distance * distance;
+      const size = 7.6 * (1 - age * .92);
+      ctx.globalAlpha = clamp((1 - age) * 2.3);
+      ctx.drawImage(layer.image, p.x - 3, p.y - 3, 7, 7, x - size / 2, y - size / 2, size, size);
+      if (p.light > .61) spark(x, y, size + 2, Math.sin(age * Math.PI) * .94);
+    }
+    for (let i = 0; i < layer.edges.length; i += 2) {
+      const { x, y } = layer.edges[i];
+      const k = split * split * 340;
+      spark(x + k * (.55 + Math.sin(i * 13)), y + k * Math.cos(i * 3),
+        3 + 3 * Math.cos(i) ** 2, energy);
+    }
+    ctx.globalAlpha = 1;
+  }
+
   function draw() {
+    if (!ready) return;
     const time = elapsed / 1000;
+    const u = elapsed / duration;
+    const split = leaving ? smooth(clamp(leaving / assembly)) :
+      entering ? smooth(entering / assembly) : smooth(clamp((elapsed - duration + assembly) / assembly));
+    const [frontX, frontY] = layer.nose;
+    const { far, end, maxScale } = framing;
+    // Avance en perspectiva. El eje delantero recorre la calzada a velocidad
+    // constante en profundidad, que crece en pantalla al acercarse a la cámara.
+    const depth = 1.38 - .48 * u;
+    const scale = maxScale * .9 / depth;
+    const progress = .9 * u / depth;
+    const drift = far - progress * (far - end);
+    const suspension = Math.sin(time * 5.3) * .68 + Math.sin(time * 8.6) * .42;
+    const x = frontX * (1 - scale) + drift;
+    const y = frontY * (1 - scale) - drift * layer.slope;
+    const lift = y + suspension;
+    const angle = -u * (far - end) / (layer.wheels[0][3] * maxScale);
+
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     traceRoad(layer.hills, time, true);
     traceRoad(mobile.matches ? layer.small : layer.asphalt, time, false);
-    drawCoach(layer, time);
+    ctx.save();
+    ctx.setTransform(scale, 0, 0, scale, x, y);
+    onPavement(1 - smooth(clamp(split * 1.8)));
+    ctx.translate(0, suspension / scale);
+    if (split < 1) body(time, angle, split);
+    if (split > 0) scatter(split);
+    ctx.restore();
+
+    // La zona pulsable y el indicador del techo usan la misma proyección.
+    outline.setAttribute('transform', 'matrix(' + [scale, 0, 0, scale, x, lift].join(' ') + ')');
+    locator.style.left = 100 * (x + layer.roof[0] * scale) / canvas.width + '%';
+    locator.style.top = 'calc(' + 100 * (lift + layer.roof[1] * scale) / canvas.height + '% - var(--stem))';
+  }
+  function finishExit() {
+    const navigate = follow;
+    follow = null;
+    leaving = 0;
+    hero.classList.remove('departing');
+    navigate();
+    document.getElementById('ingenieria').dispatchEvent(new Event('assemble'));
+    // Se arma de nuevo cuando la portada vuelve a ser visible.
+    elapsed = Math.min(elapsed, duration * .46);
+    entering = assembly;
   }
   function tick(now) {
     frame = requestAnimationFrame(tick);
-    if (now - last < 32) return;
-    elapsed += Math.min(66, now - last);
+    if (now - last < 30) return;
+    const dt = Math.min(72, now - last);
     last = now;
+    if (leaving) {
+      leaving += dt;
+      draw();
+      if (leaving >= assembly) finishExit();
+      return;
+    }
+    elapsed += dt;
+    entering = Math.max(0, entering - dt);
+    if (elapsed >= duration) {
+      hero.dispatchEvent(new Event('nextlandscape'));
+      return;
+    }
     draw();
   }
   function sync() {
     cancelAnimationFrame(frame);
     last = performance.now();
-    if (visible && !paused && !document.hidden && !tour.open) frame = requestAnimationFrame(tick);
+    if (ready && visible && !paused && !document.hidden && !tour.open) frame = requestAnimationFrame(tick);
     motion.classList.toggle('paused', paused);
-    motion.title = paused ? 'Activar partículas' : 'Pausar partículas';
+    motion.title = paused ? 'Activar animación' : 'Pausar animación';
     motion.setAttribute('aria-label', motion.title);
   }
+  function interrupt() {
+    if (!follow) return;
+    leaving = 0;
+    follow = null;
+    hero.classList.remove('departing');
+    entering = paused ? 0 : assembly;
+  }
   function changePhoto() {
+    interrupt();
     layer = prepare(Number(hero.dataset.photo || 0));
     canvas.width = Number(layer.image.getAttribute('width'));
     canvas.height = Number(layer.image.getAttribute('height'));
-    // La misma silueta delimita la zona táctil en cada paisaje.
-    const target = hero.querySelector('.coach-link svg');
     target.setAttribute('viewBox', '0 0 ' + canvas.width + ' ' + canvas.height);
-    target.querySelector('path').setAttribute('d', layer.body);
-    elapsed = paused ? 5000 : 0;
-    draw();
+    outline.setAttribute('d', layer.body);
+    elapsed = paused ? duration * .75 : 0;
+    entering = paused ? 0 : assembly;
+    ready = false;
     sync();
+    const current = layer;
+    Promise.all([current.image.decode(), current.background.decode()]).then(() => {
+      if (layer !== current) return;
+      ready = true;
+      fit();
+      scenery.classList.add('driving');
+      draw();
+      sync();
+    }).catch(() => {
+      if (layer === current) {
+        scenery.classList.remove('driving');
+        outline.removeAttribute('transform');
+        locator.removeAttribute('style');
+      }
+    });
   }
+  hero.addEventListener('explorecoach', event => {
+    if (!ready || paused || reduced.matches) return;
+    event.preventDefault();
+    if (follow) return;
+    follow = event.detail;
+    leaving = Math.max(1, entering, elapsed - duration + assembly);
+    entering = 0;
+    hero.classList.add('departing');
+  });
   new MutationObserver(changePhoto).observe(hero, { attributes: true, attributeFilter: ['data-photo'] });
   new MutationObserver(sync).observe(tour, { attributes: true, attributeFilter: ['open'] });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    if (!visible) interrupt();
     sync();
   }).observe(hero);
-  mobile.addEventListener('change', draw);
+  new ResizeObserver(() => {
+    fit();
+    draw();
+  }).observe(hero);
   reduced.addEventListener('change', () => { paused = reduced.matches; changePhoto(); });
   document.addEventListener('visibilitychange', sync);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') interrupt();
+  });
   motion.addEventListener('click', () => {
     paused = !paused;
-    if (!paused && reduced.matches && elapsed === 5000) elapsed = 0;
+    if (paused) {
+      interrupt();
+      entering = 0;
+      elapsed = Math.min(elapsed, duration - assembly);
+      draw();
+    }
     sync();
   });
   motion.hidden = false;

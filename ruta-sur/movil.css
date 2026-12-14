@@ -1,0 +1,225 @@
+/* El teléfono y el bus comparten el mismo viaje de ejemplo. */
+.mobile {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(112deg,#f4f9fa 12%,#e6f4f3 64%,#ceeeed);
+  padding-block: clamp(3.2rem,5.3vw,6rem);
+}
+.mobile .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, .93fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 6%;
+}
+.mobile-copy { position: relative; z-index: 1; }
+.mobile-copy h2 { max-width: 9.8em; }
+.use-cases { margin-top: clamp(1.35rem,2.4vw,3rem); max-width: 34rem; border-bottom: 1px solid #bfd8d8; }
+.use-cases button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: .7em;
+  letter-spacing: -.032em;
+  border-top: 1px solid #bfd8d8;
+  width: 100%;
+  font-size: clamp(1.14rem,1.62vw,1.8rem);
+  font-weight: 620;
+  padding-block: 1.08rem;
+}
+.use-cases button .icon { width: 1.16em; height: 1.16em; }
+.use-cases .icon:last-child { margin-left: auto; transition: transform .24s; }
+.use-cases button[aria-pressed=true], .use-cases button:hover { color: var(--teal); }
+.use-cases button[aria-pressed=false] .icon:last-child { transform: translateX(-.25rem); }
+.use-cases p {
+  margin-top: -.5rem;
+  padding: 0 .75rem 1.15rem clamp(2.1rem,3vw,3.4rem);
+  color: var(--muted);
+  font-size: clamp(.96rem,1.13vw,1.2rem);
+  line-height: 1.55;
+}
+.use-cases strong { font-weight: 630; color: var(--ink); }
+.use-cases [aria-pressed=false] + p { display: none; }
+.mobile-stage { position: relative; display: grid; justify-items: center; align-items: center; }
+.signal {
+  position: absolute;
+  width: 162%;
+  max-width: 70rem;
+  overflow: visible;
+  mask-image: linear-gradient(90deg,transparent 13%,#000 36%);
+  pointer-events: none;
+}
+.signal-pulse { stroke-dasharray: 0 1800; }
+.mobile-stage.synced .signal-pulse { animation: share 1.2s ease-out; }
+@keyframes share {
+  from { stroke-dasharray: 46 1800; stroke-dashoffset: -460; }
+  to { stroke-dasharray: 46 1800; stroke-dashoffset: -1210; }
+}
+
+/* Marco metálico y pantalla operable, incluso con teclado. */
+.phone {
+  position: relative;
+  width: min(100%,18.8em);
+  font-size: clamp(.93rem,1.17vw,1.13rem);
+  background: white;
+  border: .45em solid #06111a;
+  border-radius: 2.65em;
+  box-shadow: 0 0 0 1px #131e27, 0 0 0 2px #b1c5cf, 0 0 0 4px #52636f,
+    1px 1px 0 4px #182834, 0 1.9em 2.4em -1em #06384647, 0 .5em 1em #193d5130;
+}
+.phone::before, .phone::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 3rem;
+  background: #060e15;
+}
+.phone::before { top: .72em; width: .64em; height: .64em; box-shadow: 0 0 0 1px #274351; }
+.phone::after { bottom: .56em; height: .25em; width: 34%; }
+.phone-top, .deck-caption, .seat-key, .phone a, .travel-heading b {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.phone-top {
+  background: #092536;
+  color: white;
+  padding: .92em 1.25em .7em;
+  border-radius: 2em 2em 0 0;
+}
+.phone-top img { width: 4.2em; }
+.phone-top span { font-size: .76em; font-weight: 560; }
+.phone > div[id] { display: flex; flex-direction: column; min-height: 31em; }
+.phone > div[id]:not([hidden]) { animation: phone-in .28s ease; }
+@keyframes phone-in { from { opacity: .6; transform: translateY(3px); } }
+.travel-heading {
+  color: white;
+  background: linear-gradient(0deg,#021626fa,#04132205 80%),url(assets/santiago.webp) 94% 62% / cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: .95em 1.1em;
+  min-height: 9.6em;
+}
+.travel-heading b { font-size: 1.14em; font-weight: 660; letter-spacing: -.035em; }
+.travel-heading .icon { color: var(--mint); width: 1.1em; }
+.travel-heading span { font-size: .82em; color: #d7eff2; margin-top: .15em; }
+.phone-body {
+  padding: 1em 1.15em 1.65em;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  gap: .72em;
+}
+.phone-body b { font-size: 1.12em; letter-spacing: -.03em; }
+.deck-caption span, #mobile-cargo .phone-body span { font-size: .84em; color: var(--muted); }
+.mobile-seats {
+  display: grid;
+  grid-template-columns: 1fr 1fr .32fr 1fr 1fr;
+  gap: .42em;
+  padding: .7em .18em .66em;
+}
+.mobile-seats button {
+  font-weight: 680;
+  min-height: 2.62em;
+  background: #e7faf6;
+  border: 1px solid #86c3bd;
+  border-radius: .58em .58em .36em .36em;
+  color: #025f59;
+  box-shadow: inset 0 -.22em #a3dcd5;
+}
+.mobile-seats button:nth-child(4n+3) { grid-column: 4; }
+.mobile-seats button:disabled { background: #e3ebee; color: #596a72; border-color: #d4e0e3; box-shadow: inset 0 -.22em #cedce0; cursor: default; }
+.mobile-seats button[aria-pressed=true], .mobile-seats button:enabled:hover {
+  background: var(--teal);
+  border-color: #00625a;
+  box-shadow: inset 0 -.22em #004d4a;
+  color: white;
+}
+.seat-key { justify-content: center; gap: 1.4em; font-size: .8em; color: var(--muted); }
+.seat-key span { display: flex; align-items: center; gap: .35em; }
+.seat-key span::before {
+  content: "";
+  border-radius: .24em;
+  width: .8em;
+  height: .8em;
+  background: #e7faf6;
+  border: 1px solid #6aa8a2;
+}
+.seat-key span + span::before { background: #d6e0e3; border-color: #b4c4cb; }
+.phone-action {
+  background: var(--sea);
+  color: white;
+  border-radius: .9em;
+  font-weight: 620;
+  min-height: 3.2em;
+  font-size: .93em;
+  margin-top: auto;
+  padding: .4em;
+}
+.phone-action:enabled:hover { background: var(--teal); }
+.phone-action:disabled { opacity: .65; cursor: default; }
+.phone-result { display: grid; justify-items: center; align-content: center; text-align: center; flex: 1; }
+.phone-result > .icon {
+  width: 3em;
+  height: 3em;
+  padding: .6em;
+  border-radius: 100%;
+  color: var(--teal);
+  background: #d3f7ef;
+  margin-bottom: .7em;
+}
+.phone-result p, .photo-hint { font-size: .93em; line-height: 1.45; color: var(--muted); }
+.phone a { justify-content: center; gap: .36em; font-weight: 650; font-size: .92em; color: var(--teal); min-height: 2.85em; }
+.phone a:hover { text-decoration: underline; }
+.phone a .icon { width: 1.08em; }
+.viewfinder { position: relative; height: 14.5em; overflow: hidden; }
+.viewfinder img { width: 100%; height: 100%; object-fit: cover; transition: transform .48s; }
+.focus-box {
+  position: absolute;
+  inset: 66% 42% 10% 17%;
+  border: .15em solid white;
+  border-radius: .72em;
+  box-shadow: 0 0 0 100vmax #04132645;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+}
+.focus-box span { height: 2px; background: var(--mint); box-shadow: 0 0 8px var(--mint); animation: scanning 1.65s ease-in-out 2; }
+@keyframes scanning { 0%,100% { transform: translateY(-1.5em); } 50% { transform: translateY(1.5em); } }
+#mobile-cargo[data-step="1"] .focus-box { border-color: var(--mint); }
+#mobile-cargo:not([data-step="0"]) .focus-box span,
+#mobile-cargo[data-step="2"] .focus-box { display: none; }
+#mobile-cargo:not([data-step="0"]) img { transform: scale(2.5); transform-origin: 35% 97%; }
+#mobile-cargo[data-step="1"] .focus-box { inset: 17% 14% 4%; }
+#mobile-cargo .phone-body { gap: .25em; }
+.photo-hint { margin-top: .4em; }
+.attached-photo { display: flex; align-items: center; gap: .65rem; color: var(--mint); margin-top: 1rem; font-size: .92rem; }
+.attached-photo img { width: 4.6rem; height: 3rem; object-fit: cover; border-radius: .4rem; }
+.attached-photo .icon { width: 1rem; }
+.sr-mobile { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
+
+@media (min-width: 56.01rem) and (max-height: 50rem) {
+  .mobile { padding-block: 2.5rem; }
+  .phone { font-size: .93rem; }
+}
+@media (max-width: 56rem) {
+  .mobile .wrap { grid-template-columns: minmax(0,1fr); gap: 2rem; justify-items: center; }
+  .mobile-copy { width: min(100%,35rem); }
+  .mobile-copy h2 { max-width: none; }
+  .mobile-stage { width: 100%; }
+  .signal { width: 140%; mask-image: none; }
+  .use-cases { display: grid; grid-template-columns: 1fr 1fr; border-bottom: none; column-gap: .75rem; }
+  .use-cases button { font-size: 1rem; padding-block: .85rem; border-bottom: 2px solid transparent; }
+  .use-cases button[aria-pressed=true] { border-bottom-color: var(--teal); }
+  .use-cases button .icon:last-child { display: none; }
+  .use-cases p { grid-row: 2; grid-column: 1/-1; margin-top: .85rem; padding: 0; }
+}
+@media (max-width: 30rem) {
+  .mobile { padding-block: 2.5rem; }
+  .use-cases button { font-size: .92rem; gap: .52rem; line-height: 1.24; }
+  .use-cases p { font-size: .92rem; }
+  .phone { font-size: min(.93rem,4.5vw); }
+}

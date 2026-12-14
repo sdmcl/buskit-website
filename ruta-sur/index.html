@@ -4,13 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BUSKIT · Software para empresas de buses</title>
-  <meta name="description" content="Gestiona tu flota, vende pasajes y sigue tus buses en ruta. Conoce las soluciones de BUSKIT para el transporte de pasajeros y encomiendas en Chile.">
+  <meta name="description" content="Gestiona tu flota, vende pasajes y sigue tus buses en ruta. Conoce los sistemas de BUSKIT y sus complementos para el celular.">
   <meta name="theme-color" content="#071e29">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ruta-los-lagos.webp" as="image">
   <link rel="preload" href="assets/los-lagos.webp" as="image">
   <link rel="stylesheet" href="ruta.css">
   <link rel="stylesheet" href="plataforma.css">
   <link rel="stylesheet" href="ingenieria.css">
+  <link rel="stylesheet" href="movil.css">
+  <script src="movil.js" defer></script>
   <script src="carroceria.js" defer></script>
   <script src="ingenieria.js" defer></script>
   <script src="ruta.js" defer></script>
@@ -39,6 +42,7 @@
     <symbol id="i-company" viewBox="0 0 24 24"><path d="M4 21V3h11v18M2 21h20m-7-11h5v11M8 7h3m-3 4h3m-3 4h3"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7Zm0 0v6h5M8 12h7m-7 5h5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 6h4l1.5-2.5h5L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
     <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.6 9A9 9 0 1 1 4 16"/></symbol>
     <symbol id="i-profile" viewBox="0 0 24 24"><path d="M2 17V9l1-3h17a2 2 0 0 1 2 2v9h-2m-4 0H8m-4 0H2M3 12h19M8 6v6m7-6v6"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></symbol>
     <symbol id="i-inside" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5m-8 0H3v-5m0-3h18M8 8h8m-8 8h8"/></symbol>
@@ -61,6 +65,7 @@
         </details>
         <a href="#ingenieria">Bus interactivo</a>
         <a href="#seguimiento">Control de flota</a>
+        <a href="#celular">En el celular</a>
         <a href="#integraciones">Integraciones</a>
         <a href="#about">Empresa</a>
       </nav>
@@ -72,19 +77,22 @@
     <section id="operacion" class="hero" aria-labelledby="headline">
       <div class="scenery" aria-hidden="true">
         <div class="scene current">
-          <img src="assets/los-lagos.webp" alt="" width="1811" height="868" fetchpriority="high">
+          <img class="landscape" src="assets/ruta-los-lagos.webp" alt="" width="1811" height="868" fetchpriority="high">
+          <img class="finish" src="assets/los-lagos.webp" alt="" width="1811" height="868" fetchpriority="high">
           <svg viewBox="0 0 1811 868" preserveAspectRatio="none" class="trace">
             <path d="M1616 287C1518 290 1551 312 1640 337C1746 367 1726 454 1608 524" pathLength="1"/>
           </svg>
         </div>
         <div class="scene">
-          <img src="assets/atacama.webp" alt="" width="1817" height="866" fetchpriority="low">
+          <img class="landscape" src="assets/ruta-atacama.webp" alt="" width="1817" height="866" fetchpriority="low">
+          <img class="finish" src="assets/atacama.webp" alt="" width="1817" height="866" fetchpriority="low">
           <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
             <path d="M1549 398C1478 406 1507 410 1580 420C1726 439 1705 517 1455 583" pathLength="1"/>
           </svg>
         </div>
         <div class="scene">
-          <img src="assets/santiago.webp" alt="" width="1817" height="866" fetchpriority="low">
+          <img class="landscape" src="assets/ruta-santiago.webp" alt="" width="1817" height="866" fetchpriority="low">
+          <img class="finish" src="assets/santiago.webp" alt="" width="1817" height="866" fetchpriority="low">
           <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
             <path d="M693 476C816 502 944 516 1068 530" pathLength="1"/>
           </svg>
@@ -106,7 +114,7 @@
           <button type="button" class="circle" aria-label="Paisaje anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
           <button type="button" class="circle" aria-label="Paisaje siguiente"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
           <span class="counter" aria-hidden="true"><b>01</b><i></i>03</span>
-          <button type="button" class="motion" aria-label="Pausar partículas" hidden>
+          <button type="button" class="motion" aria-label="Pausar animación" hidden>
             <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
           </button>
           <span class="place" aria-live="polite" aria-atomic="true"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> <span>Región de Los Lagos, Chile</span></span>
@@ -151,6 +159,7 @@
           </div>
           <div class="lab-tools">
             <span>Datos de ejemplo</span>
+            <a href="#home" class="back-road"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg>Volver a la ruta</a>
             <button type="button" class="restore"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>Reiniciar</button>
           </div>
         </div>
@@ -182,14 +191,14 @@
               </div>
               <label class="leg-option">
                 <select id="leg" aria-label="Tramo del pasaje">
-                  <option value="1">Osorno → Puerto Varas</option>
-                  <option value="2" selected>Puerto Varas → Puerto Montt</option>
-                  <option value="3">Osorno → Puerto Montt</option>
+                  <option value="1">Puerto Montt → Temuco</option>
+                  <option value="2" selected>Temuco → Santiago</option>
+                  <option value="3">Puerto Montt → Santiago</option>
                 </select><svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg>
               </label>
               <div class="segments" aria-hidden="true">
                 <i></i><i></i>
-                <span>Osorno</span><span>Puerto Varas</span><span>Puerto Montt</span>
+                <span>Puerto Montt</span><span>Temuco</span><span>Santiago</span>
               </div>
               <div role="status" aria-atomic="true">
                 <strong class="seat-state"></strong>
@@ -222,11 +231,15 @@
               <p class="reading-title"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Trazabilidad de encomiendas</p>
               <h3>Envío 024</h3>
               <ol class="custody">
-                <li>Ingreso en Osorno</li>
+                <li>Ingreso en Puerto Montt</li>
                 <li>Carga en bodega</li>
-                <li>Recepción en Puerto Montt</li>
+                <li>Recepción en Santiago</li>
                 <li>Retiro en agencia</li>
               </ol>
+              <a href="#celular" data-mobile="cargo" class="attached-photo" hidden>
+                <img src="assets/encomiendas-buskit.webp" alt="" loading="lazy">
+                Ver foto del celular <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>
+              </a>
               <p class="explain" id="cargo-hint" role="status"></p>
               <button class="lab-action" type="button"><span></span><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
             </div>
@@ -256,13 +269,13 @@
           </div>
           <a class="text-link" href="#contact" data-consulta="flota">Consultar por control de flota <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
         </div>
-        <figure class="map" aria-label="Esquema de una ruta por la Región de Los Lagos">
-          <img src="assets/mapa.svg" width="720" height="600" alt="Ruta ilustrativa entre Osorno y Puerto Montt por Puerto Varas.">
+        <figure class="map" aria-label="Recorrido de sur a norte por la Ruta 5 Sur">
+          <img src="assets/mapa.svg" width="720" height="600" alt="Ruta ilustrativa de Puerto Montt a Santiago con escala en Temuco.">
           <figcaption><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg> Ruta 5 Sur</figcaption>
-          <span class="lake">Lago<br>Llanquihue</span>
-          <span class="city start">Osorno</span>
-          <span class="city stop">Puerto Varas</span>
-          <span class="city end">Puerto Montt</span>
+          <span class="pacific">Océano<br>Pacífico</span>
+          <span class="city start">Puerto Montt</span>
+          <span class="city stop">Temuco</span>
+          <span class="city end">Santiago</span>
           <span class="vehicle"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg></span>
           <span class="map-status" aria-live="polite">En ruta</span>
           <span class="map-note">Ruta ilustrativa</span>
@@ -338,11 +351,12 @@
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Registra órdenes de flete y bultos.</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Prepara manifiestos y controla la recepción.</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Consulta la custodia en agencia y la entrega.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><a class="odoo" href="#celular" data-mobile="cargo">Ver ejemplo de fotos desde el celular <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
             </ul>
             <a class="text-link" href="#contact" data-consulta="encomiendas">Consultar por encomiendas <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
           </div>
           <div class="visual">
-            <img src="../assets/despacho-encomiendas.webp" alt="Carga de encomiendas en la bodega del bus." loading="lazy">
+            <img src="assets/encomiendas-buskit.webp" alt="Una operadora escanea la etiqueta de un bulto junto al bus de dos pisos de BUSKIT." loading="lazy">
           </div>
         </article>
         <article class="panel" id="convenios" role="tabpanel" aria-labelledby="tab-convenios" hidden>
@@ -351,7 +365,7 @@
             <p>Ofrece un portal privado a las empresas que trasladan a su personal. Cada cliente compra bajo las condiciones comerciales que acordó contigo.</p>
             <ul>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Habilita usuarios y organiza centros de costo.</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Permite que cada empresa emita sus pasajes.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><a class="odoo" href="#celular" data-mobile="travel">Permite emitir pasajes desde el celular <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Revisa los movimientos en la cartola del convenio.</li>
             </ul>
             <a class="text-link" href="#contact" data-consulta="convenios">Consultar por convenios <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
@@ -360,6 +374,93 @@
             <img src="../assets/agencia-bus.webp" alt="Emisión de pasajes desde un computador en la agencia." loading="lazy">
           </div>
         </article>
+      </div>
+    </section>
+
+    <section id="celular" class="mobile section" aria-labelledby="mobile-title">
+      <div class="wrap">
+        <div class="mobile-copy">
+          <h2 id="mobile-title">BUSKIT en tu celular</h2>
+          <p class="body-lead">Nuestros complementos móviles conectan a quienes trabajan en terreno con los sistemas de tu empresa.</p>
+          <div class="use-cases" role="group" aria-label="Elige un ejemplo para probar en el celular">
+            <button type="button" data-mobile="travel" aria-pressed="true" aria-controls="mobile-travel">
+              <svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>
+              <span>Pasajes por convenio</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
+            </button>
+            <p>Los usuarios autorizados eligen asiento en el portal móvil. Al confirmar el pasaje, la agencia ve el asiento ocupado en ese tramo.</p>
+            <button type="button" data-mobile="cargo" aria-pressed="false" aria-controls="mobile-cargo">
+              <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+              <span>Fotos de encomiendas</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
+            </button>
+            <p><strong>En desarrollo.</strong> El equipo de bodega escanea la etiqueta y fotografía el bulto con el celular. En la agencia, la foto se consulta en la orden de flete.</p>
+          </div>
+        </div>
+        <div class="mobile-stage">
+          <svg viewBox="0 0 800 600" class="signal" aria-hidden="true" fill="none">
+            <defs>
+              <path id="mobile-wave" d="M-80 478C135 460 203 190 419 224S605 403 880 54"/>
+              <g id="wave-set">
+                <use href="#mobile-wave"/>
+                <use href="#mobile-wave" transform="rotate(2 375 300)"/>
+                <use href="#mobile-wave" transform="rotate(4 375 300)"/>
+                <use href="#mobile-wave" transform="rotate(6 375 300)"/>
+                <use href="#mobile-wave" transform="rotate(8 375 300)"/>
+              </g>
+            </defs>
+            <g stroke="#188b90" stroke-dasharray=".1 6" stroke-linecap="round" stroke-width="1.5">
+              <use href="#wave-set" transform="rotate(-20 375 300)" opacity=".28"/>
+              <use href="#wave-set" transform="rotate(-10 375 300)" opacity=".55"/>
+              <use href="#wave-set" opacity=".86"/>
+              <use href="#wave-set" transform="rotate(10 375 300)" opacity=".65"/>
+              <use href="#wave-set" transform="rotate(20 375 300)" opacity=".45"/>
+              <use href="#wave-set" transform="rotate(30 375 300)" opacity=".3"/>
+              <use href="#wave-set" transform="rotate(40 375 300)" opacity=".2"/>
+            </g>
+            <use class="signal-pulse" href="#mobile-wave" stroke="#00847c" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+          <div class="phone" role="group" aria-label="Simulador de complementos móviles">
+            <div class="phone-top">
+              <img src="assets/marca.svg" width="1916" height="460" alt="BUSKIT">
+              <span>Ejemplo</span>
+            </div>
+            <div id="mobile-travel">
+              <div class="travel-heading">
+                <b>Puerto Montt <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg> Santiago</b>
+                <span>08:30 · Escala en Temuco</span>
+              </div>
+              <div class="phone-body">
+                <div class="mobile-pick">
+                  <div class="deck-caption"><b>Elige asiento</b><span>Piso 1</span></div>
+                  <div class="mobile-seats" role="group" aria-label="Asientos del primer piso para el viaje completo"></div>
+                  <div class="seat-key"><span>Libre</span><span>Ocupado</span></div>
+                </div>
+                <div class="phone-result" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+                  <b>Pasaje de convenio</b>
+                  <p></p>
+                  <a href="#ingenieria">Ver asiento en el bus <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                </div>
+                <button type="button" class="phone-action" id="book">Simular compra</button>
+              </div>
+            </div>
+            <div id="mobile-cargo" hidden>
+              <div class="viewfinder">
+                <img src="assets/encomiendas-buskit.webp" alt="Encomienda etiquetada en el terminal" loading="lazy">
+                <div class="focus-box" aria-hidden="true"><span></span></div>
+              </div>
+              <div class="phone-body">
+                <b>Envío 024</b>
+                <span>Puerto Montt → Santiago</span>
+                <p class="photo-hint"></p>
+                <a href="#ingenieria" hidden>Ver en bodega <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+                <button type="button" class="phone-action" id="capture">Simular escaneo</button>
+              </div>
+            </div>
+            <span class="sr-mobile" role="status"></span>
+          </div>
+        </div>
       </div>
     </section>
 
