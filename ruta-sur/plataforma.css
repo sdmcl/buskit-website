@@ -182,62 +182,6 @@
 .panel-copy li .icon { width: 1.1rem; height: 1.1rem; position: relative; top: .23rem; color: var(--teal); stroke-width: 2.4; }
 .visual { min-height: clamp(26rem,35vw,43rem); display: grid; place-items: center; }
 .visual > img, .milestone img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
-#pasajes .visual {
-  background: linear-gradient(120deg,#00192980,#00142533), url("assets/los-lagos.webp") 22% center / cover;
-}
-.ticket { width: 81%; position: relative; padding: 2.5rem 0; }
-.paper {
-  display: grid;
-  grid-template-columns: 73% 27%;
-  font-variant-numeric: tabular-nums;
-  background: white;
-  color: var(--ink);
-  border-radius: .9rem;
-  mask: radial-gradient(circle at 73% 0,transparent .7rem,black .75rem) top / 100% 51% no-repeat,
-        radial-gradient(circle at 73% 100%,transparent .7rem,black .75rem) bottom / 100% 51% no-repeat;
-}
-.stub { padding: clamp(1.3rem,2.3vw,2.8rem); }
-.stub img { width: 5.65rem; }
-.stops { margin-block: 1.5rem; }
-.stops div { position: relative; padding-left: 1.3rem; }
-.stops div + div { margin-top: .65rem; }
-.stops div:not(:last-child)::before {
-  content: "";
-  position: absolute;
-  left: .26rem;
-  top: .6rem;
-  height: calc(100% + .7rem);
-  border-left: 1px solid var(--teal);
-}
-.stops div::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: .26rem;
-  width: .6rem;
-  height: .6rem;
-  border: 2px solid var(--teal);
-  border-radius: 50%;
-  background: white;
-}
-.stops div:last-child::after { background: var(--teal); }
-.stops dd { letter-spacing: -.045em; font-size: clamp(1.5rem,2.25vw,2.65rem); line-height: 1.1; font-weight: 640; }
-.stops div:nth-child(2) dd { font-size: 1.08rem; font-weight: 550; }
-.stub dt, .seat { font-size: .8rem; color: var(--muted); }
-.ticket-data { border-top: 1px solid var(--line); padding-top: .75rem; display: flex; justify-content: space-between; gap: .5rem; }
-.ticket-data dd { font-weight: 640; }
-.seat {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 2rem 14%;
-  color: var(--ink);
-  background: var(--mint);
-  border-left: 1px dashed var(--ink);
-}
-.seat strong { display: block; font-size: clamp(2rem,4.4vw,5rem); letter-spacing: -.07em; font-weight: 620; line-height: 1; }
-.boleto-code { width: 100%; margin-bottom: .5rem; border: 2px solid white; }
-.seat span:last-child { font-size: clamp(.62rem,.82vw,1rem); overflow-wrap: anywhere; }
 
 /* Integraciones, empresa y consultas */
 .channels, .contact, footer { background: var(--sea); color: white; }
@@ -302,10 +246,8 @@ footer a .icon { transform: rotate(180deg); }
 
 @media (max-width: 67rem) {
   .duo, .panel, .about .duo { gap: 4.5vw; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
-  .ticket { width: 88%; }
   .tabs button { gap: .55rem; }
   .steps button { font-size: 1.2rem; }
-  .seat { padding-inline: 11%; }
 }
 @media (max-width: 56rem) {
   .section { padding-block: 4.5rem; }
@@ -322,10 +264,6 @@ footer a .icon { transform: rotate(180deg); }
   .about .duo > div:last-child { grid-row: 1; }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: 1.75rem; margin: 2rem auto 2.6rem; }
   .tabs button { justify-content: flex-start; padding-inline: 1.5rem; }
-  .ticket { width: 80%; }
-  .stub, .seat { padding-block: 2rem; }
-  .stub { padding-inline: 1.8rem; }
-  .seat strong { font-size: 3.6rem; }
   .contact h2 { font-size: clamp(3.2rem,10vw,5.5rem); }
 }
 @media (max-width: 36rem) {
@@ -344,16 +282,6 @@ footer a .icon { transform: rotate(180deg); }
   .tabs .icon { width: 1.05rem; height: 1.05rem; }
   .visual, .milestone { min-height: 17rem; }
   .panel-copy li { font-size: .95rem; }
-  .ticket { width: 88%; padding-block: 1.55rem; }
-  .stub { padding: 1.15rem; }
-  .stub img { width: 4.5rem; }
-  .seat { padding-block: 1.15rem; }
-  .seat strong { font-size: 2.45rem; }
-  .stops { margin-block: 1.2rem; }
-  .stops dd { font-size: clamp(1.25rem,5.5vw,1.6rem); }
-  .stops div + div { margin-top: .55rem; }
-  .ticket-data { font-size: .85rem; }
-  .stub dt { font-size: .7rem; }
   .milestone p { font-size: .88rem; }
   .milestone strong { font-size: 2.35rem; }
   .fields { grid-template-columns: minmax(0,1fr); }
@@ -364,8 +292,6 @@ footer a .icon { transform: rotate(180deg); }
 }
 @media (max-width: 23rem) {
   .tabs .icon { display: none; }
-  .stub { padding-inline: .75rem; }
-  .ticket { width: 92%; }
   .map .city, .map .pacific { font-size: .68rem; }
   .map-status, .map figcaption { font-size: .68rem; }
 }

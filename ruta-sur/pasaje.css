@@ -1,0 +1,290 @@
+/* El tamaño, el relieve y la perspectiva siguen el ancho de la vitrina. */
+#pasajes .visual {
+  container-type: inline-size;
+  isolation: isolate;
+  grid-template-columns: 100%;
+  background: #092e39;
+}
+#pasajes .visual::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  background: linear-gradient(165deg, #001e3536, #0620311a 42%, #011924c9 90%),
+    url(assets/ruta-los-lagos.webp) 60% center / cover;
+  filter: blur(2px);
+  z-index: -1;
+}
+.ticket {
+  --cut: 1.56cqw;
+  --corner: 2cqw;
+  --perforation: 72%;
+  width: 100%;
+  padding: 9cqw 0 11cqw;
+  font-variant-numeric: tabular-nums;
+  perspective: 155cqw;
+  perspective-origin: 50% 41%;
+}
+.pass-tilt, .paper { transform-style: preserve-3d; }
+.pass-tilt {
+  width: 81%;
+  margin-inline: auto;
+  aspect-ratio: 1.64;
+  transform: rotateZ(-6deg) rotateX(10deg) rotateY(-14deg);
+  animation: pass-float 9s ease-in-out infinite;
+}
+.paper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform .95s cubic-bezier(.4,0,.12,1);
+  line-height: 1.15;
+}
+.reversed .paper { transform: rotateX(180deg); }
+.pass-tilt::before {
+  content: "";
+  position: absolute;
+  inset: 6% 1% 0;
+  border-radius: 12%;
+  background: #000f1ee6;
+  transform: translate3d(-1cqw,4cqw,-16cqw);
+  filter: blur(2.1cqw);
+}
+.stub, .seat, .pass-back {
+  position: absolute;
+  height: 100%;
+  top: 0;
+  backface-visibility: hidden;
+  overflow: hidden;
+  border: 1px solid #ffffffbc;
+  box-shadow: inset 0 -.4cqw .12cqw #082f423b, inset 0 -.7cqw .2cqw #ffffff80;
+  mask:
+    radial-gradient(circle at var(--notch) 0, transparent var(--cut), black calc(var(--cut) + .12cqw)) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--notch) 100%, transparent var(--cut), black calc(var(--cut) + .12cqw)) bottom / 100% 51% no-repeat;
+}
+.stub {
+  --notch: 100%;
+  left: 0;
+  width: var(--perforation);
+  padding: 4cqw 4.4cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: var(--corner) 0 0 var(--corner);
+  background:
+    linear-gradient(90deg, transparent 94%, #00454f15 99%, #00637136),
+    radial-gradient(ellipse at 21% 30%, white 18%, #f7fbf9 56%, #d8eeea);
+}
+.stub::after, .seat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(114deg, transparent 36%, #ffffff0a 43%, #ffffff54 49%, #ffffff0d 54%, transparent 58%)
+    60% 50% / 300% 100%;
+  animation: pass-gloss 6s ease-in-out infinite;
+}
+.pass-logo { width: 14.5cqw; }
+.foil {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  top: 5%;
+  right: 7.3%;
+  width: 7.8cqw;
+  aspect-ratio: 1;
+  color: #17445edb;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 1px, #fff6 1.1px 1.7px),
+    conic-gradient(from -35deg, #d2f3e5, #8cf9ff, #a08add, #aaf0ee, #edffa4, #92b9ea, #d2f3e5);
+  box-shadow: inset 0 0 0 1px #62979d7a, inset 0 0 0 .48cqw #d1ffff90, 0 1px 1px white;
+}
+.foil .icon { width: 57%; height: 57%; filter: drop-shadow(0 1px 0 #fffd); }
+.etching { position: absolute; width: 55%; right: 0; bottom: 22%; opacity: .78; }
+.stops, .ticket-data { position: relative; }
+.stops div { padding-left: 3.25cqw; position: relative; }
+.stops div + div { margin-top: 1.5cqw; }
+.stops div::after, .stops div:not(:last-child)::before {
+  position: absolute;
+  content: "";
+  top: 1cqw;
+  left: .82cqw;
+}
+.stops div::after {
+  width: 1.25cqw;
+  aspect-ratio: 1;
+  transform: translate(-50%,-50%);
+  border-radius: 50%;
+  border: max(1.2px,.27cqw) solid var(--teal);
+  background: white;
+}
+.stops div:last-child::after { background: var(--teal); }
+.stops div:not(:last-child)::before {
+  border-left: max(1px,.22cqw) solid var(--teal);
+  transform: translateX(-50%);
+  height: calc(100% + 1.5cqw);
+}
+.stub dt { color: #405f6a; font-size: 2.15cqw; font-weight: 500; }
+.stops dd {
+  font-size: 5.25cqw;
+  letter-spacing: -.052em;
+  line-height: 1.05;
+  font-weight: 660;
+  text-shadow: 0 1px white;
+}
+.stops div:nth-child(2) dd { font-size: 3cqw; font-weight: 580; }
+.ticket-data {
+  border-top: 1px solid #205b5c42;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 1.65cqw;
+}
+.ticket-data dd { font-size: 2.9cqw; margin-top: .3cqw; font-weight: 660; }
+.seat {
+  --notch: 0%;
+  left: var(--perforation);
+  right: 0;
+  border-left: none;
+  border-radius: 0 var(--corner) var(--corner) 0;
+  background:
+    linear-gradient(90deg, #055a6e55, #b4fff83d 6%, transparent 12%),
+    repeating-radial-gradient(ellipse 120% 51% at 100% 84%, transparent 0 .51cqw, #06647122 .55cqw .63cqw, transparent .68cqw .8cqw),
+    linear-gradient(135deg, #b6fff7 0%, #50e9d9 46%, #8acbea 73%, #b9f9ee 90%);
+  transform-origin: left;
+  transform: rotateY(27deg);
+  transition: transform .7s;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  justify-content: space-between;
+  font-size: 2.6cqw;
+  padding: 5cqw 2.6cqw 4cqw;
+}
+.seat::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: .55cqw;
+  background: repeating-linear-gradient(transparent 0 .95cqw, #155960 .96cqw 1.66cqw, #ffffff9e 1.68cqw 1.9cqw);
+}
+.reversed .seat { transform: rotateY(0); }
+.seat strong {
+  font-size: 12.8cqw;
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: -.065em;
+  display: block;
+  text-shadow: 0 1px #eaffffce, 0 -.23cqw #0022346e;
+}
+.boleto-code { width: 100%; background: white; padding: .55cqw; border-radius: .27cqw; margin-bottom: .85cqw; }
+.seat span:last-child { font-size: 2.1cqw; font-weight: 580; letter-spacing: .042em; }
+
+/* El reverso comparte los calados de la cara impresa. */
+.pass-back {
+  --notch: var(--perforation);
+  width: 100%;
+  border-radius: var(--corner);
+  transform: rotateX(180deg);
+  background: var(--sea);
+  color: white;
+}
+.pass-scenery, .pass-scenery img, .pass-scenery::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.pass-scenery img {
+  object-fit: cover;
+  object-position: 70% center;
+  opacity: 0;
+  transition: opacity .64s;
+}
+.pass-scenery .current { opacity: 1; }
+.pass-scenery::after {
+  content: "";
+  background: linear-gradient(0deg, #001825 2%, #011b2bc2 27%, transparent 57%),
+    linear-gradient(95deg, #031726d9, #0015246b 51%, transparent 86%);
+}
+.pass-back .pass-logo { position: absolute; top: 10%; left: 7%; }
+.pass-back p { position: absolute; top: 34%; left: 7%; width: 44%; font-size: 2.6cqw; color: var(--mint); }
+.pass-back strong { display: block; color: white; font-size: 5.15cqw; line-height: 1.04; letter-spacing: -.05em; }
+.pass-bus {
+  position: absolute;
+  width: 47%;
+  bottom: 25%;
+  right: 1%;
+  filter: drop-shadow(-.6cqw 1cqw .8cqw #000d);
+  transform-origin: right center;
+  transform: scale(.7) translateX(8%);
+  transition: transform .5s;
+}
+.reversed .pass-bus { transform: scale(1.05) translateX(-5%); transition: transform 4s linear .42s; }
+.pass-stops {
+  position: absolute;
+  inset: auto 14% 15%;
+  height: .38cqw;
+  background: #ffffff61;
+}
+.pass-stops span {
+  position: absolute;
+  width: max-content;
+  transform: translate(-50%,0);
+  top: 2.5cqw;
+  font-size: 2.32cqw;
+  font-weight: 560;
+}
+.pass-stops::before, .pass-stops::after, .pass-stops span::before {
+  content: "";
+  position: absolute;
+  background: var(--mint);
+}
+.pass-stops::before { inset: 0; width: var(--progress); }
+.pass-stops span::before, .pass-stops::after {
+  width: 1.32cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: var(--progress);
+  top: 50%;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 0 .68cqw #54fff247, 0 0 1.7cqw #23fffb;
+}
+.pass-stops span::before { background: white; left: 50%; top: -2.3cqw; box-shadow: none; }
+.reversed .pass-stops::before { transition: width 1.15s ease-in-out; }
+.reversed .pass-stops::after { transition: left 1.15s ease-in-out; }
+
+@keyframes pass-float {
+  0%, 100% { transform: translateY(.9cqw) rotateZ(-6deg) rotateX(10deg) rotateY(-14deg); }
+  40% { transform: translateY(-1.25cqw) rotateZ(-3deg) rotateX(-3deg) rotateY(6deg); }
+  72% { transform: translateY(.2cqw) rotateZ(2deg) rotateX(6deg) rotateY(-5deg); }
+}
+@keyframes pass-gloss {
+  0%, 12% { background-position: 105% 50%; }
+  70%, 100% { background-position: -5% 50%; }
+}
+.ticket:not(.running) *, .ticket:not(.running) ::after { animation-play-state: paused; }
+
+@container (max-width: 460px) {
+  .pass-tilt { width: 86%; aspect-ratio: 1.32; }
+  .stub { padding: 5cqw 3.7cqw; }
+  .pass-logo { width: 18cqw; }
+  .foil { width: 9.5cqw; }
+  .stub dt { font-size: 3.1cqw; }
+  .seat span:last-child { font-size: 2.75cqw; }
+  .seat span:last-child { letter-spacing: 0; }
+  .seat { padding: 6cqw 2cqw 5cqw; font-size: 3.1cqw; }
+  .stops div { padding-left: 3.8cqw; }
+  .stops div + div { margin-top: 2.3cqw; }
+  .stops div::after, .stops div:not(:last-child)::before { top: 1.4cqw; }
+  .stops div:not(:last-child)::before { height: calc(100% + 2.3cqw); }
+  .stops dd { font-size: 5.95cqw; }
+  .stops div:nth-child(2) dd, .ticket-data dd { font-size: 3.75cqw; }
+  .ticket-data { padding-top: 2.4cqw; }
+  .pass-stops span { font-size: 3.1cqw; }
+  .pass-back p { font-size: 3.15cqw; }
+  .pass-back strong { font-size: 5.8cqw; }
+  .pass-bus { bottom: 27%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pass-tilt { transform: rotateZ(-3deg) rotateX(5deg) rotateY(-7deg); }
+  .stub::after, .seat::after { background: none; }
+}

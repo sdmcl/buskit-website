@@ -327,10 +327,60 @@
 .channels { padding-block: clamp(4rem,6vw,7.5rem); }
 .payment { scroll-margin-top: 2rem; }
 .payment h2 { font-size: clamp(2.55rem,4.15vw,5.4rem); }
-.network svg { display: block; width: 100%; }
+.network > svg:first-child { display: block; width: 100%; }
 .network {
+  container-type: inline-size;
+  position: relative;
+  perspective: 65rem;
   background-image: radial-gradient(circle,#b0f3ff30 .9px,transparent 1px);
   background-size: 17px 17px;
+}
+.terminal {
+  width: 28%;
+  position: absolute;
+  top: 4%;
+  right: 6%;
+  transform-style: preserve-3d;
+  transform: rotateZ(8deg) rotateX(9deg) rotateY(-14deg);
+}
+.terminal svg { width: 100%; display: block; }
+.terminal::before, .terminal::after {
+  content: "";
+  position: absolute;
+  border-radius: 15% / 9%;
+}
+.terminal::before {
+  inset: 1% 0 -1.5% -5%;
+  transform: translateZ(-.5cqw);
+  background: linear-gradient(170deg,#83a7bf,#213b56 22%,#435d74 40%,#132637 51%,#3a5d75 86%,#0d1f30 98%);
+  box-shadow: -.3cqw .45cqw #07131f, -.65cqw .75cqw #3e5d6e, -2cqw 3cqw 3cqw #02101ccb;
+}
+.terminal::after {
+  inset: 1%;
+  transform: translateZ(.15cqw);
+  background: linear-gradient(122deg,transparent 43%,#dffcff28 50%,transparent 56%) 95% 50% / 350% 100%;
+}
+.payment-path.running .terminal { animation: pos-float 7s ease-in-out infinite; }
+.payment-path.running .terminal::after { animation: pos-glass 7s ease-in-out infinite; }
+@keyframes pos-float {
+  0%,100% { transform: translateY(0) rotateZ(8deg) rotateX(9deg) rotateY(-14deg); }
+  50% { transform: translateY(-1.2cqw) rotateZ(4deg) rotateX(1deg) rotateY(-4deg); }
+}
+@keyframes pos-glass { 0%,20% { background-position: 95% 50%; } 75%,100% { background-position: 5% 50%; } }
+.tap-card {
+  width: 35%;
+  position: absolute;
+  left: 42%;
+  top: 25%;
+  opacity: 0;
+  transform-origin: center;
+  filter: drop-shadow(-.6cqw .55cqw 0 #338e9b) drop-shadow(-1cqw 2cqw 2cqw #03152799);
+}
+.payment-path[data-phase="2"] .tap-card { animation: pos-tap 1.85s cubic-bezier(.35,0,.2,1) both; }
+@keyframes pos-tap {
+  0%,100% { opacity: 0; transform: translate3d(-32%,45%,16cqw) rotateZ(-18deg) rotateY(35deg); }
+  20%,80% { opacity: 1; }
+  45%,65% { opacity: 1; transform: translate3d(24%,8%,6cqw) rotateZ(-9deg) rotateY(12deg); }
 }
 .payment-path figcaption {
   color: #b3d6df;
@@ -363,5 +413,5 @@
   .payment h2 { font-size: clamp(2.25rem,7.9vw,3rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .payment-path[data-phase] * { animation: none; }
+  .payment-path[data-phase] *, .payment-path[data-phase] *::after { animation: none !important; }
 }

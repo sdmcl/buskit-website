@@ -3,6 +3,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
   const mobile = document.getElementById('celular');
   const get = selector => mobile.querySelector(selector);
   const stage = get('.mobile-stage');
+  const phone = get('.phone');
   const status = get('[role=status]');
   const cases = mobile.querySelectorAll('[data-mobile]');
   const seats = get('.mobile-seats');
@@ -12,6 +13,34 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
   const photo = document.querySelector('#lab-cargo .attached-photo');
   const fullTrip = 3;
   let choice, photoStep;
+
+  // La animación del cristal y del chasis comparte la pausa con la demostración.
+  for (const part of ['phone-edge', 'phone-glass']) {
+    const layer = document.createElement('span');
+    layer.className = part;
+    layer.setAttribute('aria-hidden', 'true');
+    phone.prepend(layer);
+  }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+  function syncMotion() {
+    stage.classList.toggle('in-view', visible && !document.hidden && !reduced.matches);
+  }
+  const observer = new IntersectionObserver(entries => {
+    visible = entries.at(-1).isIntersecting;
+    syncMotion();
+  });
+  observer.observe(stage);
+  document.addEventListener('visibilitychange', syncMotion);
+  reduced.addEventListener('change', syncMotion);
+
+  // No mover los controles bajo el dedo ni volver a sugerir asientos al empezar a usarlos.
+  const manual = new Set();
+  function takeControl() {
+    manual.add(cargo.hidden ? 'travel' : 'cargo');
+    phone.classList.add('manual');
+  }
+  for (const event of ['pointerdown', 'focusin', 'click']) phone.addEventListener(event, takeControl);
 
   function announce(message) {
     status.textContent = message;
@@ -28,6 +57,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
         button.setAttribute('aria-pressed', active);
         document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
       }
+      phone.classList.toggle('manual', manual.has(trigger.dataset.mobile));
       status.textContent = '';
     });
   }
@@ -63,6 +93,14 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
     }
     book.disabled = !choice;
     book.textContent = choice ? 'Simular compra · ' + format(choice) : 'Sin cupos en el piso 1';
+    // El recorrido es solo visual. Termina sobre la plaza indicada por el botón.
+    for (const seat of seats.children) delete seat.dataset.preview;
+    const picked = seats.querySelector('[aria-pressed=true]');
+    if (picked) {
+      const path = [...seats.querySelectorAll('button:enabled[aria-pressed=false]')].slice(-2).reverse();
+      path.push(picked);
+      path.forEach((seat, index) => { seat.dataset.preview = index; });
+    }
   }
   book.addEventListener('click', () => {
     const sale = mobileSale();
@@ -97,6 +135,8 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
   get('#mobile-cargo a').addEventListener('click', showCargo);
 
   function reset() {
+    manual.clear();
+    phone.classList.remove('manual');
     choice = null;
     refreshSeats();
     showPhoto(0);
