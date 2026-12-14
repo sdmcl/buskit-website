@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BUSKIT · Software para empresas de buses</title>
+  <meta name="description" content="Gestiona tu flota, vende pasajes y sigue tus buses en ruta. Conoce las soluciones de BUSKIT para el transporte de pasajeros y encomiendas en Chile.">
+  <meta name="theme-color" content="#071e29">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/los-lagos.webp" as="image">
+  <link rel="stylesheet" href="ruta.css">
+  <link rel="stylesheet" href="plataforma.css">
+  <script src="ruta.js" defer></script>
+  <script src="particulas.js" defer></script>
+  <script src="../boleto.js" defer></script>
+  <script src="../contacto.js" defer></script>
+</head>
+<body id="home">
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+    <symbol id="i-gps" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M8 7a6.5 6.5 0 0 0 0 10m8-10a6.5 6.5 0 0 1 0 10M5 4a10.5 10.5 0 0 0 0 16M19 4a10.5 10.5 0 0 1 0 16"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h10a3 3 0 0 0 0-6H6a3 3 0 1 1 0-6h10"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6.8 4.8q0-2 1.8-.95l11 7q1.7 1.15 0 2.3l-11 7q-1.8 1.05-1.8-.95Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7 5v14M17 5v14" stroke-width="3"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24"><path d="M2 6q0-2 2-2h16q2 0 2 2v3a3 3 0 1 0 0 6v3q0 2-2 2H4q-2 0-2-2v-3a3 3 0 1 0 0-6ZM14 4v3m0 4v2m0 4v3"/></symbol>
+    <symbol id="i-bus" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="4"/><path d="M4 7h16M4 13h16m-13 3h1m8 0h1M7 19v2m10-2v2"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12l9-5m-9 5L3 7m4.5-2.5 9 5V13"/></symbol>
+    <symbol id="i-pos" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M8.5 6h7v4h-7zm0 8h.25m3.25 0h.25m3.25 0h.25M8.5 18h.25M12 18h3.5"/></symbol>
+    <symbol id="i-company" viewBox="0 0 24 24"><path d="M4 21V3h11v18M2 21h20m-7-11h5v11M8 7h3m-3 4h3m-3 4h3"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7Zm0 0v6h5M8 12h7m-7 5h5"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6Zm11-3h1"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="masthead">
+    <div class="wrap bar">
+      <a class="brand" href="#home" aria-label="BUSKIT, inicio"><img src="assets/marca.svg" width="1916" height="460" alt="BUSKIT"></a>
+      <button class="toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <nav id="menu" aria-label="Principal">
+        <details class="solutions">
+          <summary>Soluciones <svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg></summary>
+          <div class="submenu">
+            <a href="#pasajes"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>Venta de pasajes</a>
+            <a href="#venta-a-bordo"><svg class="icon" aria-hidden="true"><use href="#i-pos"/></svg>Venta a bordo</a>
+            <a href="#encomiendas"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Encomiendas</a>
+            <a href="#convenios"><svg class="icon" aria-hidden="true"><use href="#i-company"/></svg>Convenios</a>
+          </div>
+        </details>
+        <a href="#seguimiento">Control de flota</a>
+        <a href="#integraciones">Integraciones</a>
+        <a href="#about">Empresa</a>
+      </nav>
+      <a class="pill talk" href="#contact" data-consulta="general">Hablemos <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </div>
+  </header>
+
+  <main id="contenido" tabindex="-1">
+    <section id="operacion" class="hero" aria-labelledby="headline">
+      <div class="scenery" aria-hidden="true">
+        <div class="scene current">
+          <img src="assets/los-lagos.webp" alt="" width="1811" height="868" fetchpriority="high">
+          <svg viewBox="0 0 1811 868" preserveAspectRatio="none" class="trace">
+            <path d="M1616 287C1518 290 1551 312 1640 337C1746 367 1726 454 1608 524" pathLength="1"/>
+          </svg>
+        </div>
+        <div class="scene">
+          <img src="assets/atacama.webp" alt="" width="1817" height="866" fetchpriority="low">
+          <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
+            <path d="M1549 398C1478 406 1507 410 1580 420C1726 439 1705 517 1455 583" pathLength="1"/>
+          </svg>
+        </div>
+        <div class="scene">
+          <img src="assets/santiago.webp" alt="" width="1817" height="866" fetchpriority="low">
+          <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
+            <path d="M693 476C816 502 944 516 1068 530" pathLength="1"/>
+          </svg>
+        </div>
+        <canvas class="particles" width="1811" height="868"></canvas>
+      </div>
+
+      <div class="wrap stage">
+        <div class="statement">
+          <p class="intro"><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg> Software para empresas de buses</p>
+          <h1 id="headline">Cada viaje,<br>bajo control<span>.</span></h1>
+          <p class="lead">Gestiona tu flota, vende pasajes y sigue cada bus en tiempo real desde una sola plataforma.</p>
+          <div class="actions">
+            <a class="pill primary" href="#services">Explorar soluciones <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+            <button class="watch" type="button" aria-haspopup="dialog"><span><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></span>Ver recorrido</button>
+          </div>
+        </div>
+        <div class="scene-controls" role="group" aria-label="Paisajes de Chile">
+          <button type="button" class="circle" aria-label="Paisaje anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button type="button" class="circle" aria-label="Paisaje siguiente"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+          <span class="counter" aria-hidden="true"><b>01</b><i></i>03</span>
+          <button type="button" class="motion" aria-label="Pausar partículas" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>
+          </button>
+          <span class="place" aria-live="polite" aria-atomic="true"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> <span>Región de Los Lagos, Chile</span></span>
+        </div>
+      </div>
+      <div class="locator-layer">
+        <a class="locator" href="#seguimiento" aria-label="Conocer el seguimiento GPS">
+          <svg class="icon" aria-hidden="true"><use href="#i-gps"/></svg> Seguimiento GPS<span></span>
+        </a>
+      </div>
+    </section>
+
+    <section class="clients" id="clients" aria-label="Clientes">
+      <div class="wrap operators">
+        <h2>Empresas que confían<br> en BUSKIT</h2>
+        <div class="logos">
+          <img src="../buses-etm-logo.png" alt="ETM">
+          <img src="../buses-queilen-bus-logo.png" alt="Queilen Bus">
+          <img src="../buses-bus-sur-logo.png" alt="Bus-Sur">
+          <img src="../buses-via-lago-sur-logo.png" alt="Vía Lago Sur">
+        </div>
+        <button type="button" class="more" aria-controls="other-logos" aria-expanded="false"><span>Ver más</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        <div id="other-logos" class="logos" hidden>
+          <img src="../buses-fierro-logo.png" alt="Buses Fierro">
+          <img src="../buses-talca-paris-y-londres-logo.png" alt="Talca París y Londres">
+          <img src="../tpl-cargo-logo.png" alt="TPL Cargo">
+          <img src="../buses-bus-sur-cargo-logo.png" alt="Bus-Sur Cargo">
+          <img src="../ferreteria-dimasur-logo.png" alt="Ferretería Dimasur">
+        </div>
+      </div>
+    </section>
+
+    <section class="fleet section" id="seguimiento" aria-labelledby="fleet-title">
+      <div class="wrap duo">
+        <div class="fleet-copy">
+          <h2 id="fleet-title">Control de flota</h2>
+          <p class="body-lead">Coordina el trabajo de tráfico, las agencias y la tripulación desde la primera salida hasta el cierre.</p>
+          <div class="steps">
+            <div id="programacion">
+              <h3><button aria-expanded="false" aria-controls="plan"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Programación de salidas<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+              <p id="plan" hidden>Asigna bus y tripulación a cada servicio. Antes de la partida, el equipo de tráfico puede revisar quién viaja y en qué vehículo.</p>
+            </div>
+            <div>
+              <h3><button aria-expanded="true" aria-controls="gps"><svg class="icon" aria-hidden="true"><use href="#i-gps"/></svg>Seguimiento GPS<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+              <p id="gps">Ubica cada bus en ruta e informa a las agencias que esperan su llegada. El equipo de tráfico puede consultar el avance del servicio en tiempo real.</p>
+            </div>
+            <div id="planillas">
+              <h3><button aria-expanded="false" aria-controls="docs"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>Planillas y manifiestos<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></h3>
+              <p id="docs" hidden>Prepara la documentación de pasajeros para servicios nacionales e internacionales. Administración puede volver a consultar la planilla después del cierre.</p>
+            </div>
+          </div>
+          <a class="text-link" href="#contact" data-consulta="flota">Consultar por control de flota <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        </div>
+        <figure class="map" aria-label="Esquema de una ruta por la Región de Los Lagos">
+          <img src="assets/mapa.svg" width="720" height="600" alt="Ruta ilustrativa entre Osorno y Puerto Montt por Puerto Varas.">
+          <figcaption><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg> Ruta 5 Sur</figcaption>
+          <span class="lake">Lago<br>Llanquihue</span>
+          <span class="city start">Osorno</span>
+          <span class="city stop">Puerto Varas</span>
+          <span class="city end">Puerto Montt</span>
+          <span class="vehicle"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg></span>
+          <span class="map-status" aria-live="polite">En ruta</span>
+          <span class="map-note">Ruta ilustrativa</span>
+        </figure>
+      </div>
+    </section>
+
+    <section class="products section" id="services" aria-labelledby="catalog">
+      <div class="wrap" id="features">
+        <h2 id="catalog">Soluciones para tu operación</h2>
+        <div class="tabs" role="tablist" aria-label="Sistemas de BUSKIT">
+          <button role="tab" id="tab-pasajes" aria-controls="pasajes" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>Venta de pasajes</button>
+          <button role="tab" id="tab-venta-a-bordo" aria-controls="venta-a-bordo" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-pos"/></svg>Venta a bordo</button>
+          <button role="tab" id="tab-encomiendas" aria-controls="encomiendas" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Encomiendas</button>
+          <button role="tab" id="tab-convenios" aria-controls="convenios" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-company"/></svg>Convenios</button>
+        </div>
+        <article class="panel" id="pasajes" role="tabpanel" aria-labelledby="tab-pasajes">
+          <div class="panel-copy">
+            <h3>Venta de pasajes</h3>
+            <p>En boletería, cada pasaje queda asociado a una salida, un tramo y una caja. Así puedes revisar la ocupación del bus y la recaudación de cada agencia.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Consulta tarifas y asientos por piso y salón.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Vende el mismo asiento en tramos sucesivos.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Revisa el cierre de caja por medio de pago.</li>
+            </ul>
+            <a class="text-link" href="#contact" data-consulta="pasajes">Consultar por pasajes <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+          <div class="visual">
+            <figure class="ticket boleto" aria-label="Pasaje de Puerto Montt a Santiago con escala en Temuco">
+              <div class="paper">
+                <div class="stub">
+                  <img width="1916" height="460" src="../assets/buskit-logo.svg" alt="BUSKIT">
+                  <dl class="stops">
+                    <div><dt>Origen</dt><dd>Puerto Montt</dd></div>
+                    <div><dt>Escala</dt><dd>Temuco</dd></div>
+                    <div><dt>Destino</dt><dd>Santiago</dd></div>
+                  </dl>
+                  <dl class="ticket-data">
+                    <div><dt>Salida</dt><dd>08:30</dd></div>
+                    <div><dt>Salón</dt><dd>Cama</dd></div>
+                    <div><dt>Piso</dt><dd>1</dd></div>
+                  </dl>
+                </div>
+                <div class="seat">
+                  <span>Asiento<strong>09</strong></span>
+                  <span><img class="boleto-code" src="../assets/folio-09.svg" alt="" width="338" height="76">BK-0830-09</span>
+                </div>
+              </div>
+              <figcaption class="boleto__acciones" hidden>
+                <button class="boleto__imprimir" type="button"><svg class="icon" aria-hidden="true"><use href="#i-printer"/></svg>Imprimir pasaje</button>
+                <span class="boleto__aviso" role="status"></span>
+              </figcaption>
+            </figure>
+          </div>
+        </article>
+        <article class="panel" id="venta-a-bordo" role="tabpanel" aria-labelledby="tab-venta-a-bordo" hidden>
+          <div class="panel-copy">
+            <h3>Venta a bordo con KLAP</h3>
+            <p>Cada bus funciona como una agencia con caja propia. La tripulación vende por tramo en rutas cortas y viajes de larga distancia desde su terminal KLAP.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Recibe efectivo o tarjeta e imprime el boleto.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Consulta la nómina y verifica los pasajes emitidos.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Rinde los cobros, los gastos y el efectivo del viaje.</li>
+            </ul>
+            <a class="text-link" href="#contact" data-consulta="klap">Consultar por venta a bordo <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+          <div class="visual">
+            <img src="../assets/venta-a-bordo.webp" alt="Terminal con impresora térmica en manos de la tripulación." loading="lazy">
+          </div>
+        </article>
+        <article class="panel" id="encomiendas" role="tabpanel" aria-labelledby="tab-encomiendas" hidden>
+          <div class="panel-copy">
+            <h3>Encomiendas</h3>
+            <p>Desde el mesón de origen hasta el retiro en destino, cada bulto tiene su historial. El sistema de carga funciona de forma independiente de la venta de pasajes.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Registra órdenes de flete y bultos.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Prepara manifiestos y controla la recepción.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Consulta la custodia en agencia y la entrega.</li>
+            </ul>
+            <a class="text-link" href="#contact" data-consulta="encomiendas">Consultar por encomiendas <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+          <div class="visual">
+            <img src="../assets/despacho-encomiendas.webp" alt="Carga de encomiendas en la bodega del bus." loading="lazy">
+          </div>
+        </article>
+        <article class="panel" id="convenios" role="tabpanel" aria-labelledby="tab-convenios" hidden>
+          <div class="panel-copy">
+            <h3>Convenios</h3>
+            <p>Ofrece un portal privado a las empresas que trasladan a su personal. Cada cliente compra bajo las condiciones comerciales que acordó contigo.</p>
+            <ul>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Habilita usuarios y organiza centros de costo.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Permite que cada empresa emita sus pasajes.</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Revisa los movimientos en la cartola del convenio.</li>
+            </ul>
+            <a class="text-link" href="#contact" data-consulta="convenios">Consultar por convenios <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          </div>
+          <div class="visual">
+            <img src="../assets/agencia-bus.webp" alt="Emisión de pasajes desde un computador en la agencia." loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="channels section" id="integraciones" aria-labelledby="channels-title">
+      <div class="wrap duo">
+        <div>
+          <h2 id="channels-title">Venta en línea</h2>
+          <p class="body-lead">Las integraciones de BUSKIT con recorrido.cl y kupos.cl permiten que tus pasajeros compren pasajes en ambos portales.</p>
+        </div>
+        <div class="portals">
+          <a href="https://www.recorrido.cl/es">recorrido.cl <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <a href="https://kupos.cl/">kupos.cl <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about section" id="about" aria-labelledby="team">
+      <div class="wrap duo">
+        <div class="milestone">
+          <img src="../assets/marcopolo-g8-tec-buskit.webp" width="1350" height="900" alt="Bus de dos pisos con la gráfica de BUSKIT en el terminal." loading="lazy">
+          <p><strong>+60 millones</strong>de pasajes vendidos a través de BUSKIT</p>
+        </div>
+        <div>
+          <h2 id="team">Ingeniería chilena para el transporte.</h2>
+          <p class="body-lead">Desde 2007 desarrollamos software junto a empresas de buses en Chile. Trabajamos con sus equipos de tráfico, agencia y administración para adaptar cada sistema a la forma en que operan.</p>
+          <p>También somos <a class="odoo" href="https://www.odoo.com/es">partner de implementación de Odoo <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a> para proyectos de gestión empresarial.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="contact" aria-labelledby="contact-title">
+      <div class="wrap duo">
+        <div>
+          <h2 id="contact-title">Hablemos.</h2>
+          <p class="body-lead">Cuéntanos qué necesita tu empresa. Nuestro equipo comercial te responderá al correo que indiques.</p>
+        </div>
+        <form class="contact-form" method="post" action="/api/contacto" aria-labelledby="contact-title">
+          <div class="fields">
+            <label>Empresa<input autocomplete="organization" name="empresa" maxlength="120" required></label>
+            <label>Correo de contacto<input type="email" autocomplete="email" name="correo" maxlength="254" required></label>
+          </div>
+          <label>Sistema de interés
+            <select name="sistema">
+              <option value="general">Consulta general</option>
+              <option value="flota">Control de flota</option>
+              <option value="pasajes">Venta de pasajes</option>
+              <option value="klap">Venta a bordo con KLAP</option>
+              <option value="encomiendas">Encomiendas</option>
+              <option value="convenios">Convenios</option>
+            </select>
+          </label>
+          <label>Consulta<textarea name="mensaje" rows="4" maxlength="3000" required></textarea></label>
+          <label hidden>Sitio web<input name="sitio_web" tabindex="-1" autocomplete="off"></label>
+          <button class="pill primary" type="submit">Enviar consulta <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></button>
+          <p class="local" hidden>Esta vista local permite revisar el formulario. El envío está disponible desde el sitio web.</p>
+          <p class="contact-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <a class="brand" href="#home" aria-label="BUSKIT, inicio"><img src="assets/marca.svg" width="1916" height="460" alt="BUSKIT"></a>
+      <span><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg> Gorbea, Chile</span>
+      <a href="#home">Volver al inicio <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+    </div>
+  </footer>
+
+  <dialog class="tour" aria-label="Recorrido por BUSKIT">
+    <div class="story">
+      <img class="frame" alt="">
+      <div class="story-bar">
+        <div class="progress" aria-hidden="true"></div>
+        <button class="circle pause" aria-label="Pausar recorrido"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+        <button class="circle dismiss" aria-label="Cerrar recorrido" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="story-copy" aria-live="polite" aria-atomic="true">
+        <h2></h2>
+        <p></p>
+      </div>
+      <div class="story-actions">
+        <button class="circle" aria-label="Etapa anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+        <button class="circle" aria-label="Etapa siguiente"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+        <a href="#seguimiento" class="pill primary">Ver solución <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

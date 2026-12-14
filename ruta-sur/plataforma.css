@@ -1,0 +1,396 @@
+.section { padding-block: clamp(5rem,7.65vw,9.5rem); }
+.duo, .panel {
+  display: grid;
+  grid-template-columns: minmax(0,.87fr) minmax(0,1.13fr);
+  align-items: center;
+  gap: clamp(3rem,7.6vw,10rem);
+}
+.section h2 {
+  font-size: clamp(2.75rem,4.4vw,5.35rem);
+  line-height: 1.02;
+  letter-spacing: -.057em;
+  font-weight: 590;
+  text-wrap: balance;
+}
+.body-lead, .panel-copy p, .about .body-lead + p {
+  font-size: clamp(1.07rem,1.32vw,1.42rem);
+  line-height: 1.57;
+  letter-spacing: -.012em;
+  color: var(--muted);
+  margin-top: 1.25rem;
+  max-width: 47ch;
+}
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  gap: .7rem;
+  margin-top: 1.6rem;
+  font-size: 1.02rem;
+  font-weight: 680;
+  color: var(--teal);
+  line-height: 1.2;
+}
+.text-link:hover { text-decoration: underline; text-underline-offset: .26em; }
+.text-link .icon { width: 1.1rem; }
+
+/* Control de flota */
+.fleet { background: var(--paper); }
+.steps { border-top: 1px solid var(--line); margin-top: 2.2rem; }
+.steps > div { border-bottom: 1px solid var(--line); }
+.steps button {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
+  width: 100%;
+  padding-block: 1.2rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.7rem);
+  letter-spacing: -.035em;
+  font-weight: 620;
+}
+.steps button:is([aria-expanded=true],:hover) { color: var(--teal); }
+.steps button .icon:first-child { width: 1.5rem; height: 1.5rem; }
+.steps button .icon:last-child { margin-left: auto; margin-right: .32rem; transition: transform .25s; }
+.steps button[aria-expanded=true] .icon:last-child { transform: rotate(45deg); }
+.steps p { line-height: 1.6; padding: 0 1rem 1.35rem 2.5rem; max-width: 54ch; color: var(--muted); }
+.map, .visual, .milestone {
+  position: relative;
+  overflow: hidden;
+  border-radius: clamp(1.4rem,2vw,2.5rem);
+  background: var(--sea);
+}
+.map { color: white; isolation: isolate; container-type: inline-size; }
+.map > img { width: 100%; aspect-ratio: 6/5; }
+.map span, .map figcaption { position: absolute; }
+.map figcaption, .map-status {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  font-size: clamp(.78rem,2.4cqw,1.12rem);
+  font-weight: 580;
+}
+.map figcaption { left: 5%; top: 6%; }
+.map figcaption svg { color: var(--mint); width: 1.4em; }
+.map-note { bottom: 6%; right: 5%; color: #c8dbdf; font-size: clamp(.68rem,2.2cqw,1rem); }
+.map-status {
+  bottom: 5%;
+  left: 5%;
+  padding: .6em 1.1em;
+  background: #021a27cc;
+  border-radius: 2rem;
+  border: 1px solid #d7ffff44;
+  backdrop-filter: blur(12px);
+  color: white;
+}
+.map-status::before { content: ""; width: .54em; box-shadow: 0 0 .6rem #50e9d9b0; }
+.city {
+  font-weight: 600;
+  font-size: clamp(.8rem,3.1cqw,1.6rem);
+  letter-spacing: -.02em;
+  text-shadow: 0 1px 8px #001121, 0 1px 2px #00121e;
+}
+.start { top: 18.33%; left: 43%; transform: translateY(-50%); }
+.stop { top: 68.33%; right: 53%; transform: translateY(-50%); }
+.end { top: 82.67%; left: 62%; transform: translateY(-50%); }
+.lake {
+  left: 66.67%;
+  top: 49.67%;
+  transform: translate(-50%,-50%);
+  color: #93c9dd;
+  text-align: center;
+  line-height: 1.16;
+  font-size: clamp(.65rem,2.25cqw,1.15rem);
+  font-style: italic;
+}
+.vehicle {
+  display: grid;
+  place-items: center;
+  left: 43.33%;
+  top: 44.83%;
+  transform: translate(-50%,-50%);
+  width: 8.5%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  color: #062938;
+  background: var(--mint);
+  border: 2px solid #ccfffb;
+  box-shadow: 0 0 0 1.5cqw #39eed442,0 0 0 3.2cqw #39eed41f,0 0 3cqw #003a44;
+}
+.vehicle .icon { width: 58%; height: 58%; }
+.map[data-stage="0"] .vehicle { left: 37.5%; top: 18.33%; }
+.map[data-stage="2"] .vehicle { left: 56.25%; top: 82.67%; }
+@supports (offset-path: shape(from 0% 0%, line to 100% 100%)) {
+  /* Posiciones de la carretera normalizadas al tamaño del mapa. */
+  .map[data-stage] .vehicle {
+    top: 0;
+    left: 0;
+    transform: none;
+    offset-rotate: 0deg;
+    offset-path: shape(from 37.5% 18.33%, line to 36.4% 22.5%, line to 37.5% 29.5%,
+      line to 41.2% 36.5%, line to 41.1% 41%, line to 43.33% 44.83%, line to 44.7% 48.83%,
+      line to 44.5% 53%, line to 48.6% 61.5%, line to 49.5% 65%, line to 52.08% 68.33%,
+      line to 52.9% 70.83%, line to 52.9% 74%, line to 55.42% 79%, line to 56.25% 82.67%);
+    offset-distance: 41.5%;
+    transition: offset-distance .75s ease;
+  }
+  .map[data-stage="0"] .vehicle { offset-distance: 0%; }
+  .map[data-stage="2"] .vehicle { offset-distance: 100%; }
+}
+
+/* Sistemas */
+.products { padding-top: clamp(4.3rem,5.5vw,7rem); }
+.products h2 { text-align: center; }
+.tabs {
+  display: flex;
+  justify-content: center;
+  padding: .4rem;
+  margin: 1.85rem auto clamp(2rem,2.75vw,3.6rem);
+  border-radius: 3rem;
+  background: #ecf3f4;
+  width: fit-content;
+}
+.tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .75rem;
+  font-size: clamp(.95rem,1.18vw,1.2rem);
+  letter-spacing: -.02em;
+  font-weight: 590;
+  padding: .9rem clamp(1rem,1.85vw,2.5rem);
+  border-radius: 2rem;
+  transition: background-color .2s;
+}
+.tabs button:hover { color: var(--teal); }
+.tabs button[aria-selected=true] { background: var(--sea); color: white; }
+.tabs button[aria-selected=true] .icon { color: var(--mint); }
+.panel, .about .duo { grid-template-columns: minmax(0,1.12fr) minmax(0,.88fr); }
+.panel .visual { grid-area: 1 / 1; }
+.panel-copy h3 { font-weight: 600; font-size: clamp(2rem,3.3vw,4rem); line-height: 1.09; letter-spacing: -.052em; }
+.panel-copy ul { list-style: none; padding: 0; margin-top: 1.5rem; }
+.panel-copy li { display: flex; align-items: baseline; gap: .7rem; margin-top: .65rem; }
+.panel-copy li .icon { width: 1.1rem; height: 1.1rem; position: relative; top: .23rem; color: var(--teal); stroke-width: 2.4; }
+.visual { min-height: clamp(26rem,35vw,43rem); display: grid; place-items: center; }
+.visual > img, .milestone img { position: absolute; width: 100%; height: 100%; object-fit: cover; }
+#pasajes .visual {
+  background: linear-gradient(120deg,#00192980,#00142533), url("assets/los-lagos.webp") 22% center / cover;
+}
+.ticket { width: 81%; position: relative; padding: 2.5rem 0; }
+.paper {
+  display: grid;
+  grid-template-columns: 73% 27%;
+  font-variant-numeric: tabular-nums;
+  background: white;
+  color: var(--ink);
+  border-radius: .9rem;
+  mask: radial-gradient(circle at 73% 0,transparent .7rem,black .75rem) top / 100% 51% no-repeat,
+        radial-gradient(circle at 73% 100%,transparent .7rem,black .75rem) bottom / 100% 51% no-repeat;
+}
+.stub { padding: clamp(1.3rem,2.3vw,2.8rem); }
+.stub img { width: 5.65rem; }
+.stops { margin-block: 1.5rem; }
+.stops div { position: relative; padding-left: 1.3rem; }
+.stops div + div { margin-top: .65rem; }
+.stops div:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: .26rem;
+  top: .6rem;
+  height: calc(100% + .7rem);
+  border-left: 1px solid var(--teal);
+}
+.stops div::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: .26rem;
+  width: .6rem;
+  height: .6rem;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  background: white;
+}
+.stops div:last-child::after { background: var(--teal); }
+.stops dd { letter-spacing: -.045em; font-size: clamp(1.5rem,2.25vw,2.65rem); line-height: 1.1; font-weight: 640; }
+.stops div:nth-child(2) dd { font-size: 1.08rem; font-weight: 550; }
+.stub dt, .seat { font-size: .8rem; color: var(--muted); }
+.ticket-data { border-top: 1px solid var(--line); padding-top: .75rem; display: flex; justify-content: space-between; gap: .5rem; }
+.ticket-data dd { font-weight: 640; }
+.seat {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 14%;
+  color: var(--ink);
+  background: var(--mint);
+  border-left: 1px dashed var(--ink);
+}
+.seat strong { display: block; font-size: clamp(2rem,4.4vw,5rem); letter-spacing: -.07em; font-weight: 620; line-height: 1; }
+.boleto-code { width: 100%; margin-bottom: .5rem; border: 2px solid white; }
+.seat span:last-child { font-size: clamp(.62rem,.82vw,1rem); overflow-wrap: anywhere; }
+.boleto__acciones { display: flex; justify-content: center; color: white; margin-top: 1.4rem; }
+.boleto__imprimir {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem 1.3rem;
+  background: #052433cc;
+  backdrop-filter: var(--blur);
+  border: 1px solid #ffffff54;
+  border-radius: 999px;
+  font-weight: 550;
+  font-size: .95rem;
+}
+.boleto__imprimir:hover { color: var(--mint); }
+.boleto__imprimir .icon { width: 1.1rem; }
+.boleto__aviso:not(:empty) { background: var(--sea); padding: .5rem; }
+
+/* Integraciones, empresa y consultas */
+.channels, .contact, footer { background: var(--sea); color: white; }
+.channels .body-lead, .contact .body-lead { color: #cfdee3; max-width: 40ch; }
+.portals { border-top: 1px solid #ffffff4a; }
+.portals a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ffffff4a;
+  padding-block: 1rem;
+  font-size: clamp(1.75rem,3vw,3.7rem);
+  letter-spacing: -.045em;
+  font-weight: 570;
+}
+.portals a:hover { color: var(--mint); }
+.portals .icon { width: .85em; height: .85em; color: var(--mint); stroke-width: 1.4; }
+.milestone { min-height: clamp(24rem,34vw,43rem); display: flex; align-items: end; color: white; }
+.milestone p {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(transparent,#001320ea);
+  padding: 8rem 7% 7%;
+  font-size: clamp(.95rem,1.25vw,1.4rem);
+}
+.milestone strong { display: block; font-size: clamp(2.5rem,4.5vw,5.2rem); letter-spacing: -.06em; font-weight: 610; line-height: 1.18; }
+.odoo { font-weight: 650; color: var(--teal); }
+.odoo .icon { height: .9em; width: .9em; stroke-width: 2; }
+.odoo:hover, footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.contact {
+  background: linear-gradient(90deg, #061e2ad9, #061e2af2 65%), linear-gradient(transparent 56%, var(--sea)),
+    url("assets/santiago.webp") center / cover;
+}
+.contact .duo { align-items: start; }
+.contact h2 { font-size: clamp(3rem,6vw,7rem); }
+.contact-form, .fields, .contact-form label { display: grid; gap: 1.4rem; }
+.fields { grid-template-columns: 1fr 1fr; }
+.contact-form label { min-width: 0; font-size: .97rem; font-weight: 530; gap: .55rem; }
+.contact-form :is(input,select,textarea) {
+  padding: .95rem 1.1rem;
+  width: 100%;
+  min-width: 0;
+  border-radius: .8rem;
+  border: 1px solid #aac8d66b;
+  background: #ffffff0a;
+  font-size: 1rem;
+  font-weight: 430;
+  outline-offset: 3px;
+}
+.contact-form option { color: var(--ink); }
+.contact-form textarea { resize: vertical; min-height: 7rem; }
+.contact-form :focus-visible { outline: 2px solid var(--mint); }
+.contact-form button { justify-self: start; }
+.contact-form button:disabled { cursor: wait; opacity: .75; }
+.contact .local { color: #bfd2dc; font-size: .88rem; }
+.contact-status:empty { display: none; }
+footer .wrap, footer .wrap > * { display: flex; align-items: center; gap: .6rem; }
+footer .wrap { justify-content: space-between; padding-block: 2.1rem; border-top: 1px solid #ffffff38; font-size: .95rem; }
+footer .brand { width: 7.5rem; }
+footer .icon { color: var(--mint); width: 1.05rem; }
+footer a .icon { transform: rotate(180deg); }
+
+@media (max-width: 67rem) {
+  .duo, .panel, .about .duo { gap: 4.5vw; grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .ticket { width: 88%; }
+  .tabs button { gap: .55rem; }
+  .steps button { font-size: 1.2rem; }
+  .seat { padding-inline: 11%; }
+}
+@media (max-width: 56rem) {
+  .section { padding-block: 4.5rem; }
+  .duo, .panel, .about .duo { grid-template-columns: minmax(0,1fr); gap: 2.35rem; }
+  .section h2 { font-size: clamp(2.35rem,6.5vw,3.6rem); }
+  .section .body-lead, .panel-copy p, .about .body-lead + p { max-width: 55ch; }
+  .steps p { max-width: 64ch; }
+  .map, .visual, .milestone { width: 100%; max-width: 40rem; justify-self: center; }
+  .fleet .duo { row-gap: 0; }
+  .fleet-copy { display: contents; }
+  .fleet-copy .text-link { justify-self: start; }
+  .fleet .map { grid-row: 3; margin-top: 1.6rem; }
+  .panel .visual { grid-area: auto; }
+  .about .duo > div:last-child { grid-row: 1; }
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: 1.75rem; margin: 2rem auto 2.6rem; }
+  .tabs button { justify-content: flex-start; padding-inline: 1.5rem; }
+  .ticket { width: 80%; }
+  .stub, .seat { padding-block: 2rem; }
+  .stub { padding-inline: 1.8rem; }
+  .seat strong { font-size: 3.6rem; }
+  .contact h2 { font-size: clamp(3.2rem,10vw,5.5rem); }
+}
+@media (max-width: 36rem) {
+  .section { padding-block: 3.65rem; }
+  .section h2 { font-size: clamp(2.1rem,9vw,2.8rem); }
+  .section .body-lead, .panel-copy p, .about .body-lead + p { font-size: 1rem; margin-top: 1rem; }
+  .steps { margin-top: 1.5rem; }
+  .steps button { font-size: 1.04rem; gap: .6rem; padding-block: 1rem; }
+  .steps button .icon:first-child { width: 1.25rem; }
+  .steps p { font-size: .94rem; padding: 0 0 1.15rem; }
+  .text-link { font-size: .98rem; margin-top: 1.15rem; }
+  .map .city { font-size: .75rem; }
+  .vehicle { border-width: 1px; }
+  .tabs { width: 100%; margin: 1.6rem 0 2.2rem; padding: .28rem; }
+  .tabs button { font-size: clamp(.8rem,3.4vw,1rem); padding: .8rem 0; gap: .4rem; justify-content: center; }
+  .tabs .icon { width: 1.05rem; height: 1.05rem; }
+  .visual, .milestone { min-height: 17rem; }
+  .panel-copy li { font-size: .95rem; }
+  .ticket { width: 88%; padding-block: 1.55rem; }
+  .stub { padding: 1.15rem; }
+  .stub img { width: 4.5rem; }
+  .seat { padding-block: 1.15rem; }
+  .seat strong { font-size: 2.45rem; }
+  .stops { margin-block: 1.2rem; }
+  .stops dd { font-size: clamp(1.25rem,5.5vw,1.6rem); }
+  .stops div + div { margin-top: .55rem; }
+  .ticket-data { font-size: .85rem; }
+  .stub dt { font-size: .7rem; }
+  .milestone p { font-size: .88rem; }
+  .milestone strong { font-size: 2.35rem; }
+  .fields { grid-template-columns: minmax(0,1fr); }
+  .contact h2 { font-size: 3rem; }
+  footer .wrap { flex-wrap: wrap; gap: 1.5rem; font-size: .87rem; }
+  footer .wrap span { order: 1; width: 100%; }
+  footer .brand { width: 6.5rem; }
+}
+@media (max-width: 23rem) {
+  .tabs .icon { display: none; }
+  .stub { padding-inline: .75rem; }
+  .ticket { width: 92%; }
+  .map .city, .map .lake { font-size: .6rem; }
+  .map-status, .map figcaption { font-size: .68rem; }
+}
+@media print {
+  @page { margin: 12mm; }
+  .masthead, .skip, .actions, .locator-layer, .scene-controls, .toggle, .boleto__acciones, .tour { display: none !important; }
+  .imprimir-boleto > :not(main), .imprimir-boleto main > :not(#services),
+  .imprimir-boleto #services .wrap > :not(#pasajes), .imprimir-boleto .panel-copy { display: none !important; }
+  .imprimir-boleto :is(#services,.wrap,.panel,.visual,.ticket) {
+    display: block;
+    padding: 0;
+    min-height: 0;
+    margin: auto;
+    max-width: 100%;
+    width: 166mm;
+    background: white;
+    border-radius: 0;
+  }
+  .imprimir-boleto .paper { mask: none; border: 1px solid var(--ink); break-inside: avoid; overflow: hidden; }
+  .imprimir-boleto .seat { background: white; }
+}
