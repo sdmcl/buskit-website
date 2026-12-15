@@ -642,8 +642,34 @@ h1 span { color: var(--mint); }
   .hero.starry .place { max-width: calc(100% - 7.75rem); }
   .hero.starry .place .icon:first-of-type { display: none; }
 }
+.motion-choice {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 2.75rem;
+  margin-top: 1rem;
+  padding: .6rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #50e9d98c;
+  color: #f2fffd;
+  background: #071e29db;
+  font-size: .9rem;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -.012em;
+}
+.motion-choice .icon { color: var(--mint); width: 1.15rem; height: 1.15rem; }
+.motion-choice:is(:hover,:focus-visible) { border-color: var(--mint); background: #104342; }
+@media (max-width: 46rem) {
+  .motion-choice { font-size: .85rem; margin-top: .75rem; }
+}
+
+/* Sin JavaScript se mantiene la preferencia de accesibilidad del dispositivo. */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; animation: none !important; }
+  :where(html:not(.motion-enabled)) *,
+  :where(html:not(.motion-enabled)) *::before,
+  :where(html:not(.motion-enabled)) *::after { transition: none !important; animation: none !important; }
 }
 
 /* La estela tiene su propia capa. El lienzo nunca intercepta gestos ni clics. */
@@ -664,7 +690,7 @@ h1 span { color: var(--mint); }
   color: #ffffffda;
 }
 .motion .icon { width: .98rem; height: .98rem; }
-.motion:not(.paused) .icon:last-child { display: none; }
+.motion:not(.paused) .icon:last-child, .motion.paused .icon:first-child { display: none; }
 .motion:hover { background: #04212dcc; color: var(--mint); }
 @media (max-width: 25rem) {
   .scene-controls { gap: .25rem; }
@@ -1259,8 +1285,9 @@ footer a .icon { transform: rotate(180deg); }
   .pass-bus { bottom: 27%; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pass-tilt { transform: rotateZ(-3deg) rotateX(5deg) rotateY(-7deg); }
-  .stub::after, .seat::after { background: none; }
+  :where(html:not(.motion-enabled)) .pass-tilt { transform: rotateZ(-3deg) rotateX(5deg) rotateY(-7deg); }
+  :where(html:not(.motion-enabled)) .stub::after,
+  :where(html:not(.motion-enabled)) .seat::after { background: none; }
 }
 
 /* El contorno de la fotografía es también el acceso al modelo técnico. */
@@ -1468,7 +1495,7 @@ footer a .icon { transform: rotate(180deg); }
   .explain { min-height: 4.65em; font-size: .95rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .lab * { animation: none; transition: none; }
+  :where(html:not(.motion-enabled)) .lab * { animation: none; transition: none; }
 }
 
 /* Comunicación entre la boletería y el terminal de pago */
@@ -1569,7 +1596,8 @@ footer a .icon { transform: rotate(180deg); }
   .payment h2 { font-size: clamp(2.25rem,7.9vw,3rem); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .payment-path[data-phase] *, .payment-path[data-phase] *::after { animation: none !important; }
+  :where(html:not(.motion-enabled)) .payment-path[data-phase] *,
+  :where(html:not(.motion-enabled)) .payment-path[data-phase] *::after { animation: none !important; }
 }
 
 .mobile {
@@ -2336,7 +2364,7 @@ footer a .icon { transform: rotate(180deg); }
   .cx-ticket { left: 93em; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .connection-stage * { transition: none; animation: none; }
+  :where(html:not(.motion-enabled)) .connection-stage * { transition: none; animation: none; }
 }
 
 .bespoke {
@@ -2876,8 +2904,12 @@ footer a .icon { transform: rotate(180deg); }
   .n96 { font-size: .406cqw; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .klap-show .n96-place:nth-child(9) { background: #006e69; color: white; box-shadow: inset 0 -.22em #004d4a; }
-  .n96-wave > use, .klap-show .n96, .klap-show .n96 *, .klap-show .n96 *::after, .klap-show .n96 *::before { animation: none; }
+  :where(html:not(.motion-enabled)) .klap-show .n96-place:nth-child(9) { background: #006e69; color: white; box-shadow: inset 0 -.22em #004d4a; }
+  :where(html:not(.motion-enabled)) .n96-wave > use,
+  :where(html:not(.motion-enabled)) .klap-show .n96,
+  :where(html:not(.motion-enabled)) .klap-show .n96 *,
+  :where(html:not(.motion-enabled)) .klap-show .n96 *::after,
+  :where(html:not(.motion-enabled)) .klap-show .n96 *::before { animation: none; }
 }
 
 /* Una sola toma de 12 s. Las medidas y la distancia focal dependen de la vitrina. */
@@ -3230,10 +3262,10 @@ footer a .icon { transform: rotate(180deg); }
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .cv-book { transform: translateY(-1cqw) rotateX(-9deg) rotateY(5deg); }
-  .cv-lid { transform: rotateX(13deg); }
-  .cv-trip { display: none; }
-  .cv-pass { transform: translate3d(-3cqw,15.3cqw,49cqw) rotateY(12deg) rotateZ(-4deg); }
+  :where(html:not(.motion-enabled)) .cv-book { transform: translateY(-1cqw) rotateX(-9deg) rotateY(5deg); }
+  :where(html:not(.motion-enabled)) .cv-lid { transform: rotateX(13deg); }
+  :where(html:not(.motion-enabled)) .cv-trip { display: none; }
+  :where(html:not(.motion-enabled)) .cv-pass { transform: translate3d(-3cqw,15.3cqw,49cqw) rotateY(12deg) rotateZ(-4deg); }
 }
 
 /* La caja se construye con caras independientes y dos tapas articuladas.
@@ -3444,22 +3476,20 @@ footer a .icon { transform: rotate(180deg); }
   vertical-align: .07em;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .parcel-show { --parcel-play: paused; }
-  .parcel-show.running { --parcel-play: running; }
-  .parcel-show .parcel, .parcel .flap, .parcel .box-top, .box-side::before, .label-paper,
-  .box-side::after, .box-front::after, .dock i:nth-child(2) {
-    animation: var(--effect) 12s ease-in-out infinite var(--parcel-play) both;
-  }
-  .parcel-show .parcel { --effect: parcel-flight; }
-  .parcel .flap-near { --effect: close-near; }
-  .parcel .flap-far { --effect: close-far; }
-  .parcel .box-top { --effect: seal-box; }
-  .box-side::before { --effect: seal-edge; transform-origin: top; }
-  .label-paper { --effect: stick-label; }
-  .box-front::after, .box-side::after { --effect: read-label; }
-  .dock i:nth-child(2) { --effect: dock-light; animation-timing-function: linear; }
+.parcel-show { --parcel-play: paused; }
+.parcel-show.running { --parcel-play: running; }
+.parcel-show .parcel, .parcel .flap, .parcel .box-top, .box-side::before, .label-paper,
+.box-side::after, .box-front::after, .dock i:nth-child(2) {
+  animation: var(--effect) 12s ease-in-out infinite var(--parcel-play) both;
 }
+.parcel-show .parcel { --effect: parcel-flight; }
+.parcel .flap-near { --effect: close-near; }
+.parcel .flap-far { --effect: close-far; }
+.parcel .box-top { --effect: seal-box; }
+.box-side::before { --effect: seal-edge; transform-origin: top; }
+.label-paper { --effect: stick-label; }
+.box-front::after, .box-side::after { --effect: read-label; }
+.dock i:nth-child(2) { --effect: dock-light; animation-timing-function: linear; }
 @keyframes parcel-flight {
   0%,100% { transform: rotateX(-25deg) rotateY(-29deg); }
   18% { transform: translateY(1.5cqw) rotateX(-21deg) rotateY(-19deg); }
@@ -4112,17 +4142,15 @@ html:has(.tour[open]) { overflow: hidden; }
 .wa-typing { position: absolute; display: flex; gap: .5cqw; left: 5cqw; opacity: 0; }
 .wa-typing i { width: .76cqw; aspect-ratio: 1; border-radius: 50%; background: var(--teal); }
 
-@media (prefers-reduced-motion: no-preference) {
-  .wa-bubble { animation: wa-float 6s ease-in-out infinite; }
-  .wa-emblem { animation: wa-turn 6s ease-in-out infinite; }
-  .wa-text { animation: wa-write 12s ease-out infinite; }
-  .wa-typing { animation: wa-wait 12s linear infinite; }
-  .wa-typing i { animation: wa-dot .66s ease-in-out infinite alternate; }
-  .wa-typing i:nth-child(2) { animation-delay: -.22s; }
-  .wa-typing i:nth-child(3) { animation-delay: -.44s; }
-  .wa-scene:not(.moving) *, .wa-bubble:is(:hover,:focus-visible) { animation-play-state: paused; }
-  .wa-bubble:is(:hover,:focus-visible) :is(.wa-text,.wa-typing) { animation: none; }
-}
+.wa-bubble { animation: wa-float 6s ease-in-out infinite; }
+.wa-emblem { animation: wa-turn 6s ease-in-out infinite; }
+.wa-text { animation: wa-write 12s ease-out infinite; }
+.wa-typing { animation: wa-wait 12s linear infinite; }
+.wa-typing i { animation: wa-dot .66s ease-in-out infinite alternate; }
+.wa-typing i:nth-child(2) { animation-delay: -.22s; }
+.wa-typing i:nth-child(3) { animation-delay: -.44s; }
+.wa-scene:not(.moving) *, .wa-bubble:is(:hover,:focus-visible) { animation-play-state: paused; }
+.wa-bubble:is(:hover,:focus-visible) :is(.wa-text,.wa-typing) { animation: none; }
 @keyframes wa-float {
   50% { transform: perspective(55cqw) translateY(-.8cqw) rotateY(5deg) rotateZ(1deg); }
 }

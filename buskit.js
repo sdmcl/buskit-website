@@ -1,3 +1,27 @@
+// La elección se limita a esta página. Al cambiar el sistema se respeta la nueva preferencia.
+const siteMotion = (() => {
+  const system = matchMedia('(prefers-reduced-motion: reduce)');
+  const button = document.querySelector('.motion-choice');
+  const label = button.querySelector('span');
+  const preference = new EventTarget();
+
+  function apply(allow) {
+    const override = system.matches && allow;
+    const reduced = system.matches && !override;
+    button.hidden = !system.matches;
+    label.textContent = override ? 'Volver a la vista estática' : 'Activar experiencia animada';
+    document.documentElement.classList.toggle('motion-enabled', override);
+    if (preference.matches === reduced) return;
+    preference.matches = reduced;
+    preference.dispatchEvent(new Event('change'));
+  }
+
+  button.addEventListener('click', () => apply(preference.matches));
+  system.addEventListener('change', () => apply(false));
+  apply(false);
+  return preference;
+})();
+
 (() => {
   const ticket = document.querySelector('#pasajes .ticket');
   const stops = ticket.querySelectorAll('.stops dd');
@@ -5,7 +29,7 @@
   const caption = ticket.querySelector('.pass-back p');
   const line = ticket.querySelector('.pass-stops');
   const views = Array.from(ticket.querySelectorAll('.pass-scenery img'));
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
 
   // Cada secuencia corresponde a los paisajes del reverso en el orden del viaje.
   const cities = ['Puerto Montt', 'Temuco', 'Santiago'];
@@ -137,7 +161,7 @@
       </div>
     </div>`;
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   let visible = false;
   function sync() {
     stage.classList.toggle('cv-playing', visible && !reduced.matches && !document.hidden);
@@ -153,7 +177,7 @@
 ;
 (() => {
   const stage = document.querySelector('.parcel-show');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   const title = stage.querySelector('figcaption b');
   const box = stage.querySelector('.parcel');
   const steps = [
@@ -338,7 +362,7 @@
     ctx.fill(face, 'evenodd');
   }
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   let active = false, frame, last = 0, time = 0;
   function tick(now) {
     frame = requestAnimationFrame(tick);
@@ -486,7 +510,7 @@
       <div class="n96-roll">${roll}</div>
     </div>`;
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   let visible = false;
   function sync() {
     stage.classList.toggle('playing', visible && !document.hidden && !reduced.matches);
@@ -508,7 +532,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
   const display = get('#fold-display');
   const cases = [...mobile.querySelectorAll('[data-mobile]')];
   const play = get('.fold-play');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   const modal = document.querySelector('.tour');
   const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const mark = '<img class="fd-mark" src="assets/marca.svg" alt="BUSKIT">';
@@ -887,7 +911,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
   const stations = [...stage.querySelectorAll('.cx-model')];
   const occupied = stage.querySelector('.cx-detail b');
   const sales = stage.querySelector('.cx-stop:last-child strong');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   let visible = false, frame = 0, elapsed = 0, last = 0, phase = -1;
   let links = [];
   function measure() {
@@ -1059,7 +1083,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
       </div>
     </div>`;
 
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   let visible = false;
   function sync() {
     stage.classList.toggle('bm-playing', visible && !reduced.matches && !document.hidden);
@@ -1277,7 +1301,7 @@ const busExterior = (() => {
   const scan = find('.scan');
   const reveal = find('#lab-reveal rect');
   const bars = scenes.map(() => find('.sequence').appendChild(document.createElement('i')));
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   const modal = document.querySelector('.tour');
   const seconds = 6;
   let scene, elapsed, frame, previous, visible = false;
@@ -1537,7 +1561,7 @@ function createBlueprint(canvas) {
     'El terminal devuelve el resultado a BUSKIT.',
     'Pago aprobado. La venta queda registrada.'
   ];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   const initial = status.textContent;
   let timer;
   let visible = false;
@@ -2161,7 +2185,7 @@ function montarParadero(figure, recorrido = false) {
   const stop = get('.boarding-stop');
   const pause = get('.boarding-motion');
   const tour = document.querySelector('.tour');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   const { sin, cos, PI } = Math;
   const clamp = x => Math.min(1, Math.max(0, x));
   const ease = t => .5 - .5 * cos(PI * clamp(t));
@@ -2356,7 +2380,7 @@ function montarMapaFlota(map, recorrido = false) {
     map.classList.remove('ready');
     if (toggle) toggle.hidden = true;
   }
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = siteMotion;
   const { sin, cos, PI, min, max, round } = Math;
   const clamp = n => min(1,max(0,n));
   const ctx = scene.getContext('2d');
@@ -3464,7 +3488,7 @@ function createNatales(ctx, invalidate) {
   }
 
   const link = document.querySelector('.natalio-link');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   let previousFrame, tilt, wave, snapshot, pieces, animation, restore;
   let progress = 0;
   function pose(surface) {
@@ -4340,7 +4364,7 @@ function createAlma(ctx) {
   if (!ctx || !backdrop || !window.Path2D) return;
 
   const motion = hero.querySelector('.motion');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   const mobile = matchMedia('(max-width: 46rem)');
   const tour = document.querySelector('.tour');
 
@@ -4999,7 +5023,7 @@ function createAlma(ctx) {
 (() => {
   const select = q => document.querySelector(q);
   const tour = select('.tour');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   const get = q => tour.querySelector(q);
   const set = get('.story-set');
   const pause = get('.pause');
@@ -5296,7 +5320,7 @@ function createAlma(ctx) {
       ctx.drawImage(glow, x, y + 58 * Math.cos(i * 41 + time * .8), 11, 11);
     }
   }
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const reduced = siteMotion;
   let visible = false, frame = 0, last = 0, elapsed = 0;
   function update(now) {
     if (now - last >= 1000 / 30) {
@@ -5356,7 +5380,7 @@ function createAlma(ctx) {
       p = planePart('avion488');
     const c = wake.getContext('2d'),
       k = water.getContext('2d'),
-      quiet = matchMedia('(prefers-reduced-motion: reduce)');
+      quiet = siteMotion;
     const cloth = document.createElement('canvas'),
       fabric = cloth.getContext('2d'),
       logo = el('tela'),
