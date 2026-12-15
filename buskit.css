@@ -1713,8 +1713,10 @@ footer a .icon { transform: rotate(180deg); }
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
 }
-.fd-device, .fd-wing, .fd-edge { position: absolute; transform-style: preserve-3d; inset: 0; }
-.fd-device { will-change: transform; pointer-events: none; }
+.fd-device, .fd-overlay, .fd-wing, .fd-edge { position: absolute; transform-style: preserve-3d; inset: 0; }
+.fd-device, .fd-overlay { will-change: transform; pointer-events: none; }
+/* El aviso sigue el giro en un plano independiente del marco y la bisagra. */
+.fd-overlay { z-index: 1; }
 .fd-device :is(.fd-seats,button,a) { pointer-events: auto; }
 .fd-wing { width: 50%; }
 .fd-left { transform-origin: 100% 50%; --corners: 2.1em .16em .16em 2.1em; --inset: .54em 0 .54em .54em; }
@@ -2005,7 +2007,7 @@ footer a .icon { transform: rotate(180deg); }
   gap: .78em;
   border-radius: 1.14em;
   color: var(--ink);
-  background: linear-gradient(112deg,#fff, #e0fffaf7);
+  background: linear-gradient(112deg, #fff, #e0fffa);
   border: 1px solid #fff;
   box-shadow: 0 .75em 1.75em #00172169, 0 .12em .1em #94c7c4;
   pointer-events: none;
@@ -2127,7 +2129,9 @@ footer a .icon { transform: rotate(180deg); }
   0%, 100% { translate: 0 3em; }
   50% { translate: 0 -6em; }
 }
-.cx-desk { width: 205em; height: 147em; }
+/* Dos planos con la misma perspectiva. El boleto siempre pasa delante del monitor. */
+.cx-desk { grid-area: 1 / 1; width: 205em; height: 147em; }
+.cx-foreground { z-index: 1; pointer-events: none; }
 .cx-monitor {
   position: relative;
   height: 122em;
@@ -2194,11 +2198,13 @@ footer a .icon { transform: rotate(180deg); }
   border-radius: 6em;
   background: linear-gradient(90deg, #f9feff 69%, #50e9d9 69%);
   box-shadow: 0 5em 15em #00172a85;
-  transform: translate3d(0,-19em,1em) scale(.6);
-  opacity: 0;
-  transition: transform .62s cubic-bezier(.17,.91,.28,1.2), opacity .28s;
+  transform: translate3d(0,-19em,1em) rotateY(0deg) rotateZ(0deg) scale(0);
+  transition: transform .3s ease-in;
 }
-.cx-paid .cx-ticket { opacity: 1; transform: translate3d(7em,0,36em) rotateY(-32deg) rotateZ(-5deg); }
+:where(.cx-paid) .cx-ticket {
+  transform: translate3d(7em,0,36em) rotateY(-32deg) rotateZ(-5deg);
+  transition: transform .62s cubic-bezier(.17,.91,.28,1.2);
+}
 .cx-ticket img { position: absolute; left: 10em; width: 59em; top: 13em; }
 .cx-ticket img + img { top: 33em; height: 12em; }
 .cx-ticket b {

@@ -598,9 +598,10 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
       ${Object.entries(scenes).map(([id, pair]) => `<div class="fd-view" data-page="${id}" hidden>${pair[side]}</div>`).join('')}
       </div></div>
     </div>`;
-  display.innerHTML = `<div class="fd-device">${wing(1)}<div class="fd-hinge"></div>${wing(0)}
-    <div class="fd-note" aria-hidden="true"></div></div>`;
+  display.innerHTML = `<div class="fd-device">${wing(1)}<div class="fd-hinge"></div>${wing(0)}</div>
+    <div class="fd-overlay" aria-hidden="true"><div class="fd-note"></div></div>`;
   const device = get('.fd-device');
+  const overlay = get('.fd-overlay');
   const left = get('.fd-left');
   const right = get('.fd-right');
   const formats = [...mobile.querySelectorAll('[data-fold]')];
@@ -714,12 +715,13 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
     screenMode(angle + yaw > 90);
     if (right.inert !== (fold > .08)) right.inert = fold > .08;
     if (left.inert !== (fold > .08 && fold < .92)) left.inert = fold > .08 && fold < .92;
-    device.style.transform = `translate3d(${-25 * fold}%,${still ? 0 : Math.cos(phase) * 1.2}%,${depth}em) rotateX(5deg) rotateY(${yaw}deg) rotateZ(${2 - 5 * fold}deg)`;
+    const pose = `translate3d(${-25 * fold}%,${still ? 0 : Math.cos(phase) * 1.2}%,${depth}em) rotateX(5deg) rotateY(${yaw}deg) rotateZ(${2 - 5 * fold}deg)`;
+    device.style.transform = pose;
+    overlay.style.transform = pose;
     left.style.transform = `rotateY(${angle}deg)`;
     cases[index].style.setProperty('--read', still || paused ? 1 : t / seconds);
     const reveal = (1 - smooth(fold * 5)) * (paused || still ? 1 : smooth((t - 6.2) / .58) * (1 - smooth((t - 9) / .5)));
-    note.style.opacity = reveal;
-    note.style.transform = `translate3d(${reveal * 2.1}em,${(1-reveal)*.7}em,${reveal * 3.2}em)`;
+    note.style.transform = `translate3d(${reveal * 2.1}em,${(1-reveal)*.7}em,${reveal * 3.2}em) scale(${reveal})`;
     if (current === 'management') {
       const delta = Math.round(smooth((dataTime - 4.7) / 1.9) * 18) * 1000;
       const total = '$' + pesos.format(4842000 + delta);
@@ -833,6 +835,8 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
             <div class="cx-seats">${seats}</div>
             <div class="cx-total"><b>$18.000</b></div>
           </div>
+        </div>
+        <div class="cx-desk cx-foreground">
           <div class="cx-ticket">
             <img src="assets/buskit-logo.svg" alt="">
             <img src="assets/folio-09.svg" alt="">
