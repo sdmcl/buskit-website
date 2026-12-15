@@ -127,7 +127,7 @@
   border-left: 1px solid var(--fine);
   min-width: 0;
 }
-.sequence { display: flex; gap: .42rem; margin-bottom: clamp(2rem,3vw,3.75rem); }
+.sequence { display: flex; gap: .42rem; margin: 1.35rem 3% 0; }
 .sequence i { flex: 1; background: #3a5a66; height: 3px; }
 .sequence i::before {
   content: "";
@@ -188,7 +188,7 @@
   .model { margin: 0; padding-block: .9rem 1.45rem; }
   .drawing { max-width: 34rem; }
   .reading { padding: 0 0 1rem; border: none; }
-  .sequence { margin-bottom: 1.5rem; }
+  .sequence { margin: 1.45rem 0 0; }
   .reading h3 { font-size: 2.35rem; }
   .explain { min-height: 3.1em; }
   .detail { min-height: 3.6rem; margin-top: .35rem; }
@@ -198,13 +198,12 @@
   .lab h2 { font-size: clamp(2rem,8.4vw,2.75rem); text-wrap: balance; }
   .lab-head p { font-size: .8rem; }
   .lab-route { margin-inline: .32rem; margin-top: .72rem; font-size: .76rem; }
-  .sequence { margin-bottom: 1.25rem; }
+  .model { padding-bottom: 1.25rem; }
   .reading h3 { font-size: 2.16rem; }
   .explain { min-height: 4.65em; font-size: .95rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lab * { animation: none; transition: none; }
-  .sequence { display: none; }
 }
 
 /* Comunicación entre la boletería y el terminal de pago */

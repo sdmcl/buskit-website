@@ -49,6 +49,17 @@
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <defs>
+      <!-- Los originales monocromos conservan sus contornos y transparencia. -->
+      <filter id="tinta-etm">
+        <feFlood flood-color="#39447e"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+      <filter id="tinta-fierro">
+        <feFlood flood-color="#247fb5"/>
+        <feComposite in2="SourceAlpha" operator="in"/>
+      </filter>
+    </defs>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="i-prev" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
@@ -187,17 +198,17 @@
       <div class="wrap operators">
         <h2>Empresas que confían<br> en BUSKIT</h2>
         <div class="logos">
-          <img src="../buses-etm-logo.png" alt="ETM">
-          <img src="../buses-queilen-bus-logo.png" alt="Queilen Bus">
-          <img src="../buses-bus-sur-logo.png" alt="Bus-Sur">
-          <img src="../buses-via-lago-sur-logo.png" alt="Vía Lago Sur">
+          <img src="assets/etm.png" class="logo-etm" alt="ETM">
+          <img src="assets/queilen.png" class="logo-queilen" alt="Queilen Bus">
+          <img src="assets/bus-sur.png" class="logo-bussur" alt="Bus-Sur">
+          <img src="assets/lagosur.png" class="logo-lagosur" alt="Vía Lago Sur">
         </div>
         <button type="button" class="more" aria-controls="other-logos" aria-expanded="false"><span>Ver más</span> <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button>
         <div id="other-logos" class="logos" hidden>
-          <img src="../buses-fierro-logo.png" alt="Buses Fierro">
+          <img src="assets/fierro.png" class="logo-fierro" alt="Buses Fierro">
           <img src="../buses-talca-paris-y-londres-logo.png" alt="Talca París y Londres">
-          <img src="../tpl-cargo-logo.png" alt="TPL Cargo">
-          <img src="../buses-bus-sur-cargo-logo.png" alt="Bus-Sur Cargo">
+          <img src="../tpl-cargo-logo.png" class="logo-tpl-cargo" alt="TPL Cargo">
+          <span class="logo-bussur-cargo"><img src="assets/bus-sur.png" alt="Bus-Sur">Carga y Encomiendas</span>
           <img src="../ferreteria-dimasur-logo.png" alt="Ferretería Dimasur">
         </div>
       </div>
@@ -219,9 +230,9 @@
               <div class="track" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
               <span>Puerto Montt</span><span>Temuco</span><span>Santiago</span>
             </div>
+            <div class="sequence" aria-hidden="true"></div>
           </div>
           <div class="reading">
-            <div class="sequence" aria-hidden="true"></div>
             <div class="narrative">
               <p class="reading-title"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg><span>Venta por tramo</span></p>
               <h3>Asiento <em>09</em></h3>
@@ -301,7 +312,7 @@
             </li>
           </ul>
           <a class="pill passenger-link" href="https://seguimiento.etm.cl/" target="_blank" rel="noopener noreferrer">
-            Ver seguimiento en <img src="../buses-etm-logo.png" width="120" height="24" alt="ETM"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>
+            Ver seguimiento en <img src="assets/etm.png" class="logo-etm" width="523" height="97" alt="ETM"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>
           </a>
         </div>
         <figure class="boarding" aria-label="Ejemplo de seguimiento de un bus que se acerca al paradero del pasajero">
@@ -326,7 +337,7 @@
             </div>
             <div class="boarding-hud">
               <div class="boarding-ticket">
-                <div><img src="../buses-etm-logo.png" width="120" height="24" alt=""><b>Puerto Montt</b><small>Destino Santiago</small></div>
+                <div><img src="assets/etm.png" class="logo-etm" width="523" height="97" alt=""><b>Puerto Montt</b><small>Destino Santiago</small></div>
                 <div class="boarding-qr"><img src="assets/qr-seguimiento-etm.svg" alt="" width="111" height="111"></div>
               </div>
               <div class="boarding-eta">

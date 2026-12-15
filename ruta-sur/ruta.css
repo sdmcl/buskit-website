@@ -374,9 +374,29 @@ h1 span { color: var(--mint); }
 }
 .operators h2 { font-size: clamp(.98rem,1.15vw,1.2rem); line-height: 1.32; font-weight: 620; letter-spacing: -.03em; }
 .logos { flex: 1; gap: 1rem; justify-content: space-between; }
-.logos img { width: clamp(5rem,8vw,9rem); height: clamp(3rem,3.8vw,4.1rem); object-fit: contain; }
-.logos img:nth-child(3) { width: clamp(6.5rem,11vw,12rem); }
-.logos img:nth-child(4) { width: clamp(5.5rem,7vw,8.5rem); }
+.logos > * {
+  width: min(100%, var(--logo-width, 8rem));
+  min-width: 0;
+  height: clamp(3rem,3.8vw,4.1rem);
+  object-fit: contain;
+}
+.logo-etm { filter: url(#tinta-etm); --logo-width: 9rem; }
+.logo-queilen { --logo-width: 13.5rem; }
+.logo-bussur { --logo-width: 10.25rem; }
+.logo-lagosur { --logo-width: 7.8rem; }
+.logo-fierro { filter: url(#tinta-fierro); --logo-width: 9.4rem; }
+.logo-tpl-cargo { --logo-width: 8.75rem; }
+.logo-bussur-cargo {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: .18rem;
+  font: 550 clamp(.56rem,.72vw,.69rem)/1.2 "DM Sans",sans-serif;
+  color: #3a3aca;
+  text-align: center;
+  --logo-width: 9.4rem;
+}
+.logo-bussur-cargo img { width: 100%; max-height: 2rem; object-fit: contain; }
 .more { gap: .48rem; color: var(--teal); font-weight: 650; font-size: .94rem; min-height: 2.8rem; }
 .more .icon { width: 1.1rem; margin-right: .32rem; transition: transform .2s; }
 .more[aria-expanded=true] .icon { transform: rotate(45deg); }
@@ -479,10 +499,7 @@ html:has(dialog[open]) { overflow: hidden; }
   .operators { gap: 1.5rem; }
   .operators h2 br { display: none; }
   .operators h2 { font-size: 1.05rem; }
-  .logos { order: 1; flex-basis: 100%; }
-  .logos img { width: 18%; }
-  .logos img:nth-child(3) { width: 24%; }
-  .logos img:nth-child(4) { width: 17%; }
+  .logos { order: 1; flex-basis: 100%; justify-content: space-evenly; }
 }
 @media (max-width: 46rem) {
   :root { --bar: 4.4rem; }
@@ -543,10 +560,10 @@ html:has(dialog[open]) { overflow: hidden; }
   .operators { gap: 1.3rem .5rem; padding-block: 1.4rem 2rem; }
   .operators h2 { font-size: .94rem; }
   .more { font-size: .86rem; gap: .3rem; }
-  .logos { gap: .65rem; }
-  .logos img { height: 2.6rem; }
-  #other-logos { flex-wrap: wrap; gap: 1.25rem; }
-  #other-logos img { width: 24%; }
+  .logos { gap: 1.3rem; }
+  .logos > * { height: 2.8rem; }
+  #other-logos { flex-wrap: wrap; justify-content: center; padding-top: 1.5rem; }
+  #other-logos > * { max-width: 25%; }
   .story { min-height: min(45rem,85svh); }
   .story-actions { gap: .5rem; }
   .story-actions .pill { padding-inline: 1rem; font-size: .9rem; min-height: 2.8rem; gap: .5rem; }
@@ -591,6 +608,13 @@ html:has(dialog[open]) { overflow: hidden; }
 @media (min-width: 46.01rem) and (max-width: 56rem) {
   .hero:has(.scene.current[data-city="Puerto Natales"]) { --align: 81%; }
 }
+@media (max-width: 36rem) {
+  .logos:not(#other-logos) { display: grid; grid-template-columns: repeat(2,1fr); justify-items: center; }
+  .logos > * { max-width: 7rem; }
+  .logos .logo-queilen { max-width: 10.5rem; }
+  #other-logos > * { max-width: min(39%,7.4rem); }
+  .operators h2 { max-width: 12rem; }
+}
 @media (max-width: 25rem) {
   .brand { width: 6.45rem; }
   .bar { gap: .7rem; }
@@ -601,8 +625,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .watch span { width: 2.2rem; height: 2.2rem; }
   .place { font-size: .75rem; }
   .operators h2 { max-width: 10rem; }
-  .logos:not(#other-logos) { display: grid; grid-template-columns: repeat(2,1fr); justify-items: center; gap: 1.5rem; }
-  .logos:not(#other-logos) img { width: 6rem; }
 }
 @media (max-width: 22rem) {
   .statement { padding-top: 1.6rem; }
