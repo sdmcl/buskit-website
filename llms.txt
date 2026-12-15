@@ -22,4 +22,4 @@
 
 - [Trayectoria de BUSKIT](https://www.bus-kit.com/#about)
 - [Preguntas frecuentes](https://www.bus-kit.com/#preguntas)
-- [Formulario de contacto comercial](https://www.bus-kit.com/#contact) para empresas de transporte. Para comprar, cambiar o devolver un pasaje se debe contactar a la empresa de transporte o al portal de venta.
+- [Contacto comercial por WhatsApp](https://www.bus-kit.com/#contact) para empresas de transporte. Puedes abrir el chat directamente o preparar la consulta en el formulario y confirmar el envío en WhatsApp. Para comprar, cambiar o devolver un pasaje se debe contactar a la empresa de transporte o al portal de venta.

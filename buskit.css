@@ -101,6 +101,7 @@ img { display: block; max-width: 100%; height: auto; }
 .bar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
+  column-gap: 1.55rem;
   align-items: center;
   height: var(--bar);
 }
@@ -131,8 +132,20 @@ img { display: block; max-width: 100%; height: auto; }
 .submenu a { padding: .9rem; gap: .85rem; border-radius: .7rem; }
 .submenu .icon { color: var(--teal); }
 .submenu a:hover, .submenu a:focus-visible { outline: none; background: #e3f7f5; }
-.talk {
+.bar-contact {
   justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+}
+.bar-contact .quick-chat {
+  color: var(--mint);
+  background: #071e29a8;
+  border-color: #50e9d980;
+}
+.bar-contact .quick-chat:hover { background: var(--mint); color: var(--sea); }
+.quick-chat .icon { width: 1.55rem; height: 1.55rem; }
+.talk {
   background: white;
   color: var(--sea);
   min-height: 2.95rem;
@@ -142,7 +155,7 @@ img { display: block; max-width: 100%; height: auto; }
 }
 .talk .icon { width: 1.1rem; }
 .talk:hover { background: var(--mint); }
-.talk:hover .icon, .text-link:hover .icon, .contact button:hover .icon { transform: translate(2px,-2px); }
+.talk:hover .icon, .text-link:hover .icon, .direct-chat:hover .icon:last-child { transform: translate(2px,-2px); }
 .toggle { display: none; }
 
 /* Las escenas comparten el mismo encuadre y el marcador sigue el techo del bus. */
@@ -439,6 +452,15 @@ h1 span { color: var(--mint); }
   .hero[data-lens="recta"] { --align: 76%; }
   .operators { column-gap: 4vw; }
 }
+@media (min-width: 62rem) and (max-width: 89rem) {
+  .bar { column-gap: .8rem; }
+  .talk .icon { display: none; }
+}
+@media (min-width: 62rem) and (max-width: 65rem) {
+  .bar { column-gap: .55rem; }
+  .bar-contact { gap: .4rem; }
+  .bar-contact .quick-chat { width: 2.5rem; height: 2.5rem; }
+}
 @media (max-width: 61.99rem) {
   :root { --bar: 4.75rem; --gap: max(1.3rem,5.6vw); }
   .bar { grid-template-columns: 1fr auto auto; gap: 1.25rem; }
@@ -447,7 +469,9 @@ h1 span { color: var(--mint); }
   .toggle .icon { width: 1.45rem; height: 1.45rem; }
   .toggle[aria-expanded=false] .icon:last-child, .toggle[aria-expanded=true] .icon:first-child,
   .toggle[aria-expanded=false] + #menu { display: none; }
-  .talk { grid-column: 2; grid-row: 1; min-height: 2.5rem; padding: .5rem 1rem; font-size: .89rem; }
+  .bar-contact { grid-column: 2; grid-row: 1; gap: .5rem; }
+  .bar-contact .quick-chat { width: 2.5rem; height: 2.5rem; }
+  .talk { min-height: 2.5rem; padding: .5rem 1rem; font-size: .89rem; }
   #menu {
     position: absolute;
     inset: 100% 0 auto;
@@ -588,6 +612,9 @@ h1 span { color: var(--mint); }
   #other-logos > * { max-width: min(39%,7.4rem); }
   .operators h2 { max-width: 12rem; }
 }
+@media (max-width: 27rem) {
+  .talk .icon { display: none; }
+}
 @media (max-width: 25rem) {
   .brand { width: 6.45rem; }
   .bar { gap: .7rem; }
@@ -600,6 +627,9 @@ h1 span { color: var(--mint); }
   .operators h2 { max-width: 10rem; }
 }
 @media (max-width: 22rem) {
+  .bar { gap: .5rem; }
+  .bar .brand { width: 5.6rem; }
+  .talk { padding-inline: .65rem; }
   .statement { padding-top: 1.6rem; }
   .actions { gap: .7rem; }
   .actions .pill .icon { display: none; }
@@ -807,6 +837,16 @@ h1 span { color: var(--mint); }
 }
 .contact .duo { align-items: start; }
 .contact h2 { font-size: clamp(3rem,6vw,7rem); }
+.direct-chat {
+  margin-top: 1.6rem;
+  color: var(--mint);
+  border: 1px solid #50e9d99e;
+  background: #50e9d90a;
+  gap: .75rem;
+  padding-inline: 1.3rem;
+}
+.direct-chat:hover { background: #50e9d926; border-color: var(--mint); }
+.direct-chat .icon:first-child { width: 1.6rem; height: 1.6rem; }
 .contact-form, .fields, .contact-form label { display: grid; gap: 1.4rem; }
 .fields { grid-template-columns: 1fr 1fr; }
 .contact-form label { min-width: 0; font-size: .97rem; font-weight: 530; gap: .55rem; }
@@ -825,6 +865,8 @@ h1 span { color: var(--mint); }
 .contact-form textarea { resize: vertical; min-height: 7rem; }
 .contact-form :focus-visible { outline: 2px solid var(--mint); }
 .contact-form button { justify-self: start; }
+.contact-form button .icon { width: 1.45rem; height: 1.45rem; }
+.contact-form button:hover .icon { transform: scale(1.1); }
 .contact-form button:disabled { cursor: wait; opacity: .75; }
 .contact-status { color: #cfdee3; font-size: .93rem; }
 .contact-status:empty { display: none; }
