@@ -27,14 +27,19 @@ function createOvni(ctx) {
     ['#b994fc','#28295b','#386686','#d7ffff','#5986a1','#151932','#11142b','#60588d','#bff8ff']);
   const glass = paint(hull.createRadialGradient(-10,-31,1,-6,-27,28),
     ['#edffff','#76ecff','#18496b','#07172e','#6553a6']);
+  const shell = paint(hull.createLinearGradient(-86,-6,86,-6),
+    ['#8677bf','#172d52','#4285a2','#e0fbff','#a2ccdf','#83a8c1','#304d73','#15183d','#b4d3fe']);
   // Cúpula de cristal, corona, fuselaje y anillos concéntricos vistos desde abajo.
   hull.fillStyle = glass;
   hull.fill(new Path2D('M-30 -12 Q-22 -28 0 -28 Q22 -28 30 -12 Z'));
   hull.fillStyle = '#ceffff';
   hull.fill(new Path2D('M-25 -18 Q-15 -29 2 -27 Q-12 -26 -19 -18 Z'));
   oval(hull, 0,-13,37,5,metal);
-  hull.fillStyle = metal;
-  hull.fill(new Path2D('M-87 1 Q-86 -4 -63 -8 L-36 -15 Q0 -21 36 -15 L63 -8 Q86 -4 87 1 Z'));
+  const crown = new Path2D('M-87 6 Q-86 -2 -63 -8 L-36 -15 Q0 -23 36 -15 L63 -8 Q86 -2 87 6 Z');
+  hull.fillStyle = shell;
+  hull.fill(crown);
+  hull.save();
+  hull.translate(0,5);
   oval(hull, 0,1,87,12,metal);
   oval(hull, 0,2,85,11,'#adfffe');
   oval(hull, 0,4,84,12,'#031529');
@@ -49,22 +54,32 @@ function createOvni(ctx) {
   oval(hull, 0,19,26,6,'#06182c');
   oval(hull, 0,21,19,4,'#6af7ff');
   oval(hull, 0,21,13,3,'#f6ffff');
+  hull.restore();
 
-  // El emblema queda integrado en el fuselaje y pasa por la misma máscara
-  // de partículas. Se reutiliza la marca vectorial de la cabecera.
+  // Grabado sobre la chapa. La marca sigue el arco de la corona y el brillo
+  // se mueve sobre ambos antes de aplicar la máscara de partículas.
   const logo = document.querySelector('.brand img');
-  function badge() {
+  function engrave() {
     if (!logo.naturalWidth) return;
-    hull.fillStyle = '#071a31';
-    const panel = new Path2D('M-32 -3L-27 -16Q0 -20 27 -16L32 -3Q0 -6 -32 -3Z');
-    hull.fill(panel);
-    hull.lineWidth = .65;
-    hull.strokeStyle = '#b4fbff';
-    hull.stroke(panel);
-    hull.drawImage(logo, -22, -16.3, 44, 10.56);
+    const stamp = document.createElement('canvas');
+    stamp.width = 152;
+    stamp.height = 36;
+    const ink = stamp.getContext('2d');
+    ink.drawImage(logo, 0, 0, 152, 36);
+    ink.globalCompositeOperation = 'source-in';
+    for (const [color, relief] of [['#d9fcff', .48], ['#0d3850', 0]]) {
+      ink.fillStyle = color;
+      ink.fillRect(0, 0, 152, 36);
+      for (let x = -19; x < 19; x++) {
+        const arc = .0023 * (x + .5) ** 2;
+        hull.drawImage(stamp, (x+19)*4, 0, 4, 36, x, -17 + arc + relief, 1, 9);
+      }
+    }
   }
-  if (logo.complete) badge();
-  else logo.addEventListener('load', badge, { once: true });
+  if (logo.complete) engrave();
+  else logo.addEventListener('load', engrave, { once: true });
+  const glint = paint(ship.createLinearGradient(-18,0,18,0),
+    ['#c7fbff00','#dbfdff14','#e1faff48','#a7efff0d','#e7fcff00']);
 
   // Texturas pequeñas reutilizadas en las luces de posición y los fragmentos.
   const sprites = ['#35fff2', '#ac89ff', '#71cdff'].map(color => {
@@ -82,12 +97,18 @@ function createOvni(ctx) {
   function saucer(time, edge, arriving) {
     ship.clearRect(-104,-42,208,84);
     ship.drawImage(hull.canvas,-104,-42,208,84);
+    ship.save();
+    ship.clip(crown);
+    ship.translate(57*sin(time*1.32),-10);
+    ship.rotate(.34);
+    ship.fillStyle = glint;
+    ship.fillRect(-18,-30,36,60);
+    ship.restore();
     ship.globalCompositeOperation = 'lighter';
     for (let i = 0; i < 22; i++) {
       const a = time * .93 + i * PI / 11;
       const x = cos(a) * 79;
-      const y = 4 + sin(a) * 10;
-      if (y < 0 && Math.abs(x) < 32) continue;
+      const y = 9 + sin(a) * 10;
       const r = 2.2 + 1.3 * Math.abs(sin(a));
       light(ship, i % 4 ? 0 : 1, x, y, 2.9*r, 2*r);
       oval(ship, x, y, r * .8, 1.35, i % 4 ? '#96fffa' : '#ddb6ff');
@@ -95,11 +116,11 @@ function createOvni(ctx) {
     for (let i = 0; i < 14; i++) {
       const a = -time * 1.4 + i * PI / 7;
       const pulse = .6 + .4 * cos(4*a+time);
-      light(ship, 1, 54*cos(a), 11+9*sin(a), 7*pulse, 4);
+      light(ship, 1, 54*cos(a), 16+9*sin(a), 7*pulse, 4);
     }
-    light(ship, 0, 0, 22, 44+6*cos(time*4), 15);
+    light(ship, 0, 0, 27, 44+6*cos(time*4), 15);
     light(ship, 2, -16, -24, 16, 6);
-    light(ship, 1, 75, -2, 16, 8);
+    light(ship, 1, 75, 3, 16, 8);
     if (edge < 104 && edge > -104) {
       const dir = arriving ? 1 : -1;
       ship.globalCompositeOperation = 'destination-in';
