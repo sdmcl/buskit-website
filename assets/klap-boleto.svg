@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 900" width="760" height="900">
+  <rect width="760" height="900" fill="#f9faf6"/>
+  <g text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" fill="#0d222b">
+    <text x="380" y="117" font-size="102" letter-spacing="-6">BUSKIT</text>
+    <text x="380" y="206" font-size="50" font-weight="400">Boleto de ejemplo</text>
+    <text x="380" y="340" font-size="61">Castro → Puerto Montt</text>
+    <text x="380" y="427" font-size="48" font-weight="400">16 dic 2026 · 06:20</text>
+    <text x="380" y="570" font-size="79">Asiento 09</text>
+    <text x="380" y="676" font-size="92">$10.000</text>
+    <path stroke="#0d222b" stroke-dasharray="11 8" stroke-width="3" d="M40 249H720M40 740H720"/>
+    <text x="380" y="833" font-size="46" font-weight="400">Sin valor comercial</text>
+  </g>
+</svg>

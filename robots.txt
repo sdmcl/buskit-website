@@ -1,0 +1,6 @@
+# Sitio público de BUSKIT. Incluye Googlebot, Bingbot y OAI-SearchBot.
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://www.bus-kit.com/sitemap.xml
