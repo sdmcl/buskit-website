@@ -96,7 +96,7 @@
   <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/ruta-alma.webp" as="image">
   <link rel="preload" href="assets/atacama.webp" as="image">
-  <link rel="stylesheet" href="buskit.css?v=ea3dd443c270">
+  <link rel="stylesheet" href="buskit.css?v=6d92c10521e3">
   <noscript>
     <style>
       .products .tabs, .products .panel .visual, .products .panel figure, .scene-controls, .watch, .lab,
@@ -108,7 +108,7 @@
       #other-logos[hidden] { display: flex !important; flex-wrap: wrap; }
     </style>
   </noscript>
-  <script src="buskit.js?v=d44d073c5e21" defer></script>
+  <script src="buskit.js?v=cf6da048264e" defer></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -904,17 +904,111 @@
   <footer id="footer">
     <div class="wrap">
       <a class="brand" href="#home" aria-label="BUSKIT, inicio"><img src="assets/marca.svg" width="1916" height="460" alt="BUSKIT"></a>
-      <span class="origin">Desarrollado en la comuna de Gorbea, Chile
+      <button type="button" class="origin" aria-label="Desarrollado en la comuna de Gorbea, Chile. Ver el vuelo del avión de Gorbea">Desarrollado en la comuna de Gorbea, Chile
         <svg class="icon" viewBox="0 0 32 24" aria-hidden="true">
           <path d="M1.5 20 12 4l10.5 16H1.5ZM18 13l4-6 8.5 13h-8M8 10l3 1.5L13 10l3 1"/>
           <circle cx="26.5" cy="4" r="2.5" fill="currentColor" stroke="none"/>
         </svg>
-      </span>
+      </button>
       <a href="#a-medida">Desarrollo a medida</a>
       <a href="#preguntas">Preguntas frecuentes</a>
       <a href="#home">Volver al inicio <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
     </div>
   </footer>
+
+  <div id="gorbea-relato" role="status"></div>
+  <template id="gorbea-escena">
+    <div id="gorbea-vuelo" aria-hidden="true">
+      <div class="gorbea-fondo"></div>
+      <canvas class="gorbea-cielo"></canvas>
+      <canvas class="gorbea-estela"></canvas>
+      <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 340" width="1200" height="680" id="avion488">
+      <defs>
+       <linearGradient id="dural" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#93abc3"/><stop offset=".065" stop-color="#eef9ff"/><stop offset=".2" stop-color="#fff8ef"/><stop offset=".42" stop-color="#d7e1ed"/><stop offset=".49" stop-color="#a9c2d8"/><stop offset=".58" stop-color="#edf9fc"/><stop offset=".65" stop-color="#a7bcd1"/><stop offset=".8" stop-color="#557393"/><stop offset=".92" stop-color="#273955"/><stop offset="1" stop-color="#ecac87"/>
+       </linearGradient>
+       <linearGradient id="tubo" x1="0" y1="0" x2=".05" y2="1"><stop stop-color="#7991a8"/><stop offset=".15" stop-color="#f7ffff"/><stop offset=".28" stop-color="#f5f7ee"/><stop offset=".47" stop-color="#809db4"/><stop offset=".55" stop-color="#7593ae"/><stop offset=".62" stop-color="#b9d3dd"/><stop offset=".85" stop-color="#304b68"/><stop offset="1" stop-color="#f1b585"/></linearGradient>
+       <linearGradient id="pala" x1="0" y1="0" x2="0.18" y2=".95"><stop stop-color="#d2e6f5"/><stop offset=".36" stop-color="#8aa4c1"/><stop offset=".54" stop-color="#c0d0dd"/><stop offset=".95" stop-color="#fbf6e7"/><stop offset="1" stop-color="#6888a6"/></linearGradient>
+       <linearGradient id="mar" x1="0" y1="0" x2="1" y2=".6"><stop stop-color="#1e4d90"/><stop offset=".5" stop-color="#3987cc"/><stop offset="1" stop-color="#07396c"/></linearGradient>
+       <linearGradient id="cristal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#599ab4"/><stop offset=".45" stop-color="#173755"/><stop offset=".62" stop-color="#0b1a33"/><stop offset="1" stop-color="#ae807a"/></linearGradient>
+       <radialGradient id="cromo" cx=".3" cy=".26" r=".8"><stop stop-color="#fff"/><stop offset=".35" stop-color="#bbd9f0"/><stop offset=".56" stop-color="#6a849d"/><stop offset=".62" stop-color="#213d54"/><stop offset=".89" stop-color="#9a735f"/><stop offset="1" stop-color="#fff2c9"/></radialGradient>
+       <linearGradient id="eje" x1=".08" y1=".1" x2="1" y2=".84"><stop stop-color="#fff8da"/><stop offset=".24" stop-color="#e6f7fe"/><stop offset=".5" stop-color="#7491a9"/><stop offset=".85" stop-color="#33485c"/><stop offset="1" stop-color="#ffd7a9"/></linearGradient>
+       <radialGradient id="giro"><stop stop-color="#eaffff" stop-opacity=".19"/><stop offset=".75" stop-color="#deeeff" stop-opacity=".02"/><stop offset=".98" stop-color="#a6e1ff" stop-opacity=".16"/><stop offset="1" stop-color="#f8e3c4" stop-opacity=".38"/></radialGradient>
+       <path id="estrella" d="M0-13 3-4 13-4 5 1 8 11 0 5-8 11-5 1-13-4-3-4Z" fill="white"/>
+       <g id="deriva">
+        <path d="M-9 22C-14 12-18-35-14-51C-11-66 6-71 16-60C31-43 40-11 40 2C39 19 28 33 12 35Q-3 36-9 22Z" fill="url(#dural)" stroke="#435c77" stroke-width="1.7"/>
+        <path d="M4-65Q19-68 33-27C40-4 47 24 18 34Q-2 40-7 20L-12-21Q-16-57 4-65Z" fill="url(#mar)"/>
+        <path d="M2-64Q0-37 7 33M-9-36L2-38M-9-12L4-13M-7 9L5 9" fill="none" stroke="#c3e5ff" stroke-opacity=".6"/>
+        <use xlink:href="#estrella" transform="translate(16 -21) scale(1.1)"/>
+        <path d="M-13-53Q-9-68 5-66" fill="none" stroke="#f0fdff" stroke-width="3"/>
+       </g>
+       <g id="radial">
+        <ellipse rx="32" ry="43" fill="url(#eje)" stroke="#abc2d4" stroke-width="1.2"/>
+        <ellipse cx="4" rx="26" ry="36" fill="#071628" stroke="#546683" stroke-width="2"/>
+        <g transform="translate(4) scale(.71 1)" fill="#364968" stroke="#b4c8d8" stroke-width="1.25">
+          <g id="piston"><path d="M-6-12-8-31H8L6-12Z"/><path d="M-8-26H8M-8-22H8M0-30V-11" stroke="#8da5ad" stroke-width="2.5"/></g>
+          <use xlink:href="#piston" transform="rotate(40)"/><use xlink:href="#piston" transform="rotate(80)"/><use xlink:href="#piston" transform="rotate(120)"/><use xlink:href="#piston" transform="rotate(160)"/><use xlink:href="#piston" transform="rotate(200)"/><use xlink:href="#piston" transform="rotate(240)"/><use xlink:href="#piston" transform="rotate(280)"/><use xlink:href="#piston" transform="rotate(320)"/>
+        </g>
+        <path d="M5-12L23-8V8L5 12Q-8 11-7 0T5-12Z" fill="url(#tubo)"/>
+       </g>
+       <g id="aspas">
+         <path id="helice" d="M-4 0C-3-18-17-62-5-85Q0-91 4-85Q12-54 5 0Z" fill="#17293b" stroke="#b7d2e9" stroke-width="1.4"/>
+         <path id="punta" d="M-8-77Q-5-89 0-88Q5-88 6-77Z" fill="#ffbb35"/>
+         <use xlink:href="#helice" transform="rotate(180)"/><use xlink:href="#punta" transform="rotate(180)"/>
+       </g>
+       <g id="cabeza"><ellipse rx="12" ry="11" fill="url(#cromo)" stroke="#bcd5ed" stroke-width="1.1"/><path d="M-3-7Q3-9 8-3" fill="none" stroke="white" stroke-width="2.2"/></g>
+       <g id="ventana"><rect width="26" height="23" rx="6" fill="#8596a6"/><rect x="2" y="2" width="22" height="19" rx="4" fill="url(#cristal)" stroke="#eff7ff" stroke-width="1.5"/><path d="M6 5H17L5 12Z" fill="white" opacity=".22"/></g>
+      </defs>
+      <!-- Ala de estribor y góndola lejana -->
+      <g id="alaLejana">
+       <path d="M286 136 509 33Q524 29 555 34Q566 37 559 43L434 158Z" fill="url(#pala)" stroke="#47617a" stroke-width="1.5"/>
+       <path d="M360 103 505 41 535 41 419 121M467 54 507 66M441 65 481 85" fill="none" stroke="#506688" stroke-width="1.6"/>
+       <path d="M555 34Q566 37 559 43L471 124" stroke="#fff4df" stroke-width="4" fill="none"/>
+       <path d="M384 116 474 82 505 83 505 149 381 148Z" fill="url(#tubo)"/>
+       <use xlink:href="#radial" transform="translate(504 116) scale(.83)"/>
+       <g transform="translate(522 116) scale(.48 .83)"><circle r="87" fill="url(#giro)"/><g id="rotor2" transform="rotate(45)"><use xlink:href="#aspas"/></g></g>
+       <use xlink:href="#cabeza" transform="translate(523 116) scale(.85)"/>
+      </g>
+      <path d="M49 136 111 90 161 95 123 145Z" fill="url(#pala)" stroke="#577484"/>
+      <use xlink:href="#deriva" transform="translate(104 87) scale(.83)"/>
+      <!-- Revestimiento y cabina -->
+      <path d="M51 133C135 128 225 93 341 91L392 91Q417 91 437 104L469 127C500 131 555 139 568 155C584 175 553 195 513 203C464 213 356 205 301 192L81 156Q46 151 51 133Z" fill="url(#dural)" stroke="#33465b" stroke-width="1.6"/>
+      <path d="M68 138C135 134 251 129 354 131L463 138 446 151Q249 136 66 144Z" fill="url(#mar)"/>
+      <path d="M74 147Q303 141 444 155" fill="none" stroke="#31689c" stroke-width="2"/>
+      <g stroke="#2a475c" fill="none">
+       <path d="M167 116Q159 140 173 169M267 99Q258 155 275 185M357 92Q342 170 367 201M469 128Q449 177 473 207M504 134Q483 169 506 204M535 140Q517 166 537 195M48 141Q142 146 296 168T574 171" opacity=".45"/>
+       <path d="M170 116Q162 140 176 169M270 99Q261 155 278 185M360 92Q345 170 370 201M472 128Q452 177 476 207M507 134Q486 169 509 204M538 140Q520 166 540 195M51 144Q142 149 296 171T574 174" stroke-dasharray="1.5 4" stroke-width="1.5" opacity=".75"/>
+       <path d="M179 169V123Q179 115 187 114L212 110Q219 109 219 118V176Z" opacity=".46"/>
+      </g>
+      <path d="M150 122Q273 89 385 93M474 130Q539 137 559 150" fill="none" stroke="#fff6e1" stroke-width="3.5" stroke-linecap="round"/>
+      <g transform="translate(186 117) skewY(-3)"><use xlink:href="#ventana" transform="scale(.93 .78)"/><use xlink:href="#ventana" transform="translate(42 -3)"/><use xlink:href="#ventana" transform="translate(84 -4)"/><use xlink:href="#ventana" transform="translate(127 -5)"/></g>
+      <path d="M364 128 365 99 392 99 400 130ZM405 131 399 99 413 101 446 133ZM451 133 424 105Q437 109 464 130L463 134Z" fill="url(#cristal)" stroke="#778fa3" stroke-width="1.6"/>
+      <path d="M370 103H385L370 118ZM404 102 418 107 408 117Z" fill="#d3feff" opacity=".55"/>
+      <path d="M345 92 348 80 355 80 357 91Z" fill="#b4ccdb"/><path d="M346 81 350 76H354L356 81Z" fill="#ee5442"/>
+      <path d="M544 170a7 8 0 1 0 14-1a7 8 0 1 0-14 1M562 168a4.5 6 0 1 0 9-1a4.5 6 0 1 0-9 1" fill="url(#cristal)" stroke="#e9e2da" stroke-width="1.3"/>
+      <text x="133" y="135" transform="rotate(-5 133 135)" font-family="Arial,sans-serif" font-size="16" font-weight="900" fill="#142b43">488</text>
+      <path d="M45 133 126 142 62 181 11 177Q2 176 13 166Z" fill="url(#pala)" stroke="#44617e"/>
+      <use xlink:href="#deriva" transform="translate(29 174) scale(1.03)"/>
+      <!-- Ala de babor -->
+      <g id="alaCercana">
+       <path d="M311 161 60 263Q45 270 51 277L110 305Q121 309 137 305L438 193 428 184Z" fill="url(#pala)" stroke="#344f71" stroke-width="1.8"/>
+       <path d="M52 277 115 301Q123 303 137 298L437 189 439 195 136 308Q121 311 110 307L54 282Z" fill="#344f6b"/>
+       <path d="M71 260 149 290 160 293M100 247 179 279M211 202 289 238M258 184 337 222M60 271 269 190" stroke="#576e8f" stroke-width="1.2" fill="none"/>
+       <path d="M59 276 125 302 393 202" fill="none" stroke="#fff4da" stroke-width="3"/>
+       <g transform="translate(172 250) matrix(1 -.36 .5 .48 0 0)"><circle r="32" fill="#cb3e47"/><circle r="24" fill="white"/><circle r="19" fill="#145092"/><use xlink:href="#estrella" transform="scale(1.18)"/></g>
+       <path d="M114 304h12" stroke="#ff5442" stroke-width="5" stroke-linecap="round"/>
+      </g>
+      <path d="M236 214Q238 198 292 176L364 165Q382 163 395 173L394 247Q374 256 343 248L254 225Q235 222 236 214Z" fill="url(#tubo)" stroke="#475970" stroke-width="1.8"/>
+      <path d="M304 174Q271 209 299 237M341 168Q312 208 339 247M355 166Q322 208 356 250" stroke="#4e6a87" stroke-width="2" fill="none"/>
+      <path d="M309 173Q276 209 304 238M361 166Q328 208 362 251" fill="none" stroke="#304868" stroke-width="1.3" stroke-dasharray="2 4"/>
+      <path d="M248 201Q295 171 377 167" stroke="#fff9e5" stroke-width="3" fill="none"/>
+      <use xlink:href="#radial" transform="translate(390 208)"/>
+      <g transform="translate(412 208) scale(.59 1)"><circle r="87" fill="url(#giro)"/><g id="rotor1" transform="rotate(-35)"><use xlink:href="#aspas"/></g></g>
+      <use xlink:href="#cabeza" transform="translate(412 208)"/>
+      <circle id="luz488" cx="351" cy="78" r="5" fill="#ff634d"/>
+      </svg>
+    </div>
+  </template>
 
   <dialog class="tour" aria-label="Recorrido por BUSKIT">
     <div class="story">
