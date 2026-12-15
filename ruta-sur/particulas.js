@@ -240,11 +240,14 @@
   function traceRoad(points, time, distant) {
     const rows = distant ? 6 : 17;
     const small = mobile.matches;
-    const columns = small ? 108 : 176;
-    const drift = time * (distant ? .12 : .055);
+    // El viaducto detrás del bus abarca 915 unidades de la imagen de Santiago.
+    const bridge = distant && layer.effect === effects.Santiago;
+    const columns = bridge ? (small ? 255 : 408) : (small ? 108 : 176);
+    const drift = time * (bridge ? .05 : distant ? .12 : .055);
     for (let i = 0; i < columns; i++) {
       const u = (i / columns + drift) % 1;
       const { x, y } = position(points, u);
+      if (bridge && small && (x < framing.left-30 || x > framing.right+30)) continue;
       const depth = distant ? .15 + .33 * u : .16 + .96 * u;
       const fade = Math.min(1, u * 11, (1 - u) * 9);
       const phase = 12 * u - time * .95;
@@ -315,6 +318,7 @@
   const target = hero.querySelector('.coach-link svg');
   const outline = target.querySelector('path');
   const locator = hero.querySelector('.locator');
+  const natalioLink = hero.querySelector('.natalio-link');
   const clamp = x => Math.min(1, Math.max(0, x));
   const smooth = x => x * x * (3 - 2 * x);
   const duration = 10800;
@@ -556,6 +560,7 @@
     // saltos grandes al recuperar el foco o después de una pausa del navegador.
     const dt = Math.max(0, Math.min(50, now - last));
     last = now;
+    if (natalioLink.hasAttribute('aria-busy')) return;
     if (leaving) {
       leaving += dt;
       draw();
@@ -587,6 +592,8 @@
   }
   function changePhoto() {
     interrupt();
+    effects['Puerto Natales'].reset();
+    natalioLink.hidden = true;
     layer = prepare(Number(hero.dataset.photo || 0));
     canvas.width = lights.width = Number(layer.image.getAttribute('width'));
     canvas.height = lights.height = Number(layer.image.getAttribute('height'));

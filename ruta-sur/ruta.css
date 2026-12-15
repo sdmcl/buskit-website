@@ -170,6 +170,31 @@ img { display: block; max-width: 100%; height: auto; }
   pointer-events: none;
 }
 .scenery { z-index: -2; }
+.natalio-link {
+  position: absolute;
+  pointer-events: auto;
+  border-radius: 25%;
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+.natalio-link:focus-visible { outline-color: var(--mint); }
+.natalio-link span {
+  display: none;
+  position: absolute;
+  bottom: 98%;
+  right: 0;
+  white-space: nowrap;
+  padding: .6rem .92rem;
+  color: var(--sea);
+  font-size: .9rem;
+  font-weight: 650;
+  border-radius: 2rem;
+  background: var(--mint);
+}
+.natalio-link:is(:focus-visible,.retry) span { display: block; }
+.natalio-link[aria-busy] { cursor: progress; }
+.natalio-link[aria-busy] span { display: none; }
 .scene, .scene img, .trace, .hero::before {
   position: absolute;
   inset: 0;
