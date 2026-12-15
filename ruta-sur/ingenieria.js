@@ -436,7 +436,7 @@ function createBlueprint(canvas) {
     'BUSKIT envía el monto de la venta al PAX A920.',
     'El pasajero paga con su tarjeta.',
     'El terminal devuelve el resultado a BUSKIT.',
-    'Pago aprobado en este ejemplo. La venta queda registrada.'
+    'Pago aprobado. La venta queda registrada.'
   ];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const initial = status.textContent;
