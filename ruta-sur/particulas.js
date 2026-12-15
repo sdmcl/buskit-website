@@ -52,6 +52,7 @@
     draw();
   }
   const effects = {
+    'San Pedro de Atacama': createAlma(backdrop),
     Santiago: createCableCar(backdrop),
     'Chiloé': createChiloe(backdrop),
     ...createSouthernEffects(backdrop, invalidate),
@@ -230,12 +231,15 @@
     const right = (hero.clientWidth - margin - bounds.left) * px;
     const [nose] = layer.nose;
     const [front, rear] = layer.beam;
-    const lane = layer.effect === effects['Puerto Natales'] ? Math.min(1600, right - 136) : right;
-    const maxScale = Math.min(1 / .9, (lane - left) / (rear - front));
+    const patagonia = layer.effect === effects['Puerto Natales'];
+    const lane = patagonia ? Math.min(1600, right - 136) : right;
+    const maxScale = Math.min(patagonia ? .91 : 1 / .9, (lane - left) / (rear - front));
     const far = Math.min(layer.travel[0], lane - nose - (rear - nose) * maxScale * .9 / 1.38);
     const end = Math.max(-layer.travel[1], left - nose + (nose - front) * maxScale);
     const pin = locator.offsetWidth / 2;
-    framing = { left, right, maxScale, far, end, pin, sx: bounds.width / canvas.width, sy: bounds.height / canvas.height };
+    const inset = bounds.top - hero.getBoundingClientRect().top;
+    const skyTop = Math.max(0, document.querySelector('.masthead').offsetHeight - inset) * canvas.height / bounds.height;
+    framing = { left, right, maxScale, far, end, pin, skyTop, small: mobile.matches, sx: bounds.width / canvas.width, sy: bounds.height / canvas.height };
     trailTime = -Infinity;
   }
 
@@ -368,39 +372,6 @@
     ctx.globalAlpha = 1;
   }
 
-  // Cielo fijo. Solo cambia la intensidad de cada estrella, sin seguir el puntero.
-  const stars = Array.from({ length: 380 }, () => ({
-    x: random() * 1817, y: random() * 282, size: 1 + random() ** 3 * 5.5,
-    phase: random() * Math.PI * 2, frequency: .9 + random() * 2.3
-  }));
-  function nightSky(time) {
-    backdrop.save();
-    backdrop.globalCompositeOperation = 'lighter';
-    for (const s of stars) {
-      const pulse = .5 + .5 * Math.sin(s.phase + time * s.frequency);
-      backdrop.globalAlpha = .08 + .85 * pulse ** 3;
-      backdrop.drawImage(glow, s.x - s.size, s.y - s.size, s.size * 2, s.size * 2);
-    }
-    // Dos destellos cortos sobre la Vía Láctea durante el paso por Atacama.
-    for (const [start, x, y] of [[2.2, 1220, 65], [7.4, 1698, 99]]) {
-      const t = (time - start) / .95;
-      if (t <= 0 || t >= 1) continue;
-      const headX = x - t * 290, headY = y + t * 135;
-      const beam = backdrop.createLinearGradient(headX, headY, headX + 125, headY - 58);
-      beam.addColorStop(0, '#ffffff');
-      beam.addColorStop(1, '#a3cfff00');
-      backdrop.strokeStyle = beam;
-      backdrop.globalAlpha = Math.sin(t * Math.PI) ** 2;
-      backdrop.lineWidth = 1.6;
-      backdrop.beginPath();
-      backdrop.moveTo(headX, headY);
-      backdrop.lineTo(headX + 125, headY - 58);
-      backdrop.stroke();
-      backdrop.drawImage(glow, headX - 8, headY - 8, 16, 16);
-    }
-    backdrop.restore();
-  }
-
   // La estela tiene su propio lienzo y reloj. El vehículo se actualiza en
   // cada cuadro sin tener que volver a trazar todos los puntos de la carretera.
   let trailTime = -Infinity;
@@ -408,7 +379,6 @@
     if (time >= trailTime && time - trailTime < .03) return;
     trailTime = time;
     backdrop.clearRect(0, 0, lights.width, lights.height);
-    if (layer.night) nightSky(time);
     traceRoad(layer.hills, time, true);
     traceRoad(mobile.matches ? layer.small : layer.asphalt, time, false);
     if (layer.effect) {
@@ -453,10 +423,13 @@
 
     // La zona pulsable y el indicador del techo usan la misma proyección.
     outline.setAttribute('transform', 'matrix(' + [scale, 0, 0, scale, x, lift].join(' ') + ')');
-    // En el canal el marcador sigue la parte trasera para despejar la vista del agua.
-    const roofX = layer.roof[0] + (layer.effect === effects['Chiloé'] ? 114 : 0);
+    // Despeja las antenas y la estancia en la vista estrecha.
+    const field = layer.effect === effects['Puerto Natales'];
+    const compact = framing.small && layer.effect === effects['San Pedro de Atacama'];
+    const rear = layer.effect === effects['Chiloé'] || field;
+    const roofX = compact ? 979 : layer.roof[0] + (rear ? 114 : 0);
     const pinX = Math.min((x + roofX * scale) * framing.sx, framing.right * framing.sx - framing.pin);
-    const pinY = (lift + layer.roof[1] * scale) * framing.sy;
+    const pinY = (lift + (compact ? 507 : layer.roof[1]) * scale) * framing.sy;
     locator.classList.toggle('assembling', split > .48);
     locator.style.transform = 'translate3d(' + pinX + 'px,' + pinY + 'px,0) translate(-50%, -100%)';
   }
@@ -513,7 +486,8 @@
     canvas.height = lights.height = Number(layer.image.getAttribute('height'));
     target.setAttribute('viewBox', '0 0 ' + canvas.width + ' ' + canvas.height);
     outline.setAttribute('d', layer.body);
-    elapsed = paused ? duration * .75 : 0;
+    const midScene = layer.effect === effects['San Pedro de Atacama'] || layer.effect === effects.Temuco;
+    elapsed = paused ? (midScene ? 5100 : duration * .75) : 0;
     entering = paused ? 0 : assembly;
     ready = false;
     sync();

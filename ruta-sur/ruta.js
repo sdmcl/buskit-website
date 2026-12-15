@@ -59,7 +59,7 @@
   let photo = 0;
 
   const destinations = scenes.map((scene, index) => {
-    const name = scene.dataset.city;
+    const name = scene.dataset.label || scene.dataset.city;
     const button = document.createElement('button');
     button.type = 'button';
     button.append(get('.place .icon').cloneNode(true), name);
@@ -163,7 +163,7 @@
   const landscapes = scenes.map(scene => '#' + scene.dataset.city.toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll(' ', '-'));
   function openSection(hash) {
-    const landscape = landscapes.indexOf(hash);
+    const landscape = landscapes.indexOf(hash === '#atacama' ? '#san-pedro-de-atacama' : hash);
     if (landscape !== -1) {
       showPhoto(landscape);
       hash = '#operacion';

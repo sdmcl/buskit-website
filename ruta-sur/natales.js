@@ -1,5 +1,7 @@
 // La sombra y las articulaciones se proyectan desde las coordenadas del recorte (480 × 720).
 function createNatales(ctx, invalidate) {
+  const estancia = createEstancia(ctx);
+  const aurora = createAurora(ctx);
   const natalio = new Image();
   natalio.onload = invalidate;
   natalio.src = 'assets/natalio.webp';
@@ -30,10 +32,12 @@ function createNatales(ctx, invalidate) {
     ctx.restore();
   }
 
-  return function natales(time, { right }) {
+  return function natales(time, framing) {
+    estancia(time, framing);
+    aurora(time);
     if (!natalio.naturalWidth) return;
     // La posición de los cascos sigue el borde inclinado del camino.
-    const x = Math.min(1710, right - 56);
+    const x = Math.min(1710, framing.right - 56);
     const y = 664 + (1710 - x) * .38;
     const scale = .34;
     ctx.translate(x, y);

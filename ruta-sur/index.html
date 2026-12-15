@@ -7,7 +7,7 @@
   <meta name="description" content="Gestiona tu flota, vende pasajes y sigue tus buses en ruta. Conoce los sistemas de BUSKIT y sus complementos para el celular.">
   <meta name="theme-color" content="#071e29">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/ruta-atacama-noche.webp" as="image">
+  <link rel="preload" href="assets/ruta-alma.webp" as="image">
   <link rel="preload" href="assets/atacama.webp" as="image">
   <link rel="stylesheet" href="ruta.css">
   <link rel="stylesheet" href="plataforma.css">
@@ -32,10 +32,16 @@
   <script src="bus-flota.js" defer></script>
   <script src="flota.js" defer></script>
   <script src="teleferico.js" defer></script>
+  <script src="cautin.js" defer></script>
   <script src="bahia.js" defer></script>
+  <script src="arriero.js" defer></script>
+  <script src="estancia.js" defer></script>
+  <script src="aurora.js" defer></script>
   <script src="natales.js" defer></script>
   <script src="chacao.js" defer></script>
   <script src="chiloe.js" defer></script>
+  <script src="ovni.js" defer></script>
+  <script src="alma.js" defer></script>
   <script src="particulas.js" defer></script>
   <script src="../contacto.js" defer></script>
 </head>
@@ -92,21 +98,21 @@
   <main id="contenido" tabindex="-1">
     <section id="operacion" class="hero" data-lens="curva" data-photo="0" aria-labelledby="headline">
       <div class="scenery" aria-hidden="true">
-        <div class="scene current" data-city="Atacama" data-lens="curva" data-stars>
-          <img class="landscape" src="assets/ruta-atacama-noche.webp" alt="" width="1817" height="866" fetchpriority="high">
+        <div class="scene current" data-city="San Pedro de Atacama" data-lens="curva" data-stars data-label="San Pedro de Atacama · ALMA" data-detail="Llano de Chajnantor, cerca de San Pedro de Atacama. Interpretación artística de las antenas de ALMA.">
+          <img class="landscape" src="assets/ruta-alma.webp" alt="" width="1817" height="866" fetchpriority="high">
           <img class="finish" hidden src="assets/atacama.webp" alt="" width="1817" height="866" fetchpriority="high">
           <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
             <path d="M1371 449C1468 446 1652 444 1690 474C1729 504 1628 548 1455 591" pathLength="1"/>
           </svg>
         </div>
-        <div class="scene" data-city="Santiago" data-lens="recta">
+        <div class="scene" data-city="Santiago" data-lens="recta" data-detail="Teleférico y luces de las oficinas del Costanera Center al atardecer">
           <img class="landscape" src="assets/ruta-santiago.webp" alt="" width="1817" height="866" fetchpriority="low">
           <img class="finish" hidden src="assets/santiago.webp" alt="" width="1817" height="866" fetchpriority="low">
           <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
             <path d="M693 476C816 502 944 516 1068 530" pathLength="1"/>
           </svg>
         </div>
-        <div class="scene" data-city="Temuco" data-lens="recta">
+        <div class="scene" data-city="Temuco" data-lens="recta" data-detail="Amanecer en Temuco y cruce del tren sobre el río Cautín">
           <img class="landscape" src="assets/ruta-temuco.webp" alt="" width="1817" height="866" fetchpriority="low">
           <img class="finish" hidden src="assets/santiago.webp" alt="" width="1817" height="866" fetchpriority="low">
           <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
@@ -127,8 +133,8 @@
             <path d="M1561 418C1588 419 1630 422 1665 441C1750 488 1578 540 1455 583" pathLength="1"/>
           </svg>
         </div>
-        <div class="scene" data-city="Puerto Natales" data-lens="curva">
-          <img class="landscape" src="assets/ruta-puerto-natales.webp" alt="" width="1817" height="866" fetchpriority="low">
+        <div class="scene" data-city="Puerto Natales" data-lens="curva" data-detail="Natalio saluda junto a la estancia bajo la aurora austral de las Torres del Paine">
+          <img class="landscape" src="assets/ruta-estancia.webp" alt="" width="1817" height="866" fetchpriority="low">
           <img class="finish" hidden src="assets/atacama.webp" alt="" width="1817" height="866" fetchpriority="low">
           <svg viewBox="0 0 1817 866" preserveAspectRatio="none" class="trace">
             <path d="M1549 398C1478 406 1507 410 1580 420C1726 439 1705 517 1455 583" pathLength="1"/>
@@ -158,7 +164,7 @@
           <div class="destinations" role="group" aria-label="Ir al paisaje"></div>
           <label class="place">
             <svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>
-            <span>Atacama</span>
+            <span>San Pedro de Atacama</span>
             <svg class="icon" aria-hidden="true"><use href="#i-drop"/></svg>
             <select aria-label="Elegir paisaje"></select>
           </label>
@@ -168,7 +174,7 @@
         <a class="coach-link" href="#ingenieria" tabindex="-1" aria-hidden="true">
           <svg preserveAspectRatio="none"><path/></svg>
         </a>
-        <a class="locator" href="#ingenieria">
+        <a class="locator" href="#ingenieria" aria-label="Ver por dentro">
           <svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg> Ver por dentro<span></span>
         </a>
       </div>

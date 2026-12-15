@@ -91,9 +91,48 @@ function createCableCar(ctx) {
     }
   }
 
+  // Grupos de oficinas sobre la foto de la Gran Torre Santiago (1817 × 866).
+  // Coordenadas del primer vano, cantidad de ventanas y desfase en segundos.
+  // El vértice luminoso y el reflejo del poniente quedan libres.
+  const offices = [
+    [1108,229,2,1.8], [1113,236,2,4.6], [1108,244,3,.3],
+    [1116,251,2,3.5], [1110,258,2,1.1], [1115,265,3,2.6],
+    [1108,273,3,4.2], [1118,280,2,.8], [1109,287,2,3.3],
+    [1091,298,3,2.1], [1115,301,3,5.2], [1089,306,2,.2],
+    [1108,310,3,1.4], [1094,315,2,3.9], [1116,320,2,1],
+    [1089,325,3,4.8], [1110,330,4,2.3], [1096,335,2,.7],
+    [1088,344,4,3.6], [1115,347,3,2.1], [1093,354,3,1.3],
+    [1109,357,3,4.4]
+  ];
+  function tower(time) {
+    ctx.save();
+    for (let i = 0; i < offices.length; i++) {
+      const [x, y, count, offset] = offices[i];
+      const period = 4.7 + (i * 7 % 9) * .33;
+      const phase = (time + offset) % period;
+      const t = Math.max(0, Math.min(1, phase * 3, (period * .52 - phase) * 3));
+      const on = t * t * (3 - 2 * t);
+      const pitch = y < 260 ? 3 : 3.4;
+      ctx.globalAlpha = (1 - on) * .82;
+      ctx.fillStyle = '#122943';
+      ctx.fillRect(x, y, pitch * count, 2.6);
+      if (!on) continue;
+      ctx.globalAlpha = on * .16;
+      ctx.fillStyle = '#ffbd6a';
+      ctx.fillRect(x - 1, y - 1, pitch * count + 2, 4.6);
+      ctx.globalAlpha = on;
+      ctx.fillStyle = i % 4 ? '#ffe09c' : '#f5fbff';
+      for (let j = 0; j < count; j++) {
+        ctx.fillRect(x + pitch * j, y, pitch - .72, 2.45);
+      }
+    }
+    ctx.restore();
+  }
+
   return function santiago(time, framing) {
     // En tabletas el texto llega más lejos sobre el cerro.
     const lift = Math.max(0, Math.min(32, (framing.left - 975) * .4));
+    tower(time);
     line(time, false, lift);
     line(time, true, lift);
   };

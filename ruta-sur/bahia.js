@@ -1,5 +1,6 @@
 // El reloj y las pausas pertenecen a la portada. Coordenadas del paisaje original.
 function createSouthernEffects(ctx, invalidate) {
+  const tren = createTrenCautin(ctx);
   const launch = new Image();
   launch.onload = invalidate;
   launch.src = 'assets/lancha-puerto-montt.svg';
@@ -130,6 +131,13 @@ function createSouthernEffects(ctx, invalidate) {
       haze(mist, 989 + i * 109 + time * 4, 228 + 10 * Math.sin(i * 1.6), 142, 14, .095);
     }
 
+    // La luz cálida aparece entre los bancos de niebla al fondo del cauce.
+    const sunrise = .5 - .5 * Math.cos(time * Math.PI / 5.4);
+    for (let i=0; i<7; i++) {
+      const x = 942 + i*57 + 50*Math.sin(time*.41+i);
+      haze(mist, x, 351 - i*2.7, 87, 9 + 3*Math.cos(i+time), .12 + .15*sunrise);
+    }
+    tren(time,framing);
     const t = time / 10.8;
     const start = Math.max(1080, Math.min(framing.left + 173, 1190));
     const lead = start + (Math.min(framing.right - 28, 1485) - start) * t;

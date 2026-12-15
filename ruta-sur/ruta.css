@@ -301,7 +301,12 @@ h1 span { color: var(--mint); }
   background: white;
 }
 .place:focus-within { outline: 2px solid var(--mint); outline-offset: 3px; }
-@media (max-width: 65rem) {
+@media (min-width: 77.01rem) and (max-width: 93rem) {
+  .destinations { gap: 2.2vw; }
+  .counter { gap: .6rem; margin-left: .45rem; }
+  .counter i { width: 5.2vw; }
+}
+@media (max-width: 77rem) {
   .destinations { display: none; }
   .place { display: flex; }
 }
@@ -495,7 +500,7 @@ html:has(dialog[open]) { overflow: hidden; }
     inset: 0 0 var(--photo-height);
     z-index: -1;
     opacity: .36;
-    background: var(--panorama, url(assets/ruta-atacama-noche.webp)) left center / cover;
+    background: var(--panorama, url(assets/ruta-alma.webp)) left center / cover;
     mask-image: linear-gradient(to bottom, black 45%, transparent);
   }
   .hero.starry::after {
@@ -549,7 +554,40 @@ html:has(dialog[open]) { overflow: hidden; }
   .frame[src*="encomiendas-buskit"] { object-position: 34% center; }
 }
 .hero:has(.scene.current[data-city="Chiloé"]) .locator { --stem: clamp(.55rem, 1.5vw, 1.6rem); }
+.hero:has(.scene.current[data-city="San Pedro de Atacama"]) .locator { --stem: .55rem; }
+.hero:has(.scene.current[data-city="Temuco"]) { --align: 35%; }
+@media (max-width: 46rem) {
+  .hero:has(.scene.current[data-city="Temuco"]) {
+    --align: 79%;
+    --horizon: .9;
+  }
+  .hero:has(.scene.current[data-city="San Pedro de Atacama"]) {
+    --align: 86%;
+    --horizon: .89;
+  }
+  .hero:has(.scene.current[data-city="San Pedro de Atacama"])::after {
+    background-size: auto 355%;
+    background-position: 64% top;
+  }
+}
 .hero:has(.scene.current[data-city="Puerto Natales"]) { --align: 94%; }
+.hero:has(.scene.current[data-city="Puerto Natales"]) .locator { --stem: .5rem; }
+@media (max-width: 46rem) {
+  .hero:has(.scene.current[data-city="Puerto Natales"]) { --horizon: .93; }
+  .hero:has(.scene.current:is([data-city="Puerto Natales"],[data-city="San Pedro de Atacama"])) .locator {
+    font-size: 0;
+    width: 2.45rem;
+    height: 2.45rem;
+    padding: 0;
+    justify-content: center;
+    gap: 0;
+    --stem: .42rem;
+  }
+  .hero:has(.scene.current:is([data-city="Puerto Natales"],[data-city="San Pedro de Atacama"])) .locator .icon {
+    width: 1.22rem;
+    height: 1.22rem;
+  }
+}
 @media (min-width: 46.01rem) and (max-width: 56rem) {
   .hero:has(.scene.current[data-city="Puerto Natales"]) { --align: 81%; }
 }
@@ -576,7 +614,8 @@ html:has(dialog[open]) { overflow: hidden; }
   .actions .pill { font-size: .8rem; padding-inline: .7rem; }
   .watch { font-size: .78rem; }
   .watch span { width: 1.85rem; height: 1.85rem; }
-  .place { max-width: 9rem; }
+  .hero.starry .place { max-width: calc(100% - 7.75rem); }
+  .hero.starry .place .icon:first-of-type { display: none; }
   .story-actions .pill { padding-inline: .65rem; font-size: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
