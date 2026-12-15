@@ -1,5 +1,4 @@
-(() => {
-  const map = document.querySelector('.fleet .map');
+function montarMapaFlota(map, recorrido = false) {
   const camera = map.querySelector('.fleet-camera');
   const terrain = map.querySelector('.terrain');
   const scene = map.querySelector('.journey');
@@ -7,6 +6,11 @@
   const status = map.querySelector('.fleet-status');
   const speed = map.querySelector('.fleet-speed');
   const toggle = map.querySelector('.fleet-motion');
+  if (recorrido) {
+    // cloneNode copia la clase del original, pero no los píxeles de sus lienzos.
+    map.classList.remove('ready');
+    if (toggle) toggle.hidden = true;
+  }
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const { sin, cos, PI, min, max, round } = Math;
   const clamp = n => min(1,max(0,n));
@@ -15,7 +19,7 @@
   // de triángulos estáticos junto a cada actualización del bus.
   const base = terrain.getContext('2d', { alpha: false, willReadFrequently: true });
   const pen = graph.getContext('2d');
-  if (!ctx || !base || !pen || !window.dibujarBusFlota || !window.dibujarRelieve) return;
+  if (!ctx || !base || !pen || !window.dibujarBusFlota || !window.dibujarRelieve) return () => {};
 
   // La misma curva guía las ruedas, la estela y los hitos de las tres ciudades.
   const road = document.createElementNS('http://www.w3.org/2000/svg','path');
@@ -221,7 +225,7 @@
 
   const startTime = () => ({ 0: .88, 2: 22.1 }[map.dataset.stage] ?? (motion.matches ? 14.6 : 3.8));
   let visible = false, paused = motion.matches, frame = 0;
-  let time = startTime(), previous;
+  let time = recorrido ? 1 : startTime(), previous;
   function prepare() {
     if (map.classList.contains('ready')) return;
     const scale = min(2,max(1, map.clientWidth * window.devicePixelRatio / 800));
@@ -235,7 +239,12 @@
     drawMap();
     draw(time);
     map.classList.add('ready');
-    toggle.hidden = false;
+    if (!recorrido) toggle.hidden = false;
+  }
+  if (recorrido) {
+    // La galería pone el reloj. Se omite el fundido del bucle al principio y al final.
+    prepare();
+    return progreso => draw(1 + (cycle - 2) * clamp(progreso));
   }
   function tick(now) {
     const delta = now-previous;
@@ -276,4 +285,7 @@
     visible = entry.isIntersecting;
     sync();
   }).observe(map);
-})();
+}
+
+window.crearMapaRecorrido = figure => montarMapaFlota(figure, true);
+montarMapaFlota(document.querySelector('.fleet .map'));

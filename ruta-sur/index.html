@@ -87,6 +87,7 @@
   <link rel="stylesheet" href="encomiendas.css">
   <link rel="stylesheet" href="trayectoria.css">
   <link rel="stylesheet" href="pasajeros.css">
+  <link rel="stylesheet" href="recorrido.css">
   <noscript>
     <style>
       .products .tabs, .products .panel figure, .scene-controls, .watch, .lab { display: none; }
@@ -119,6 +120,7 @@
   <script src="ovni.js" defer></script>
   <script src="alma.js" defer></script>
   <script src="particulas.js" defer></script>
+  <script src="recorrido.js" defer></script>
   <script src="../contacto.js" defer></script>
 </head>
 <body id="home">
@@ -901,21 +903,25 @@
 
   <dialog class="tour" aria-label="Recorrido por BUSKIT">
     <div class="story">
-      <img class="frame" alt="">
-      <div class="story-bar">
-        <div class="progress" aria-hidden="true"></div>
-        <button class="circle pause" aria-label="Pausar recorrido"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
-        <button class="circle dismiss" aria-label="Cerrar recorrido" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <div class="theater">
+        <div class="story-set" aria-hidden="true" inert></div>
+        <div class="story-bar">
+          <img src="assets/marca.svg" width="1916" height="460" alt="BUSKIT">
+          <button class="circle pause" aria-label="Pausar recorrido"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
+          <button class="circle dismiss" aria-label="Cerrar recorrido" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        </div>
+        <div class="story-copy">
+          <div class="story-number"><b></b><span></span></div>
+          <h2></h2>
+          <p></p>
+        </div>
+        <div class="story-actions">
+          <a href="#programacion" class="pill primary">Ver solución <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <button class="circle" aria-label="Etapa anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
+          <button class="circle" aria-label="Etapa siguiente"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
+        </div>
       </div>
-      <div class="story-copy" aria-live="polite" aria-atomic="true">
-        <h2></h2>
-        <p></p>
-      </div>
-      <div class="story-actions">
-        <button class="circle" aria-label="Etapa anterior"><svg class="icon" aria-hidden="true"><use href="#i-prev"/></svg></button>
-        <button class="circle" aria-label="Etapa siguiente"><svg class="icon" aria-hidden="true"><use href="#i-next"/></svg></button>
-        <a href="#seguimiento" class="pill primary">Ver solución <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
-      </div>
+      <div class="filmstrip" role="group" aria-label="Etapas del viaje"></div>
     </div>
   </dialog>
 </body>

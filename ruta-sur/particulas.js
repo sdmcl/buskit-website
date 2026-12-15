@@ -181,6 +181,62 @@
     surface.drawImage(glow, x - radius, y - radius, 2 * radius, 2 * radius);
   }
 
+  // El primer plano de la galería comparte carrocería y carretera con Puerto Montt.
+  window.crearSalidaRecorrido = surface => {
+    const bus = layers.find(item => item.body === profiles.lago.body);
+    const c = surface.getContext('2d');
+    const mask = new Path2D(bus.body);
+    const road = sample(bus.road);
+    const [x, y] = bus.nose;
+    return fraction => {
+      if (!bus.image.naturalWidth) return;
+      const dx = 67 - 182 * fraction;
+      const scale = 1.01 + fraction * .13;
+      c.clearRect(0,0,surface.width,surface.height);
+      c.save();
+      c.globalCompositeOperation = 'lighter';
+      for (const point of dust) {
+        const u = (point.u + fraction * .84) % 1;
+        const p = position(road, u);
+        spark(p.x, p.y + point.spread * 34 + 10*Math.sin(u*20-fraction*14),
+          2+point.size*6, .22+.46*point.size, c);
+      }
+      c.restore();
+      c.save();
+      c.translate(x+dx,y-dx*bus.slope);
+      c.scale(scale,scale);
+      c.translate(-x,-y);
+      c.save();
+      c.translate(1350,620);
+      c.rotate(-.31);
+      c.scale(330,67);
+      const shadow = c.createRadialGradient(0,0,.36,0,0,1);
+      shadow.addColorStop(0,'#010915f5');
+      shadow.addColorStop(1,'#01091500');
+      c.fillStyle = shadow;
+      c.fillRect(-1,-1,2,2);
+      c.restore();
+      c.save();
+      c.clip(mask);
+      c.drawImage(bus.image,0,0);
+      for (const [cx,cy,rx,ry] of bus.wheels) {
+        c.save();
+        c.translate(cx,cy);
+        c.scale(rx,ry);
+        c.beginPath();
+        c.arc(0,0,.83,0,2*Math.PI);
+        c.clip();
+        c.rotate(-fraction*12);
+        c.drawImage(bus.image,cx-rx,cy-ry,rx*2,ry*2,-1,-1,2,2);
+        c.restore();
+      }
+      c.restore();
+      c.globalCompositeOperation = 'lighter';
+      for (const [lx,ly] of bus.lamps) spark(lx,ly,24,.54,c);
+      c.restore();
+    };
+  };
+
   function traceRoad(points, time, distant) {
     const rows = distant ? 6 : 17;
     const small = mobile.matches;

@@ -1,7 +1,6 @@
 (() => {
   const get = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
-  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const header = get('.masthead');
   const toggle = get('.toggle');
   const solutions = get('.solutions');
@@ -198,72 +197,5 @@
   window.addEventListener('hashchange', () => openSection(location.hash || '#home'));
   if (location.hash) window.addEventListener('load', () => openSection(location.hash), { once: true });
 
-  // Un recorrido por las áreas del sistema. El avance automático solo empieza al abrirlo.
-  const story = [
-    ['../assets/marcopolo-g8-tec-buskit.webp', 'Antes de salir', 'Tráfico programa el viaje de Puerto Montt a Santiago con escala en Temuco y asigna el bus y la tripulación.', 'programacion'],
-    ['../assets/agencia-bus.webp', 'En la boletería', 'La agencia consulta los asientos disponibles para el tramo y registra el pasaje en la caja del turno.', 'pasajes'],
-    ['assets/encomiendas-buskit.webp', 'En la bodega', 'El equipo de carga identifica cada bulto y prepara el manifiesto de despacho hacia la agencia de destino.', 'encomiendas'],
-    ['assets/paradero-etm.webp', '¿Dónde viene mi bus?', 'El pasajero escanea el QR del boleto y ve en el mapa cuánto falta para que su bus llegue al paradero.', 'donde-viene-mi-bus'],
-    ['../assets/venta-a-bordo.webp', 'A bordo', 'La tripulación verifica los pasajes y puede vender, cobrar e imprimir nuevos boletos con KLAP.', 'venta-a-bordo'],
-    ['../assets/buskit-en-ruta.webp', 'En carretera', 'Tráfico consulta la ubicación del bus por GPS e informa a la próxima agencia para que pueda recibirlo.', 'seguimiento']
-  ];
-  const tour = get('.tour');
-  const pause = get('.pause');
-  const storyLink = get('.story-actions a');
-  const bars = story.map(() => get('.progress').appendChild(document.createElement('span')));
-  const duration = 8000;
-  let playing, current, start, elapsed, frame;
-  function advance(now) {
-    const fraction = Math.min(1, (now - start) / duration);
-    bars[current].style.setProperty('--read', (fraction * 100) + '%');
-    if (fraction < 1) frame = requestAnimationFrame(advance);
-    else if (current < story.length - 1) showScene(current + 1);
-    else play(false);
-  }
-  function play(enabled) {
-    cancelAnimationFrame(frame);
-    if (playing) elapsed = performance.now() - start;
-    playing = enabled;
-    pause.classList.toggle('paused', !enabled);
-    pause.setAttribute('aria-label', enabled ? 'Pausar recorrido' : 'Reproducir recorrido');
-    if (enabled) {
-      if (elapsed >= duration) return showScene(0);
-      start = performance.now() - elapsed;
-      frame = requestAnimationFrame(advance);
-    }
-  }
-  function showScene(index) {
-    current = (index + story.length) % story.length;
-    const [image, title, detail, target] = story[current];
-    get('.frame').src = image;
-    get('.story-copy h2').textContent = title;
-    get('.story-copy p').textContent = detail;
-    storyLink.href = '#' + target;
-    bars.forEach((bar, i) => bar.style.setProperty('--read', i < current ? '100%' : '0%'));
-    elapsed = 0;
-    start = performance.now();
-    cancelAnimationFrame(frame);
-    if (playing) frame = requestAnimationFrame(advance);
-  }
-  get('.watch').addEventListener('click', () => {
-    tour.showModal();
-    showScene(0);
-    play(!reducedMotion.matches);
-  });
-  get('.dismiss').addEventListener('click', () => tour.close());
-  tour.addEventListener('click', event => { if (event.target === tour) tour.close(); });
-  tour.addEventListener('close', () => play(false));
-  storyLink.addEventListener('click', () => tour.close());
-  pause.addEventListener('click', () => play(!playing));
-  const [previous, next] = all('.story-actions button');
-  previous.addEventListener('click', () => showScene(current - 1));
-  next.addEventListener('click', () => showScene(current + 1));
-  tour.addEventListener('keydown', event => {
-    if (event.key === 'ArrowRight') showScene(current + 1);
-    if (event.key === 'ArrowLeft') showScene(current - 1);
-  });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && tour.open) play(false);
-  });
   if (location.protocol === 'file:') get('.local').hidden = false;
 })();

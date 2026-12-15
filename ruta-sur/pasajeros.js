@@ -1,6 +1,5 @@
 // Recorrido de ejemplo a escala. Ningún dato del pasajero sale de la maqueta.
-(() => {
-  const figure = document.querySelector('.boarding');
+function montarParadero(figure, recorrido = false) {
   const get = selector => figure.querySelector(selector);
   const canvas = get('.boarding-road');
   const ctx = canvas.getContext('2d');
@@ -148,6 +147,13 @@
     ctx.restore();
   }
 
+  if (recorrido) {
+    return fraction => {
+      time = .65 + 14.85 * fraction;
+      draw();
+    };
+  }
+
   function tick(now) {
     time = (time + Math.min(.08, (now-last)/1000))%duration;
     last = now;
@@ -181,4 +187,7 @@
   }).observe(figure);
   draw();
   sync();
-})();
+}
+
+window.crearParaderoRecorrido = figure => montarParadero(figure, true);
+montarParadero(document.querySelector('.passenger .boarding'));

@@ -403,53 +403,6 @@ h1 span { color: var(--mint); }
 .more:hover { text-decoration: underline; text-underline-offset: 4px; }
 #other-logos { flex-basis: 100%; justify-content: space-evenly; border-top: 1px solid var(--line); padding-top: 2rem; }
 
-/* Recorrido visual */
-html:has(dialog[open]) { overflow: hidden; }
-.tour {
-  width: min(65rem, 94vw);
-  max-width: none;
-  max-height: 94svh;
-  border: 0;
-  padding: 0;
-  background: var(--sea);
-  color: white;
-  border-radius: 1.35rem;
-}
-.tour::backdrop { background: rgb(0 12 18 / .84); backdrop-filter: blur(10px); }
-.story {
-  display: grid;
-  position: relative;
-  isolation: isolate;
-  grid-template-rows: auto 1fr auto;
-  padding: clamp(1.3rem,3vw,3rem);
-  gap: 2rem;
-  min-height: min(82svh,39rem);
-}
-.frame, .story::before {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: -2;
-}
-.story::before {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(#0618229e,transparent 28%,#031925a6 60%,#031925fa);
-}
-.story-bar, .story-actions, .progress { display: flex; align-items: center; gap: .75rem; }
-.progress { flex: 1; margin-right: .75rem; gap: .32rem; }
-.progress span { height: 3px; flex: 1; background: #ffffff63; }
-.progress span::after { content: ""; display: block; background: var(--mint); width: var(--read,0%); height: 100%; }
-.story .circle { background: #05202d80; }
-.story .circle:hover { color: var(--mint); border-color: var(--mint); }
-.pause:not(.paused) .icon:last-child, .paused .icon:first-child { display: none; }
-.story-copy { align-self: end; max-width: 34rem; }
-.story-copy h2 { font-size: clamp(2rem,4vw,3.8rem); letter-spacing: -.055em; line-height: 1.05; margin-bottom: 1rem; }
-.story-copy p { font-size: clamp(1rem,1.5vw,1.25rem); }
-.story-actions a { margin-left: auto; }
-
 @media (min-width: 68rem) and (min-aspect-ratio: 5/3) {
   .statement { padding-block: 1.3rem; }
   .operators { padding-block: 2.25vw; }
@@ -564,11 +517,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .logos > * { height: 2.8rem; }
   #other-logos { flex-wrap: wrap; justify-content: center; padding-top: 1.5rem; }
   #other-logos > * { max-width: 25%; }
-  .story { min-height: min(45rem,85svh); }
-  .story-actions { gap: .5rem; }
-  .story-actions .pill { padding-inline: 1rem; font-size: .9rem; min-height: 2.8rem; gap: .5rem; }
-  .frame { object-position: 66% center; }
-  .frame[src*="encomiendas-buskit"] { object-position: 34% center; }
 }
 .hero:has(.scene.current[data-city="Chiloé"]) .locator { --stem: clamp(.55rem, 1.5vw, 1.6rem); }
 .hero:has(.scene.current[data-city="San Pedro de Atacama"]) .locator { --stem: .55rem; }
@@ -638,7 +586,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .watch span { width: 1.85rem; height: 1.85rem; }
   .hero.starry .place { max-width: calc(100% - 7.75rem); }
   .hero.starry .place .icon:first-of-type { display: none; }
-  .story-actions .pill { padding-inline: .65rem; font-size: .8rem; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
