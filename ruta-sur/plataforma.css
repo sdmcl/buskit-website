@@ -124,6 +124,39 @@
 .related-demo { font-weight: 650; color: var(--teal); }
 .related-demo .icon { height: .9em; width: .9em; stroke-width: 2; }
 .related-demo:hover, footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.questions { background: var(--paper); }
+.questions .duo { align-items: start; }
+.questions details { border-bottom: 1px solid var(--line); }
+.questions details:first-child { border-top: 1px solid var(--line); }
+.questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: clamp(1.07rem,1.35vw,1.42rem);
+  letter-spacing: -.025em;
+  font-weight: 600;
+  line-height: 1.32;
+  padding: 1.25em 0;
+}
+.questions summary::after {
+  content: "";
+  flex: 0 0 1rem;
+  height: 1rem;
+  background: linear-gradient(currentColor,currentColor) center / 100% 2px no-repeat,
+              linear-gradient(currentColor,currentColor) center / 2px 100% no-repeat;
+  color: var(--teal);
+}
+.questions [open] summary::after { background-size: 100% 2px,0 0; }
+.questions summary:hover, .questions [open] summary { color: var(--teal); }
+.questions p {
+  color: var(--muted);
+  max-width: 58ch;
+  padding: 0 1rem 1.55em 0;
+  font-size: clamp(1rem,1.12vw,1.2rem);
+  line-height: 1.6;
+}
+.questions a { color: var(--teal); font-weight: 590; text-underline-offset: .2em; text-decoration: underline; }
 .contact {
   background: linear-gradient(90deg, #061e2ad9, #061e2af2 65%), linear-gradient(transparent 56%, var(--sea)),
     url("assets/santiago.webp") center / cover;
@@ -200,6 +233,7 @@ footer a .icon { transform: rotate(180deg); }
   footer .wrap { flex-wrap: wrap; gap: 1.5rem; font-size: .87rem; }
   footer .wrap span { order: 1; width: 100%; }
   footer .brand { width: 6.5rem; }
+  footer a[href="#preguntas"] { order: 2; }
 }
 @media (max-width: 23rem) {
   .tabs .icon { display: none; }

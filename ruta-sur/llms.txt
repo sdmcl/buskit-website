@@ -1,0 +1,24 @@
+# BUSKIT
+
+> BUSKIT desarrolla software para empresas de buses en Chile desde 2007. Su sede está en Gorbea. Los horarios, montos, trayectos y ubicaciones de las animaciones son ejemplos.
+
+## Sistemas para empresas de transporte
+
+- [Control de flota](https://www.bus-kit.com/#seguimiento) con programación de salidas, seguimiento GPS y manifiestos.
+- [Venta de pasajes](https://www.bus-kit.com/#pasajes) por asiento y tramo en agencias.
+- [Venta a bordo](https://www.bus-kit.com/#venta-a-bordo) desde el terminal KLAP N96 con una caja por bus.
+- [Encomiendas](https://www.bus-kit.com/#encomiendas) con registro de bultos, custodia y entrega.
+- [Convenios](https://www.bus-kit.com/#convenios) para empresas que emiten pasajes para su personal.
+- [Complementos móviles](https://www.bus-kit.com/#celular) para pasajes por convenio y fotos de encomiendas.
+- [Integraciones](https://www.bus-kit.com/#integraciones) con Transbank, recorrido.cl y kupos.cl.
+
+## Seguimiento para pasajeros
+
+- [¿Dónde viene mi bus?](https://www.bus-kit.com/#donde-viene-mi-bus) explica cómo consultar la ubicación del bus y la llegada estimada al paradero.
+- [Seguimiento de ETM](https://seguimiento.etm.cl/) es el portal de consulta para pasajeros de ETM. El pasajero ingresa los datos de su boleto directamente en el portal.
+
+## Empresa
+
+- [Trayectoria de BUSKIT](https://www.bus-kit.com/#about)
+- [Preguntas frecuentes](https://www.bus-kit.com/#preguntas)
+- [Contacto comercial](https://www.bus-kit.com/#contact)
