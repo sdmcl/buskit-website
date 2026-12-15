@@ -159,15 +159,10 @@
   transform-origin: left;
   transform: scaleX(var(--progress,.46));
 }
-.boarding figcaption, .boarding-motion {
+.boarding-motion {
   position: absolute;
   bottom: 2.8%;
-  left: 1%;
   color: #b7d4dc;
-}
-.boarding figcaption { bottom: 3%; font-size: clamp(.72rem,2.35cqw,.94rem); }
-.boarding-motion {
-  left: auto;
   right: 2.2%;
   width: 2.6rem;
   height: 2.6rem;
@@ -192,6 +187,5 @@
   .boarding-hud { width: 42%; top: 66%; right: 2%; }
   .eta-label, .eta-distance { font-size: 3.1cqw; }
   .boarding-motion { width: 2.25rem; height: 2.25rem; bottom: 1%; }
-  .boarding figcaption { left: 3%; bottom: 2%; }
   .passenger-link { font-size: .93rem; }
 }
