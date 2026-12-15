@@ -9,7 +9,7 @@
 - [Venta a bordo](https://www.bus-kit.com/#venta-a-bordo) desde el terminal KLAP N96 con una caja por bus.
 - [Encomiendas](https://www.bus-kit.com/#encomiendas) con registro de bultos, custodia y entrega.
 - [Convenios](https://www.bus-kit.com/#convenios) para empresas que emiten pasajes para su personal.
-- [BUSKIT en el celular](https://www.bus-kit.com/#celular) para consultar recaudación y reportes de ventas, vender pasajes, seguir la flota, emitir pasajes por convenio y fotografiar encomiendas. La agencia consulta las fotos en la orden de flete.
+- [Gestión móvil con BUSKIT](https://www.bus-kit.com/#celular) para consultar recaudación y reportes de ventas, vender pasajes, seguir la flota, emitir pasajes por convenio y fotografiar encomiendas desde el celular. La agencia consulta las fotos en la orden de flete.
 - [Desarrollo de software a medida](https://www.bus-kit.com/#a-medida) para empresas de transporte. BUSKIT adapta los procesos, conecta los sistemas existentes y desarrolla reportes y aplicaciones móviles para cada empresa.
 - [Integraciones](https://www.bus-kit.com/#integraciones) con Transbank, recorrido.cl y kupos.cl.
 
