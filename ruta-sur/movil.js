@@ -40,6 +40,9 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
     phone.classList.add('manual');
   }
   for (const event of ['pointerdown', 'focusin', 'click']) phone.addEventListener(event, takeControl);
+  seats.addEventListener('scroll', () => {
+    if (seats.scrollTop && cargo.hidden && !manual.has('travel')) takeControl();
+  });
 
   function announce(message) {
     status.textContent = message;
@@ -61,6 +64,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
     });
   }
 
+  get('.deck-caption span').textContent = deck.label;
   for (let i = deck.start; i < deck.start + deck.count; i++) {
     const button = document.createElement('button');
     button.type = 'button';
@@ -78,7 +82,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
     get('.mobile-pick').hidden = Boolean(sale);
     get('.phone-result').hidden = !sale;
     if (sale) {
-      get('.phone-result p').textContent = 'Asiento ' + format(sale.seat) + ' · Piso 1';
+      get('.phone-result p').textContent = 'Asiento ' + format(sale.seat) + ' · ' + deck.label;
       book.textContent = 'Deshacer compra';
       return;
     }
@@ -91,12 +95,14 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
       button.setAttribute('aria-pressed', seat === choice);
     }
     book.disabled = !choice;
-    book.textContent = choice ? 'Simular compra · ' + format(choice) : 'Sin cupos en el piso 1';
-    // El recorrido es solo visual. Termina sobre la plaza indicada por el botón.
+    book.textContent = choice ? 'Comprar · ' + format(choice) : 'Sin cupos · ' + deck.label;
+    // La sugerencia se limita a las tres filas visibles antes de desplazar la grilla.
     for (const seat of seats.children) delete seat.dataset.preview;
-    const picked = seats.querySelector('[aria-pressed=true]');
+    if (manual.has('travel')) return;
+    const available = [...seats.children].slice(0, 12).filter(button => !button.disabled);
+    const picked = available.find(button => Number(button.value) === choice);
     if (picked) {
-      const path = [...seats.querySelectorAll('button:enabled[aria-pressed=false]')].slice(-2).reverse();
+      const path = available.filter(button => button !== picked).slice(-2).reverse();
       path.push(picked);
       path.forEach((seat, index) => { seat.dataset.preview = index; });
     }

@@ -85,7 +85,7 @@
             </div>
             <div class="phone-body">
               <div>
-                <div class="deck-caption"><b>Elige asiento</b><span>Piso 1</span></div>
+                <div class="deck-caption"><b>Elige asiento</b><span>Piso 2</span></div>
                 <div class="mobile-seats">${seats}</div>
                 <div class="seat-key"><span>Libre</span><span>Ocupado</span></div>
               </div>

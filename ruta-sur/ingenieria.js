@@ -5,10 +5,18 @@
   const coach = find('.coach');
   const format = n => String(n).padStart(2, '0');
 
-  // Corte lateral. Los asientos son una muestra, no un plano comercial de plazas.
+  // Cada columna corresponde a una fila del bus vista desde arriba.
+  // La plaza individual queda al otro lado del pasillo. Dos filas tienen escalera.
   const decks = {
-    lower: { label: 'Piso 1', group: 'casco-bajo', start: 1, count: 12, x: 338, y: 188, step: 49 },
-    upper: { label: 'Piso 2', group: 'casco-alto', start: 13, count: 16, x: 187, y: 74, step: 54 }
+    upper: {
+      label: 'Piso 2', group: 'casco-alto', start: 1, count: 31, x: 188, y: 46, step: 79,
+      columns: [[1,2,3], [4,5], [6,7], [8,9,10], [11,12,13], [14,15,16],
+        [17,18,19], [20,21,22], [23,24,25], [26,27,28], [29,30,31]]
+    },
+    lower: {
+      label: 'Piso 1', group: 'casco-bajo', start: 32, count: 12, x: 529, y: 179, step: 75,
+      columns: [[32,33,34], [35,36,37], [38,39,40], [41,42,43]]
+    }
   };
   const details = `
     <defs>
@@ -34,13 +42,13 @@
         <stop stop-color="#010913"/><stop offset="1" stop-color="#041125" stop-opacity="0"/>
       </radialGradient>
       <g id="chair">
-        <rect x="7" y="2" width="32" height="38" rx="8" fill="currentColor" fill-opacity=".28" stroke="currentColor"/>
-        <rect x="9" y="3" width="28" height="9" rx="4" fill="currentColor"/>
-        <path d="M10 13V29M36 13V29M12 32H34" fill="none" stroke="currentColor" stroke-opacity=".55"/>
-        <rect x="2" y="23" width="6" height="17" rx="3" fill="currentColor"/>
-        <rect x="38" y="23" width="6" height="17" rx="3" fill="currentColor"/>
-        <rect x="8" y="34" width="30" height="8" rx="4" fill="currentColor"/>
-        <rect x="8" y="34" width="30" height="8" rx="4" fill="url(#reflect)"/>
+        <rect x="2" y="1" width="60" height="29" rx="7" fill="currentColor" fill-opacity=".18" stroke="currentColor"/>
+        <path d="M8 2H52Q60 2 60 8V23Q60 29 52 29H8" fill="none" stroke="currentColor" stroke-width="3"/>
+        <rect x="54" y="3" width="8" height="25" rx="4" fill="currentColor"/>
+        <rect x="54" y="3" width="8" height="25" rx="4" fill="url(#reflect)"/>
+      </g>
+      <g id="lab-stair" fill="none" stroke="#85afbd" stroke-width="3" stroke-linecap="round">
+        <path d="M-10 -8L0 0L10 -8M-10 1L0 9L10 1"/>
       </g>
       <g id="box-sample">
         <rect width="52" height="34" rx="2" fill="url(#package)"/>
@@ -51,26 +59,41 @@
       </g>
     </defs>
     <g class="floor-light">
-      <ellipse fill="url(#under)" cx="560" cy="346" rx="537" ry="39"/>
-      <path stroke="#86f9ef" stroke-opacity=".3" d="M10 346H1110"/>
+      <ellipse fill="url(#under)" cx="560" cy="355" rx="537" ry="39"/>
+      <path stroke="#86f9ef" stroke-opacity=".3" d="M10 355H1110"/>
     </g>
     <path class="guides" d="M90 -20V331M265 -20V390M565 -20V390M880 -20V390M1062 -20V345"/>
   `;
 
   function salon(deck) {
-    const { start, count, x, y, step } = deck;
-    const seats = Array.from({ length: count }, (_, index) => `
-      <g class="sample-seat" data-seat="${start + index}" transform="translate(${x + index * step} ${y})">
-        <rect width="${step}" height="47" fill="transparent"/>
-        <use href="#chair"/>
-        <text x="23" y="27" text-anchor="middle">${format(start + index)}</text>
-      </g>`).join('');
-    const glass = deck === decks.upper
-      ? 'M183 57H1047Q1063 57 1063 73V121Q1063 126 1051 126H183Z'
-      : 'M319 185H948L935 238H337Z';
+    const upper = deck === decks.upper;
+    const left = upper ? 170 : 222;
+    const right = upper ? 1060 : 929;
+    const seats = deck.columns.map((column, i) => {
+      const x = deck.x + i * deck.step;
+      const places = column.map((number, row) => `
+        <g class="sample-seat" data-seat="${number}" transform="translate(${x} ${[83, 49, 6][row]})">
+          <rect x="1" width="62" height="31" rx="7" fill="currentColor" stroke="white" stroke-width="2"/>
+          <use href="#chair"/>
+          <text x="29" y="23" text-anchor="middle">${number}</text>
+        </g>`).join('');
+      return column.length === 3 ? places : places + `<use href="#lab-stair" x="${x + 32}" y="21"/>`;
+    }).join('');
+    const services = upper ? '' : `
+      <g stroke="#80a7b8" stroke-width="2" fill="none">
+        <path d="M420 24h52m-52 71h52M832 23h24m30 0h24M832 66h24m30 0h24M832 98h24m30 0h24"/>
+        <use href="#lab-stair" transform="translate(268 22) rotate(180)"/>
+        <use href="#lab-stair" transform="translate(341 22) rotate(180)"/>
+      </g>
+      <text fill="#98b8c4" font-size="20" font-weight="600" x="446" y="72" text-anchor="middle">WC</text>`;
     return `<g clip-path="url(#lab-reveal)" class="cutaway">
-      <path fill="url(#cabin)" stroke="#64e2e9" stroke-width="1.6" d="${glass}"/>
-      ${seats}
+      <g class="seat-plan">
+        <path d="M${left} 81h-87q-10 0-10 10v15q0 10 10 10h87" fill="#082c3b" stroke="#468d9b"/>
+        <text x="${left-49}" y="106" font-size="21" font-weight="650" text-anchor="middle" fill="#90fff0">${deck.label}</text>
+        <rect x="${left}" width="${right-left}" height="120" rx="12" fill="url(#cabin)" stroke="#64e2e9" stroke-width="1.6"/>
+        <path d="M${left + 12} 43H${right - 12}" stroke="#79dcd5" stroke-opacity=".45" stroke-dasharray="9 8"/>
+        ${services}${seats}
+      </g>
     </g>`;
   }
   coach.innerHTML = details + busExterior;
@@ -78,14 +101,14 @@
     find('#' + deck.group).insertAdjacentHTML('beforeend', salon(deck));
   }
   find('#casco-alto').insertAdjacentHTML('beforeend', `
-    <g class="antenna" transform="translate(153 36)">
+    <g class="antenna" transform="translate(168 27)">
       <path d="M-16 0V-5Q-16 -9 -11 -9H10Q16 -9 16 -5V0Z" fill="#90e2e5"/>
       <g class="waves" fill="none" stroke-width="3" stroke="currentColor" stroke-linecap="round">
         <path d="M-16 -21Q0 -35 16 -21M-28 -33Q0 -56 28 -33M-40 -46Q0 -81 40 -46"/>
       </g>
     </g>`);
   find('#casco-base').insertAdjacentHTML('beforeend', `
-    <g clip-path="url(#lab-reveal)" class="cutaway cargo-bay">
+    <g clip-path="url(#lab-reveal)" class="cutaway cargo-bay" transform="translate(88 12) scale(.9 1)">
       <rect x="373" y="254" width="400" height="56" rx="4" fill="url(#cabin)" stroke="#84e9e6"/>
       <g opacity=".86">
         <use href="#box-sample" transform="translate(383 271) scale(.91 1)"/>
@@ -111,11 +134,14 @@
 
   // Un mismo plano de asientos alimenta la demostración y el ejemplo del celular.
   // El bit 1 representa Puerto Montt–Temuco y el 2, Temuco–Santiago.
-  const initial = [2, 3, 0, 1, 0, 3, 0, 2, 1, 0, 3, 2, 0, 3, 1, 2, 2, 0, 3, 0, 1, 3, 2, 1, 0, 1, 0, 2];
+  const initial = [
+    2, 3, 0, 1, 0, 3, 0, 2, 1, 0, 3, 2, 0, 3, 1, 2, 2, 0, 3, 0, 1, 3, 2, 1, 0, 1, 0, 2, 0, 3, 0,
+    1, 1, 0, 3, 0, 2, 3, 0, 0, 1, 2, 3
+  ];
   const sales = [];
   const occupied = seat => initial[seat - 1] | (sales[0]?.seat === seat ? sales[0].leg : 0);
   const phone = connectMobile({
-    deck: decks.lower, format, occupied, sales,
+    deck: decks.upper, format, occupied, sales,
     showSale: () => start(0),
     showCargo: () => start(1)
   });
@@ -129,11 +155,15 @@
     ['ticket', 'Escala en Temuco', 'Asiento', '09',
       'El pasajero baja en Temuco. La agencia vende el mismo asiento a otra persona que viaja a Santiago.'],
     ['layers', 'Ocupación por piso', 'Piso', '2',
-      'La tripulación comprueba qué asientos están ocupados y cuáles puede vender hasta Santiago.'],
+      'En Temuco, la tripulación revisa qué asientos del segundo piso quedan libres para el viaje a Santiago.'],
+    ['gps', 'De Temuco a Santiago', '', '',
+      'El envío 024 sigue a bordo. La agencia de Santiago ve la ubicación del bus por GPS y prepara la recepción.'],
     ['box', 'Llegada a Santiago', 'Envío', '024',
-      'La agencia recibe la encomienda y registra el retiro. Todo el recorrido queda asociado al mismo número.']
+      'Con el bus detenido, la tripulación descarga los bultos. La agencia recibe el envío 024 y registra la entrega.']
   ];
-  const seats = all('.sample-seat');
+  const seats = new Map(all('.sample-seat').map(node => [Number(node.dataset.seat), node]));
+  const upperSeats = all('#casco-alto .sample-seat');
+  const plans = Object.values(decks).map(deck => ({ y: deck.y, node: find('#' + deck.group + ' .seat-plan') }));
   const narrative = find('.narrative');
   const info = find('.detail strong');
   const chart = find('.telemetry');
@@ -141,7 +171,9 @@
   const line = find('.speed');
   const route = find('.lab-route');
   const milestones = all('.track i');
-  const wheels = all('use[href="#car-rueda"]');
+  const wheels = all('.rim');
+  const shipment = find('.shipment');
+  const parcels = all('.cargo-bay use');
   const scan = find('.scan');
   const reveal = find('#lab-reveal rect');
   const bars = scenes.map(() => find('.sequence').appendChild(document.createElement('i')));
@@ -152,6 +184,7 @@
   let seat, currentStatus;
   const clamp = n => Math.min(1, Math.max(0, n));
   const ease = t => .5 - .5 * Math.cos(Math.PI * clamp(t));
+  const inTransit = () => scene === 2 || scene === 5;
 
   function describe() {
     const purchase = sales[0];
@@ -167,10 +200,10 @@
       ? 'La compra desde el celular se refleja en la agencia. El asiento queda reservado de Puerto Montt a Santiago.'
       : text;
     photo.hidden = scene !== 1 || !phone.hasPhoto();
-    chart.toggleAttribute('hidden', scene !== 2);
+    chart.toggleAttribute('hidden', !inTransit());
+    lab.classList.toggle('in-transit', inTransit());
     bars.forEach((bar, i) => bar.style.setProperty('--fill', i < scene ? 1 : 0));
-    for (const node of seats) {
-      const n = Number(node.dataset.seat);
+    for (const [n, node] of seats) {
       const active = (scene === 0 || scene === 3) && n === seat;
       node.classList.toggle('chosen', active);
       node.classList.toggle('taken', Boolean(occupied(n) & (scene < 3 ? 1 : 2)) || (scene > 3 && n === 9));
@@ -185,10 +218,19 @@
     if (currentStatus === text) return;
     currentStatus = info.textContent = text;
     lab.classList.toggle('booked', booked);
-    if (scene === 0 || scene === 3) seats[seat - 1].classList.toggle('taken', booked);
+    if (scene === 0 || scene === 3) seats.get(seat).classList.toggle('taken', booked);
   }
 
-  const speedAt = t => 84 + 4 * Math.sin(1.56 * t) + 1.8 * Math.sin(3.62 * t);
+  // El primer y el último segundo de cada tramo son de aceleración y frenado.
+  // Integramos la misma rampa para mover el marcador, las ruedas y el terreno.
+  function progress(t) {
+    const remaining = seconds - t;
+    if (t < 1) return t * t / (2 * (seconds - 1));
+    if (remaining < 1) return 1 - remaining * remaining / (2 * (seconds - 1));
+    return (t - .5) / (seconds - 1);
+  }
+  const speedAt = t => clamp(Math.min(t, seconds - t)) *
+    (84 + 4 * Math.sin(1.56 * t) + 1.8 * Math.sin(3.62 * t));
   const speedText = document.createElement('small');
   speedText.textContent = ' km/h';
   function trackSpeed(t) {
@@ -201,61 +243,87 @@
     const points = [];
     for (let i = 0; i <= 68; i++) {
       const v = speedAt(t - (68 - i) / 10);
-      points.push((i ? 'L' : 'M') + 5 * i + ' ' + (32 - (v - 84) * 4).toFixed(1));
+      points.push((i ? 'L' : 'M') + 5 * i + ' ' + (59 - v * .59).toFixed(1));
     }
     line.setAttribute('d', points.join(''));
+  }
+
+  // La carga usa el reloj del recorrido. El 024 sale primero y los demás
+  // bultos lo siguen, una vez que los dos pisos ya están separados.
+  function cargo(t) {
+    const loading = scene === 1;
+    const unloading = scene === 6;
+    if (!loading && !unloading && t !== 0 && !reduced.matches) return;
+    const loaded = loading ? ease((t - 1.35) / .85) : Number(scene > 1);
+    const drop = unloading ? ease((t - 2.45) / .95) : 0;
+    shipment.setAttribute('transform', 'translate(0 ' + (1 - loaded + drop) * 74 + ')');
+    shipment.setAttribute('opacity', loaded * clamp((1 - drop) * 2.5));
+    lab.classList.toggle('loaded', loaded > 0 && drop < 1);
+    parcels.forEach((box, i) => {
+      const out = unloading ? ease((t - 2.8 - i * .21) / .8) : 0;
+      box.setAttribute('y', 74 * out);
+      box.setAttribute('opacity', clamp((1 - out) * 2));
+    });
   }
 
   function draw() {
     const t = elapsed;
     const u = t / seconds;
-    const moving = scene === 2 || scene === 4;
-    const distance = [0, 0, ease(u) / 2, .5, .5 + ease(u) / 2, 1][scene];
+    const moving = inTransit();
+    const travel = moving ? progress(t) : 0;
+    const distance = (scene === 6 ? 1 : scene >= 3 ? .5 : 0) + travel / 2;
     route.style.setProperty('--distance', distance * 100 + '%');
     milestones.forEach((stop, i) => stop.classList.toggle('reached', distance >= i / 2));
     bars[scene].style.setProperty('--fill', u);
     // Al pasar el haz se ve el interior correspondiente, sin sustituir el vehículo.
-    const opening = scene === 0 || scene === 3;
-    const closing = scene === 1 || scene === 5;
-    const xray = opening ? ease((t - .15) / 1.7) : closing ? ease((seconds - t) / 1.4) : scene === 2 ? 0 : 1;
-    const apart = opening ? ease((t - .7) / 1.25) : closing ? ease((seconds - t - .3) / 1.3) : xray;
+    const opening = scene === 0 || scene === 3 || scene === 6;
+    const closing = scene === 1 || scene === 4 || scene === 6;
+    const revealTime = opening ? t : seconds;
+    const closeTime = closing ? seconds - t : seconds;
+    const xray = moving ? 0 : ease((revealTime - .15) / 1.7) * ease((closeTime - .18) / 1.35);
+    const apart = moving ? 0 : ease((revealTime - .7) / 1.25) * ease((closeTime - .38) / 1.15);
     reveal.setAttribute('width', 1120 * xray);
     scan.setAttribute('transform', 'translate(' + 1120 * xray + ' 0)');
     scan.style.opacity = Math.min(1, xray * 16, (1 - xray) * 16);
-    find('#casco-alto').setAttribute('transform', 'translate(0 ' + (-62 * apart) + ')');
-    const shift = 'translate(0 ' + 62 * apart + ')';
+    for (const { y, node } of plans) {
+      node.setAttribute('transform', 'translate(0 ' + y + ') scale(1 ' + (.56 + .44 * apart) + ')');
+    }
+    find('#casco-alto').setAttribute('transform', 'translate(0 ' + (-75 * apart) + ')');
+    const shift = 'translate(0 ' + 75 * apart + ')';
     find('#casco-base').setAttribute('transform', shift);
     find('.floor-light').setAttribute('transform', shift);
     find('.guides').style.opacity = apart;
     for (const wheel of wheels) {
-      const turn = moving ? -Math.round(1080 * ease(u)) : 0;
-      wheel.setAttribute('transform', 'rotate(' + turn + ' ' + wheel.x.baseVal.value + ' 301)');
+      const turn = -1080 * travel;
+      wheel.setAttribute('transform', 'rotate(' + turn + ' ' + wheel.dataset.axis + ' 315)');
     }
-    lab.classList.toggle('loaded', (scene === 1 && t > 1.35) || scene > 1 && (scene < 5 || t < 2));
+    cargo(t);
     switch (scene) {
       case 0:
-        if (sales[0]) status('Piso 1 · Viaje completo', true);
-        else if (t < 2.25) status('Piso 1 · Disponible');
-        else status('Piso 1 · Pasaje emitido', true);
+        if (sales[0]) status('Piso 2 · Viaje completo', true);
+        else if (t < 2.25) status('Piso 2 · Disponible');
+        else status('Piso 2 · Pasaje emitido', true);
         break;
       case 1:
         status(t < 1.35 ? 'Bulto identificado' : phone.hasPhoto() ? 'En bodega · Foto recibida' : 'En bodega · Puerto Montt');
         break;
       case 2:
+      case 5:
         trackSpeed(t);
-        status('En ruta a Temuco');
+        status(scene === 2 ? 'En ruta a Temuco' : 'En ruta a Santiago');
         break;
       case 3:
-        if (t < 3.25) status('Piso 1 · Disponible');
-        else status('Piso 1 · Nuevo pasaje emitido', true);
+        if (t < 3.25) status('Piso 2 · Disponible');
+        else status('Piso 2 · Nuevo pasaje emitido', true);
         break;
       case 4: {
-        const used = seats.slice(decks.upper.start - 1).filter(node => node.classList.contains('taken')).length;
+        const used = upperSeats.filter(node => node.classList.contains('taken')).length;
         status(used + ' ocupados · ' + (decks.upper.count - used) + ' disponibles');
         break;
       }
-      case 5:
-        status(t < 2 ? 'Descarga en bodega' : t < 3.8 ? 'Recibido en agencia' : 'Entregado al destinatario');
+      case 6:
+        status(t < 2.45 ? 'Bus detenido en Santiago' : t < 3.4 ? 'Descargando el envío 024'
+          : t < 4.7 ? 'Recibido en agencia' : 'Entregado al destinatario');
     }
     landscape(scene * seconds + t, distance, apart, xray);
   }
@@ -328,7 +396,7 @@ function createBlueprint(canvas) {
     ctx.clearRect(0, 0, 1120, 570);
     ctx.globalAlpha = .85 - .48 * apart;
     ctx.drawImage(relief, -665 + distance * 665, 0);
-    const floor = 450 + 62 * apart;
+    const floor = 459 + 75 * apart;
     ctx.globalAlpha = 1;
     ctx.strokeStyle = '#4bbdd038';
     ctx.beginPath();

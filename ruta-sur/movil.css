@@ -216,6 +216,16 @@
   gap: .42em;
   padding: .7em .18em .66em;
 }
+/* Tres filas a la vista. La leyenda y la compra permanecen fijas en el teléfono. */
+#mobile-travel .mobile-seats {
+  margin-block: .52em .48em;
+  padding-block: .18em;
+  max-height: calc(3 * 2.62em + 2 * .42em + .36em);
+  overflow-y: auto;
+  scroll-padding-block: .18em;
+  scrollbar-width: thin;
+  scrollbar-color: #6bbcb3 transparent;
+}
 .mobile-seats :is(button, .n96-place) {
   position: relative;
   font-weight: 680;

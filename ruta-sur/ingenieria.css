@@ -68,27 +68,19 @@
   transition: color .5s, opacity .55s;
 }
 .sample-seat.taken { color: var(--amber); }
-.sample-seat text { font-size: 15px; font-weight: 750; fill: white; }
+.sample-seat text { font-size: 22px; font-weight: 720; fill: white; }
 .sample-seat.chosen { filter: drop-shadow(0 0 8px currentColor); }
-.sample-seat.chosen > rect { fill: #03786e; stroke: white; stroke-width: 2; rx: 5px; }
-.sample-seat.chosen.taken > rect { fill: #a44916; }
-.lab[data-chapter="0"] #casco-alto .sample-seat,
-.lab[data-chapter="3"] #casco-alto .sample-seat,
-.lab[data-chapter="4"] #casco-bajo .sample-seat,
-.lab:is([data-chapter="1"],[data-chapter="5"]) .sample-seat { opacity: .45; }
-.waves, .shipment { opacity: 0; }
-.waves { color: var(--mint); }
-.lab[data-chapter="2"] .waves, .lab.playing[data-chapter="4"] .waves {
+.sample-seat.chosen text { fill: #071d2b; }
+.sample-seat:not(.chosen) > rect { display: none; }
+.lab:is([data-chapter="0"],[data-chapter="3"],[data-chapter="4"]) #casco-bajo .sample-seat,
+.lab:is([data-chapter="1"],[data-chapter="6"]) .sample-seat { opacity: .66; }
+.waves { color: var(--mint); opacity: 0; }
+.lab.in-transit .waves {
   opacity: 1;
   filter: drop-shadow(0 0 6px #45fff5);
 }
 .lab.playing .waves path { animation: transmit 1.6s ease-in-out infinite; }
 @keyframes transmit { 50% { opacity: .35; transform: translateY(-7px); } }
-.shipment {
-  transform: translateY(110px);
-  transition: opacity .55s, transform .85s cubic-bezier(.17,.76,.18,1);
-}
-.lab.loaded .shipment { opacity: 1; transform: none; }
 .lab.loaded :is(.shipment,.cargo-bay > rect) { filter: drop-shadow(0 0 5px #32e2df88); }
 .lab.playing .guides { animation: vertical-signal 1.35s linear infinite; }
 @keyframes vertical-signal { to { stroke-dashoffset: -28; } }
