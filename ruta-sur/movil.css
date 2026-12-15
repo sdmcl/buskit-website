@@ -139,8 +139,10 @@
   line-height: 1.25;
   font-variant-numeric: tabular-nums;
 }
-.fd-device, .fd-wing, .fd-edge { position: absolute; transform-style: preserve-3d; inset: 0; }
-.fd-device { will-change: transform; pointer-events: none; }
+.fd-device, .fd-overlay, .fd-wing, .fd-edge { position: absolute; transform-style: preserve-3d; inset: 0; }
+.fd-device, .fd-overlay { will-change: transform; pointer-events: none; }
+/* El aviso sigue el giro en un plano independiente del marco y la bisagra. */
+.fd-overlay { z-index: 1; }
 .fd-device :is(.fd-seats,button,a) { pointer-events: auto; }
 .fd-wing { width: 50%; }
 .fd-left { transform-origin: 100% 50%; --corners: 2.1em .16em .16em 2.1em; --inset: .54em 0 .54em .54em; }
@@ -431,7 +433,7 @@
   gap: .78em;
   border-radius: 1.14em;
   color: var(--ink);
-  background: linear-gradient(112deg,#fff, #e0fffaf7);
+  background: linear-gradient(112deg, #fff, #e0fffa);
   border: 1px solid #fff;
   box-shadow: 0 .75em 1.75em #00172169, 0 .12em .1em #94c7c4;
   pointer-events: none;

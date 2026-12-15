@@ -17,6 +17,8 @@
             <div class="cx-seats">${seats}</div>
             <div class="cx-total"><b>$18.000</b></div>
           </div>
+        </div>
+        <div class="cx-desk cx-foreground">
           <div class="cx-ticket">
             <img src="../assets/buskit-logo.svg" alt="">
             <img src="../assets/folio-09.svg" alt="">
