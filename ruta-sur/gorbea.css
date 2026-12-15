@@ -1,0 +1,42 @@
+/* La firma conserva el aspecto del texto original, también al pasar el puntero. */
+footer .origin {
+  cursor: text;
+  text-align: left;
+  user-select: text;
+  -webkit-tap-highlight-color: transparent;
+}
+footer .origin .icon { cursor: default; }
+#gorbea-relato {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#gorbea-vuelo {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  isolation: isolate;
+  overflow: hidden;
+}
+#gorbea-vuelo .gorbea-fondo { position: absolute; inset: 0; pointer-events: auto; }
+#gorbea-vuelo canvas, #avion488 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  pointer-events: none;
+}
+#gorbea-vuelo .gorbea-cielo { transform-origin: 62% 80%; }
+#avion488 {
+  width: 600px;
+  height: 340px;
+  transform-origin: 0 0;
+  overflow: visible;
+  will-change: transform;
+}
