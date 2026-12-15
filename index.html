@@ -35,7 +35,6 @@
         "contactPoint": {
           "@type": "ContactPoint",
           "contactType": "ventas",
-          "email": "pablo@bus-kit.com",
           "availableLanguage": "es",
           "url": "https://www.bus-kit.com/#contact"
         },
@@ -95,18 +94,18 @@
   <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/ruta-alma.webp" as="image">
   <link rel="preload" href="assets/atacama.webp" as="image">
-  <link rel="stylesheet" href="buskit.css?v=5e698ec15d99">
+  <link rel="stylesheet" href="buskit.css?v=a4d01da79e68">
   <noscript>
     <style>
       .products .tabs, .products .panel .visual, .products .panel figure, .scene-controls, .watch, .lab,
-      .mobile-stage, .toggle, .use-cases button, .clients button { display: none; }
+      .mobile-stage, .toggle, .use-cases button, .clients button, .contact-form { display: none; }
       .products .panel { display: block !important; margin: 3rem auto 0; max-width: 48rem; }
       .fleet .steps [hidden] { display: block !important; }
       .use-cases, .use-cases [aria-pressed=false] + p { display: block; }
       #other-logos[hidden] { display: flex !important; flex-wrap: wrap; }
     </style>
   </noscript>
-  <script src="buskit.js?v=f478a116fa88" defer></script>
+  <script src="buskit.js?v=54411559acef" defer></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -575,7 +574,7 @@
               <span>Fotos de encomiendas</span>
               <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
             </button>
-            <p><strong>En desarrollo.</strong> El equipo de bodega escanea la etiqueta y fotografía el bulto con el celular. En la agencia, la foto se consulta en la orden de flete.</p>
+            <p>El equipo de bodega escanea la etiqueta y fotografía el bulto con el celular. En la agencia, la foto se consulta en la orden de flete.</p>
           </div>
         </div>
         <div class="mobile-stage" data-nosnippet>
@@ -843,7 +842,7 @@
           </details>
           <details>
             <summary>¿Qué se puede hacer desde el celular?</summary>
-            <p>Los usuarios autorizados de una empresa pueden <a href="#convenios">emitir pasajes por convenio</a>. La función para fotografiar los bultos y adjuntar las fotos a cada <a href="#encomiendas">encomienda</a> está en desarrollo.</p>
+            <p>Los usuarios autorizados de una empresa pueden <a href="#convenios">emitir pasajes por convenio</a>. El equipo de bodega puede escanear la etiqueta de cada <a href="#encomiendas">encomienda</a> y fotografiar el bulto. La agencia puede consultar la foto en la orden de flete.</p>
           </details>
           <details>
             <summary>¿BUSKIT vende pasajes directamente a los pasajeros?</summary>
@@ -858,9 +857,9 @@
         <div>
           <h2 id="contact-title">Hablemos.</h2>
           <p class="body-lead">Cuéntanos qué necesita tu empresa. Nuestro equipo comercial te responderá al correo que indiques.</p>
-          <a class="text-link" href="mailto:pablo@bus-kit.com">pablo@bus-kit.com <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <noscript><p class="body-lead">Activa JavaScript para usar el formulario de contacto.</p></noscript>
         </div>
-        <form class="contact-form" method="post" action="mailto:pablo@bus-kit.com" enctype="text/plain" aria-labelledby="contact-title">
+        <form class="contact-form" method="dialog" data-contacto="correo" aria-labelledby="contact-title">
           <div class="fields">
             <label>Empresa<input autocomplete="organization" name="empresa" maxlength="120" required></label>
             <label>Correo de contacto<input type="email" autocomplete="email" name="correo" maxlength="254" required></label>

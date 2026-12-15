@@ -4813,7 +4813,7 @@ function createAlma(ctx) {
 
   // La portada de GitHub Pages usa el correo del visitante. El receptor HTTP
   // se conserva para las instalaciones que disponen de un servicio de envío.
-  if (form.action.startsWith('mailto:')) {
+  if (form.dataset.contacto === 'correo') {
     form.addEventListener('submit', event => {
       event.preventDefault();
       const { empresa, correo, sistema, mensaje } = form.elements;
@@ -4824,8 +4824,9 @@ function createAlma(ctx) {
         'Sistema de interés: ' + sistema.selectedOptions[0].textContent,
         '', mensaje.value.trim()
       ].join('\r\n');
-      status.textContent = 'Confirma el envío en tu aplicación de correo. Si no se abre, escribe a ' + form.action.slice(7) + '.';
-      location.href = form.action + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(texto);
+      const destino = ['pablo', 'bus-kit.com'].join('@');
+      status.textContent = 'Confirma el envío en tu aplicación de correo. Si no se abre, revisa tu aplicación de correo predeterminada.';
+      location.href = 'mailto:' + destino + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(texto);
     });
     return;
   }

@@ -826,7 +826,6 @@ h1 span { color: var(--mint); }
 .contact-form :focus-visible { outline: 2px solid var(--mint); }
 .contact-form button { justify-self: start; }
 .contact-form button:disabled { cursor: wait; opacity: .75; }
-.contact .text-link { color: var(--mint); margin-top: .85rem; }
 .contact-status { color: #cfdee3; font-size: .93rem; }
 .contact-status:empty { display: none; }
 footer .wrap, footer .wrap > * { display: flex; align-items: center; gap: .6rem; }
@@ -1612,7 +1611,6 @@ footer a .icon { transform: rotate(180deg); }
   font-size: clamp(.96rem,1.13vw,1.2rem);
   line-height: 1.55;
 }
-.use-cases strong { font-weight: 630; color: var(--ink); }
 .use-cases [aria-pressed=false] + p { display: none; }
 .mobile-stage {
   --phone-play: paused;
