@@ -82,7 +82,9 @@
           "Seguimiento del bus para pasajeros",
           "Gestión de encomiendas",
           "Convenios de transporte para empresas",
-          "Integración nativa con Transbank"
+          "Integración nativa con Transbank",
+          "Gestión móvil de ventas, reportes y flota",
+          "Desarrollo de software a medida para empresas de transporte"
         ],
         "url": "https://www.bus-kit.com/#services"
       }
@@ -94,18 +96,19 @@
   <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/ruta-alma.webp" as="image">
   <link rel="preload" href="assets/atacama.webp" as="image">
-  <link rel="stylesheet" href="buskit.css?v=a4d01da79e68">
+  <link rel="stylesheet" href="buskit.css?v=96293ca4d87e">
   <noscript>
     <style>
       .products .tabs, .products .panel .visual, .products .panel figure, .scene-controls, .watch, .lab,
-      .mobile-stage, .toggle, .use-cases button, .clients button, .contact-form { display: none; }
+      .mobile-stage, .toggle, .use-cases, .fold-play, .connection, .bespoke-stage, .clients button, .contact-form { display: none; }
       .products .panel { display: block !important; margin: 3rem auto 0; max-width: 48rem; }
       .fleet .steps [hidden] { display: block !important; }
-      .use-cases, .use-cases [aria-pressed=false] + p { display: block; }
+      .mobile .wrap, .mobile .fold-caption { display: block; }
+      .mobile .fold-caption p { visibility: visible; margin-bottom: 1rem; }
       #other-logos[hidden] { display: flex !important; flex-wrap: wrap; }
     </style>
   </noscript>
-  <script src="buskit.js?v=54411559acef" defer></script>
+  <script src="buskit.js?v=d95281be2ef4" defer></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -141,6 +144,8 @@
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7Zm0 0v6h5M8 12h7m-7 5h5"/></symbol>
     <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
     <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 6h4l1.5-2.5h5L16 6h4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5q0-2 2-2h4q2 0 2 2v2M2 12q10 3 20 0m-10 0v3"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V4m5 12V8"/></symbol>
     <symbol id="i-layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5L2 7Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
   </svg>
   <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -156,12 +161,13 @@
             <a href="#venta-a-bordo"><svg class="icon" aria-hidden="true"><use href="#i-pos"/></svg>Venta a bordo</a>
             <a href="#encomiendas"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Encomiendas</a>
             <a href="#convenios"><svg class="icon" aria-hidden="true"><use href="#i-company"/></svg>Convenios</a>
+            <a href="#a-medida"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg>Desarrollo a medida</a>
           </div>
         </details>
         <a href="#ingenieria">El bus por dentro</a>
         <a href="#seguimiento">Control de flota</a>
         <a href="#donde-viene-mi-bus">Pasajeros</a>
-        <a href="#celular">En el celular</a>
+        <a href="#celular">Gestión móvil</a>
         <a href="#integraciones">Integraciones</a>
         <a href="#about">Empresa</a>
       </nav>
@@ -281,7 +287,7 @@
       <div class="wrap">
         <div class="lab-head">
           <h2 id="lab-title">El software detrás del viaje.</h2>
-          <p><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Ruta 5 Sur <span>· Datos de ejemplo</span></p>
+          <p><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Ruta 5 Sur</p>
         </div>
         <div class="workbench" data-nosnippet>
           <div class="model">
@@ -336,7 +342,7 @@
           </div>
           <a class="text-link" href="#contact" data-consulta="flota">Consultar por control de flota <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
         </div>
-        <figure class="map" aria-label="Simulación GPS del bus 024 de Puerto Montt a Santiago con escala en Temuco">
+        <figure class="map" aria-label="Recorrido GPS del bus 024 de Puerto Montt a Santiago con escala en Temuco">
           <div class="fleet-land" aria-hidden="true">
             <img src="assets/mapa.svg" alt="" width="720" height="600">
             <div class="fleet-camera">
@@ -348,13 +354,13 @@
             </div>
           </div>
           <figcaption><svg class="icon" aria-hidden="true"><use href="#i-route"/></svg>Ruta 5 Sur</figcaption>
-          <button type="button" class="fleet-motion" aria-label="Pausar simulación" hidden>
+          <button type="button" class="fleet-motion" aria-label="Pausar recorrido GPS" hidden>
             <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
           </button>
           <div class="fleet-data">
             <div><span>Bus 024</span><strong class="fleet-status">Hacia Temuco</strong></div>
             <canvas class="fleet-graph" aria-hidden="true"></canvas>
-            <div><span>Simulación GPS</span><strong><b class="fleet-speed">84</b> km/h</strong></div>
+            <div><span>Velocidad GPS</span><strong><b class="fleet-speed">84</b> km/h</strong></div>
           </div>
         </figure>
       </div>
@@ -378,7 +384,7 @@
             Ver seguimiento en <img src="assets/etm.png" class="logo-etm" width="523" height="97" alt="ETM"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>
           </a>
         </div>
-        <figure class="boarding" aria-label="Ejemplo de seguimiento de un bus que se acerca al paradero del pasajero">
+        <figure class="boarding" aria-label="Seguimiento de un bus que se acerca al paradero del pasajero">
           <div class="boarding-view" aria-hidden="true" data-nosnippet>
             <img class="boarding-town" src="assets/paradero-etm.webp" width="1254" height="1254" loading="lazy" alt="">
             <canvas class="boarding-road" width="1254" height="1254"></canvas>
@@ -410,7 +416,7 @@
               </div>
             </div>
           </div>
-          <button class="boarding-motion circle" type="button" aria-label="Pausar seguimiento de ejemplo" hidden>
+          <button class="boarding-motion circle" type="button" aria-label="Pausar seguimiento" hidden>
             <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
           </button>
         </figure>
@@ -439,7 +445,7 @@
             <a class="text-link" href="#contact" data-consulta="pasajes">Consultar por pasajes <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
           </div>
           <div class="visual" data-nosnippet>
-            <figure class="ticket" aria-label="Pasaje de demostración">
+            <figure class="ticket" aria-label="Pasaje con origen, escala y destino">
               <div class="pass-tilt">
                 <div class="paper">
                   <div class="stub">
@@ -491,7 +497,7 @@
             </ul>
             <a class="text-link" href="#contact" data-consulta="klap">Consultar por venta a bordo <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
           </div>
-          <figure class="klap-show" aria-label="Demostración de venta a bordo en un terminal KLAP N96"></figure>
+          <figure class="klap-show" aria-label="Venta a bordo en un terminal KLAP N96"></figure>
         </article>
         <article class="panel" id="encomiendas" role="tabpanel" aria-labelledby="tab-encomiendas" hidden>
           <div class="panel-copy">
@@ -501,11 +507,11 @@
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Registra órdenes de flete y bultos.</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Prepara manifiestos y controla la recepción.</li>
               <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Consulta la custodia en agencia y la entrega.</li>
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><a class="related-demo" href="#celular" data-mobile="cargo">Ver ejemplo de fotos desde el celular <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><a class="related-demo" href="#celular" data-mobile="cargo">Ver registro fotográfico desde el celular <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></li>
             </ul>
             <a class="text-link" href="#contact" data-consulta="encomiendas">Consultar por encomiendas <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
           </div>
-          <figure class="visual parcel-show" aria-label="Ejemplo de seguimiento del envío 024 desde Puerto Montt hasta la entrega en Santiago">
+          <figure class="visual parcel-show" aria-label="Seguimiento del envío 024 desde Puerto Montt hasta la entrega en Santiago">
             <div class="parcel-scene" aria-hidden="true" data-nosnippet>
               <div class="dock"><i></i><i></i><i></i></div>
               <div class="parcel">
@@ -552,7 +558,7 @@
             </ul>
             <a class="text-link" href="#contact" data-consulta="convenios">Consultar por convenios <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
           </div>
-          <figure class="visual agreements-show" aria-label="Ejemplo de emisión de pasajes desde el portal de una empresa"></figure>
+          <figure class="visual agreements-show" aria-label="Emisión de pasajes desde el portal de una empresa"></figure>
         </article>
       </div>
     </section>
@@ -560,21 +566,26 @@
     <section id="celular" class="mobile section" aria-labelledby="mobile-title">
       <div class="wrap">
         <div class="mobile-copy">
-          <h2 id="mobile-title">BUSKIT en tu celular</h2>
-          <p class="body-lead">Nuestros complementos móviles conectan a quienes trabajan en terreno con los sistemas de tu empresa.</p>
-          <div class="use-cases" role="group" aria-label="Elige un ejemplo para probar en el celular">
-            <button type="button" data-mobile="travel" aria-pressed="true" aria-controls="mobile-travel">
-              <svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>
-              <span>Pasajes por convenio</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
-            </button>
-            <p>Los usuarios autorizados eligen asiento en el portal móvil. Al confirmar el pasaje, la agencia ve el asiento ocupado en ese tramo.</p>
-            <button type="button" data-mobile="cargo" aria-pressed="false" aria-controls="mobile-cargo">
-              <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
-              <span>Fotos de encomiendas</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg>
-            </button>
-            <p>El equipo de bodega escanea la etiqueta y fotografía el bulto con el celular. En la agencia, la foto se consulta en la orden de flete.</p>
+          <h2 id="mobile-title">Tu empresa en la palma de tu mano.</h2>
+          <p class="body-lead">Desde la gerencia hasta la bodega, cada equipo lleva BUSKIT en su celular.</p>
+          <div class="use-cases" role="group" aria-label="Funciones de gestión móvil">
+            <button type="button" data-mobile="management" aria-pressed="true" aria-controls="fold-display" aria-describedby="info-management"><svg class="icon" aria-hidden="true"><use href="#i-brief"/></svg>Gerencia</button>
+            <button type="button" data-mobile="reports" aria-pressed="false" aria-controls="fold-display" aria-describedby="info-reports"><svg class="icon" aria-hidden="true"><use href="#i-bars"/></svg>Reportes</button>
+            <button type="button" data-mobile="sales" aria-pressed="false" aria-controls="fold-display" aria-describedby="info-sales"><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>Ventas</button>
+            <button type="button" data-mobile="fleet" aria-pressed="false" aria-controls="fold-display" aria-describedby="info-fleet"><svg class="icon" aria-hidden="true"><use href="#i-bus"/></svg>Flota</button>
+            <button type="button" data-mobile="travel" aria-pressed="false" aria-controls="fold-display" aria-describedby="info-travel"><svg class="icon" aria-hidden="true"><use href="#i-company"/></svg>Convenios</button>
+            <button type="button" data-mobile="cargo" aria-pressed="false" aria-controls="fold-display" aria-describedby="info-cargo"><svg class="icon" aria-hidden="true"><use href="#i-box"/></svg>Encomiendas</button>
+          </div>
+          <div class="fold-detail">
+            <div class="fold-caption">
+              <p id="info-management">Las jefaturas ven cuánto se ha vendido en el día, cuántos pasajeros viajan y qué agencias concentran las ventas.</p>
+              <p id="info-reports">Compara las ventas de este mes con las del anterior y revisa el detalle por agencia desde el celular.</p>
+              <p id="info-sales">El equipo de ventas elige el tramo, consulta los asientos disponibles y emite el pasaje desde el celular.</p>
+              <p id="info-fleet">El equipo de tráfico sigue cada bus por GPS, revisa su avance y consulta la próxima parada.</p>
+              <p id="info-travel">Los usuarios autorizados eligen asiento y emiten pasajes por convenio. La agencia ve qué tramo quedó ocupado.</p>
+              <p id="info-cargo">Bodega escanea la etiqueta y fotografía el bulto con el celular. La agencia consulta la foto en la orden de flete.</p>
+            </div>
+            <button type="button" class="fold-play" aria-label="Pausar recorrido del celular"><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button>
           </div>
         </div>
         <div class="mobile-stage" data-nosnippet>
@@ -600,47 +611,35 @@
             </g>
             <use class="signal-pulse" href="#mobile-wave" stroke="#00847c" stroke-width="3" stroke-linecap="round"/>
           </svg>
-          <div class="phone" role="group" aria-label="Simulador de complementos móviles">
-            <div class="phone-top">
-              <img src="assets/marca.svg" width="1916" height="460" alt="BUSKIT">
-              <span>Ejemplo</span>
-            </div>
-            <div id="mobile-travel">
-              <div class="travel-heading">
-                <b>Puerto Montt <svg class="icon" aria-hidden="true"><use href="#i-next"/></svg> Santiago</b>
-                <span>08:30 · Escala en Temuco</span>
-              </div>
-              <div class="phone-body">
-                <div class="mobile-pick">
-                  <div class="deck-caption"><b>Elige asiento</b><span>Piso 2</span></div>
-                  <div class="mobile-seats" role="group" aria-label="Asientos del segundo piso para el viaje completo"></div>
-                  <div class="seat-key"><span>Libre</span><span>Ocupado</span></div>
-                </div>
-                <div class="phone-result" hidden>
-                  <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
-                  <b>Pasaje de convenio</b>
-                  <p></p>
-                  <a href="#ingenieria">Ver asiento en el bus <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
-                </div>
-                <button type="button" class="phone-action" id="book">Comprar · 03</button>
-              </div>
-            </div>
-            <div id="mobile-cargo" hidden>
-              <div class="viewfinder">
-                <img src="assets/encomiendas-buskit.webp" alt="Encomienda etiquetada en el terminal" loading="lazy">
-                <div class="focus-box" aria-hidden="true"><span></span></div>
-              </div>
-              <div class="phone-body">
-                <b>Envío 024</b>
-                <span>Puerto Montt → Santiago</span>
-                <p class="photo-hint"></p>
-                <a href="#ingenieria" hidden>Ver en bodega <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
-                <button type="button" class="phone-action" id="capture">Simular escaneo</button>
-              </div>
-            </div>
-            <span class="sr-mobile" role="status"></span>
+          <div id="fold-display" role="group" aria-label="Celular plegable" aria-describedby="info-management"></div>
+          <div class="fold-formats" role="group" aria-label="Formato de la pantalla">
+            <button type="button" data-fold="single" aria-pressed="true" aria-controls="fold-display"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 19h2"/></svg>Simple</button>
+            <button type="button" data-fold="double" aria-pressed="false" aria-controls="fold-display"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="1.5" y="3" width="21" height="18" rx="3"/><path d="M12 3v18"/></svg>Doble</button>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="conexion" class="connection" aria-labelledby="conexion-title">
+      <div class="wrap">
+        <h2 id="conexion-title">De la boletería a la gerencia. <span>Todos conectados.</span></h2>
+        <figure class="connection-stage" data-nosnippet aria-label="Una venta de Temuco a Santiago actualiza los asientos ocupados en el bus y la recaudación que ve la gerencia."></figure>
+      </div>
+    </section>
+
+    <section id="a-medida" class="bespoke section" aria-labelledby="medida-title">
+      <div class="wrap duo">
+        <div class="bespoke-copy">
+          <h2 id="medida-title">Cada empresa opera distinto. Su software también debería hacerlo.</h2>
+          <p class="body-lead">Desarrollamos software a medida para empresas de buses. Partimos de cómo trabaja tu equipo, desde el cierre de caja de una agencia hasta la recepción de un bulto en destino.</p>
+          <ul>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Conectamos BUSKIT con tus sistemas mediante API.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Automatizamos tareas y creamos reportes para tus jefaturas.</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Adaptamos las aplicaciones móviles a medida que cambia tu operación.</li>
+          </ul>
+          <a class="text-link" href="#contact" data-consulta="medida">Conversemos sobre tu proyecto <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg></a>
+        </div>
+        <figure class="bespoke-stage" data-nosnippet aria-label="BUSKIT conecta los módulos de cada empresa y transforma sus procesos en informes de ventas y registros de encomiendas."></figure>
       </div>
     </section>
 
@@ -791,7 +790,7 @@
               <text x="19" y="121" font-size="17" font-weight="650" fill="#06354a">BusKIT Bank</text>
             </svg>
           </div>
-          <figcaption aria-live="off">Ejemplo de pago en agencia con el PAX A920</figcaption>
+          <figcaption aria-live="off">Pago en agencia con el PAX A920</figcaption>
         </figure>
       </div>
       <div class="wrap duo online">
@@ -842,7 +841,11 @@
           </details>
           <details>
             <summary>¿Qué se puede hacer desde el celular?</summary>
-            <p>Los usuarios autorizados de una empresa pueden <a href="#convenios">emitir pasajes por convenio</a>. El equipo de bodega puede escanear la etiqueta de cada <a href="#encomiendas">encomienda</a> y fotografiar el bulto. La agencia puede consultar la foto en la orden de flete.</p>
+            <p>Desde el <a href="#celular">celular</a>, las jefaturas revisan las ventas y los reportes, los vendedores emiten pasajes y el equipo de tráfico sigue a la flota. También se pueden <a href="#convenios">emitir pasajes por convenio</a> y registrar fotos de <a href="#encomiendas">encomiendas</a> para consultarlas en la orden de flete.</p>
+          </details>
+          <details>
+            <summary>¿Se puede adaptar BUSKIT a mi empresa?</summary>
+            <p>Sí. El <a href="#a-medida">desarrollo a medida</a> permite conectar tus sistemas, automatizar tareas y preparar informes y aplicaciones móviles para los equipos de tu empresa.</p>
           </details>
           <details>
             <summary>¿BUSKIT vende pasajes directamente a los pasajeros?</summary>
@@ -872,6 +875,7 @@
               <option value="klap">Venta a bordo con KLAP</option>
               <option value="encomiendas">Encomiendas</option>
               <option value="convenios">Convenios</option>
+              <option value="medida">Desarrollo a medida</option>
             </select>
           </label>
           <label>Consulta<textarea name="mensaje" rows="4" maxlength="3000" required></textarea></label>
@@ -890,6 +894,7 @@
           <circle cx="26.5" cy="4" r="2.5" fill="currentColor" stroke="none"/>
         </svg>
       </span>
+      <a href="#a-medida">Desarrollo a medida</a>
       <a href="#preguntas">Preguntas frecuentes</a>
       <a href="#home">Volver al inicio <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
     </div>
