@@ -1,8 +1,8 @@
 # Recepción de consultas comerciales
 
-La portada pública en `ruta-sur/` se aloja en GitHub Pages. Con JavaScript habilitado, el botón **Enviar** prepara la consulta en la aplicación de correo del visitante. La dirección de destino se muestra en esa aplicación al confirmar el envío y se puede deducir del código del navegador. Esta modalidad no envía datos a un servidor de formularios.
+La portada pública en `ruta-sur/` se aloja en GitHub Pages. **Escribir por WhatsApp** abre el chat comercial, incluso sin JavaScript. Con JavaScript, la consulta cambia según la solución elegida y el visitante confirma el envío en WhatsApp. El código QR abre el chat general. Si cambia el número comercial, actualiza el enlace de `#whatsapp-directo` y regenera `ruta-sur/assets/qr-whatsapp.svg` con ese mismo destino.
 
-## Portada con receptor HTTP
+## Portada anterior con receptor HTTP
 
 La portada envía los campos `empresa`, `correo`, `sistema` y `mensaje` a `POST /api/contacto` dentro del mismo origen. El campo oculto `sitio_web` debe quedar vacío. El receptor entrega la consulta por SMTP y responde `200 {"recibida":true}` tras la aceptación del mensaje por el relay. Una indisponibilidad del receptor o del correo debe mostrarse como error de envío.
 

@@ -11,26 +11,6 @@
     });
   }
 
-  // La portada estática comparte un destino con el acceso directo sin JavaScript.
-  // El visitante revisa y envía el mensaje en WhatsApp.
-  if (form.dataset.contacto === 'whatsapp') {
-    const destino = document.getElementById('whatsapp-directo').href;
-    document.querySelector('.quick-chat').href = destino;
-    form.addEventListener('submit', event => {
-      event.preventDefault();
-      const { empresa, correo, sistema, mensaje } = form.elements;
-      const texto = [
-        'Hola, BUSKIT.',
-        'Empresa: ' + empresa.value.trim(),
-        'Sistema de interés: ' + sistema.selectedOptions[0].textContent,
-        ...(correo.value.trim() ? ['Correo de contacto: ' + correo.value.trim()] : []),
-        '', mensaje.value.trim()
-      ].join('\n');
-      location.assign(destino + '?text=' + encodeURIComponent(texto));
-    });
-    return;
-  }
-
   form.addEventListener('submit', async event => {
     event.preventDefault();
     if (submit.disabled) return;

@@ -1,0 +1,180 @@
+/* La ruta de Santiago termina en el chat comercial. */
+.contact.section {
+  display: grid;
+  padding: 0;
+  isolation: isolate;
+  overflow: clip;
+  background: var(--sea);
+}
+.contact .wrap, .wa-scene { grid-area: 1 / 1; }
+.contact .wrap { align-self: center; pointer-events: none; z-index: 1; }
+.wa-copy { width: 49%; padding: 4rem 0; pointer-events: auto; }
+.contact h2 { font-size: clamp(3.6rem,6.4vw,7rem); }
+.contact .body-lead { max-width: 37ch; text-wrap: pretty; }
+.wa-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1.6rem; margin-top: 2rem; }
+.direct-chat { gap: .75rem; padding-inline: 1.4rem; }
+.direct-chat .icon:first-child { width: 1.55rem; height: 1.55rem; }
+.direct-chat:hover .icon:first-child { transform: scale(1.1); }
+.direct-chat:hover .icon:last-child { transform: translate(2px,-2px); }
+.wa-show-qr { display: flex; align-items: center; min-height: 2.9rem; gap: .55rem; font-weight: 600; }
+.wa-show-qr .icon { color: var(--mint); width: 1.4rem; height: 1.4rem; }
+.wa-show-qr:hover { color: var(--mint); }
+
+.wa-scene { align-self: center; width: min(100%,126rem); margin: auto; container-type: inline-size; }
+.wa-landscape {
+  width: 100%;
+  position: relative;
+  aspect-ratio: 1817 / 866;
+  background: url("assets/santiago.webp") center / 100% 100% no-repeat;
+}
+.wa-landscape::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--sea), transparent 16%, transparent 75%, #071e2966),
+    linear-gradient(90deg, var(--sea), #071e29f2 20%, #071e29b8 40%, #071e292b 66%, #071e2900),
+    linear-gradient(180deg, #01253761, #00182817);
+}
+.wa-landscape canvas { position: absolute; bottom: 0; width: 100%; height: auto; pointer-events: none; }
+
+/* Un solo globo, con el mismo texto que se abrirá en WhatsApp. */
+.wa-bubble {
+  position: absolute;
+  inset: 11% auto auto 64%;
+  width: 28%;
+  min-height: 19%;
+  padding: 1.3cqw 1.9cqw 1.3cqw 4.65cqw;
+  display: grid;
+  align-items: center;
+  border-radius: 2cqw;
+  background: linear-gradient(130deg, #fff, #dbfffa 84%);
+  color: var(--ink);
+  font-size: 1.38cqw;
+  letter-spacing: -.025em;
+  font-weight: 585;
+  line-height: 1.26;
+  box-shadow: inset 0 2px white, inset 0 -3px 2px #57b8ac60, 0 .21cqw #75adae, 0 1.4cqw 2.3cqw #00182966;
+  transform: perspective(55cqw) rotateY(-7deg) rotateZ(-2deg);
+  transform-origin: 48% 100%;
+}
+.wa-bubble::after {
+  content: "";
+  position: absolute;
+  left: 47%;
+  bottom: -.58cqw;
+  width: 1.65cqw;
+  aspect-ratio: 1;
+  border-radius: 0 0 .35cqw;
+  background: #e0fffb;
+  transform: rotate(45deg);
+  box-shadow: .17cqw .17cqw #75adae;
+}
+.wa-emblem {
+  position: absolute;
+  left: -4cqw;
+  width: 7.45cqw;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 5%, #a2ffc6, #33e97a 28%, #08b95b 65%, #008349 97%);
+  color: white;
+  box-shadow: inset .1cqw .15cqw .16cqw #eaffffbf, inset -.2cqw -.12cqw .34cqw #00644170,
+              -.12cqw .16cqw #008c4a, -.25cqw .32cqw #007b43, -.39cqw .48cqw #00643e, -.5cqw 1cqw 1cqw #05293b50;
+  transform: perspective(22cqw) rotateY(18deg) rotateZ(-8deg);
+}
+.wa-emblem .icon { width: 70%; height: 70%; filter: drop-shadow(0 .12cqw .12cqw #075e5470); }
+.wa-beacon {
+  position: absolute;
+  top: 27%;
+  left: 78%;
+  width: 2px;
+  height: 15%;
+  background: linear-gradient(transparent, #9ffffa);
+}
+.wa-beacon::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%,50%);
+  width: .8cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 .32cqw #50e9d9, 0 0 1.5cqw .7cqw #25eadf;
+}
+.wa-typing { position: absolute; display: flex; gap: .5cqw; left: 5cqw; opacity: 0; }
+.wa-typing i { width: .76cqw; aspect-ratio: 1; border-radius: 50%; background: var(--teal); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wa-bubble { animation: wa-float 6s ease-in-out infinite; }
+  .wa-emblem { animation: wa-turn 6s ease-in-out infinite; }
+  .wa-text { animation: wa-write 12s ease-out infinite; }
+  .wa-typing { animation: wa-wait 12s linear infinite; }
+  .wa-typing i { animation: wa-dot .66s ease-in-out infinite alternate; }
+  .wa-typing i:nth-child(2) { animation-delay: -.22s; }
+  .wa-typing i:nth-child(3) { animation-delay: -.44s; }
+  .wa-scene:not(.moving) *, .wa-bubble:is(:hover,:focus-visible) { animation-play-state: paused; }
+  .wa-bubble:is(:hover,:focus-visible) :is(.wa-text,.wa-typing) { animation: none; }
+}
+@keyframes wa-float {
+  50% { transform: perspective(55cqw) translateY(-.8cqw) rotateY(5deg) rotateZ(1deg); }
+}
+@keyframes wa-turn {
+  50% { transform: perspective(22cqw) translateY(-.4cqw) rotateY(-12deg) rotateZ(5deg); }
+}
+@keyframes wa-write {
+  0%, 84%, 100% { opacity: 1; transform: none; }
+  86%, 97% { opacity: 0; transform: translateY(.45cqw); }
+}
+@keyframes wa-wait {
+  0%, 86%, 98%, 100% { opacity: 0; }
+  88%, 96% { opacity: 1; }
+}
+@keyframes wa-dot { to { transform: translateY(-.55cqw); opacity: .42; } }
+
+.wa-qr {
+  width: min(23rem,90vw);
+  padding: 2rem 1.65rem;
+  background: var(--sea);
+  border: 1px solid #ffffff47;
+  border-radius: 1.7rem;
+  text-align: center;
+  color: white;
+}
+.wa-qr::backdrop { background: #000f1ad9; backdrop-filter: blur(9px); }
+.wa-qr button { margin: -.85rem 0 .6rem auto; display: flex; }
+.wa-qr h3 { font-size: 1.55rem; letter-spacing: -.045em; }
+.wa-qr p { color: #cfdee3; margin-top: .4rem; }
+.wa-qr img { margin: 1.35rem auto 0; border-radius: .8rem; }
+html:has(.wa-qr[open]) { overflow: hidden; }
+
+@media (min-width: 126rem) {
+  .wa-scene { mask-image: linear-gradient(90deg, transparent, black 10% 96%, transparent); }
+}
+@media (max-width: 72rem) {
+  .wa-actions { gap: .65rem 1rem; }
+  .direct-chat { padding-inline: 1.05rem; gap: .6rem; }
+  .wa-copy { width: 51%; }
+}
+@media (max-width: 56rem) {
+  .contact.section { grid-template-rows: auto auto; }
+  .contact .wrap { grid-area: 1 / 1; }
+  .wa-copy { width: 100%; padding: 3.6rem 0 0; }
+  .contact h2 { font-size: clamp(3rem,10vw,5rem); }
+  .contact .body-lead { max-width: 47ch; }
+  .wa-actions { margin-top: 1.45rem; }
+  .wa-scene { grid-area: 2 / 1; width: 207%; margin: 0 0 0 -107%; }
+  .wa-landscape::before {
+    background: linear-gradient(var(--sea), #071e29b3 14%, #071e291a 50%, transparent 80%, var(--sea));
+  }
+  .wa-bubble { font-size: max(12px,1.44cqw); width: 33%; left: 61.5%; min-height: 20%; }
+}
+@media (max-width: 36rem) {
+  .wa-show-qr { display: none; }
+  .wa-actions { margin-bottom: .75rem; }
+  .direct-chat { min-height: 3.35rem; }
+  .wa-bubble { font-size: max(12px,1.61cqw); }
+}

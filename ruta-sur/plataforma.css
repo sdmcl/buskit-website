@@ -157,45 +157,6 @@
   line-height: 1.6;
 }
 .questions a { color: var(--teal); font-weight: 590; text-underline-offset: .2em; text-decoration: underline; }
-.contact {
-  background: linear-gradient(90deg, #061e2ad9, #061e2af2 65%), linear-gradient(transparent 56%, var(--sea)),
-    url("assets/santiago.webp") center / cover;
-}
-.contact .duo { align-items: start; }
-.contact h2 { font-size: clamp(3rem,6vw,7rem); }
-.direct-chat {
-  margin-top: 1.6rem;
-  color: var(--mint);
-  border: 1px solid #50e9d99e;
-  background: #50e9d90a;
-  gap: .75rem;
-  padding-inline: 1.3rem;
-}
-.direct-chat:hover { background: #50e9d926; border-color: var(--mint); }
-.direct-chat .icon:first-child { width: 1.6rem; height: 1.6rem; }
-.contact-form, .fields, .contact-form label { display: grid; gap: 1.4rem; }
-.fields { grid-template-columns: 1fr 1fr; }
-.contact-form label { min-width: 0; font-size: .97rem; font-weight: 530; gap: .55rem; }
-.contact-form :is(input,select,textarea) {
-  padding: .95rem 1.1rem;
-  width: 100%;
-  min-width: 0;
-  border-radius: .8rem;
-  border: 1px solid #aac8d66b;
-  background: #ffffff0a;
-  font-size: 1rem;
-  font-weight: 430;
-  outline-offset: 3px;
-}
-.contact-form option { color: var(--ink); }
-.contact-form textarea { resize: vertical; min-height: 7rem; }
-.contact-form :focus-visible { outline: 2px solid var(--mint); }
-.contact-form button { justify-self: start; }
-.contact-form button .icon { width: 1.45rem; height: 1.45rem; }
-.contact-form button:hover .icon { transform: scale(1.1); }
-.contact-form button:disabled { cursor: wait; opacity: .75; }
-.contact-status { color: #cfdee3; font-size: .93rem; }
-.contact-status:empty { display: none; }
 footer .wrap, footer .wrap > * { display: flex; align-items: center; gap: .6rem; }
 footer .wrap { justify-content: space-between; padding-block: 2.1rem; border-top: 1px solid #ffffff38; font-size: .95rem; }
 footer .brand { width: 7.5rem; }
@@ -223,7 +184,6 @@ footer a .icon { transform: rotate(180deg); }
   .about .duo > div:last-child { grid-row: 1; }
   .tabs { display: grid; grid-template-columns: 1fr 1fr; border-radius: 1.75rem; margin: 2rem auto 2.6rem; }
   .tabs button { justify-content: flex-start; padding-inline: 1.5rem; }
-  .contact h2 { font-size: clamp(3.2rem,10vw,5.5rem); }
   footer .wrap { flex-wrap: wrap; gap: 1.5rem; font-size: .87rem; }
   footer .origin { order: 1; width: 100%; }
 }
@@ -243,8 +203,6 @@ footer a .icon { transform: rotate(180deg); }
   .panel-copy li { font-size: .95rem; }
   .milestone p { font-size: .88rem; }
   .milestone strong { font-size: 2.35rem; }
-  .fields { grid-template-columns: minmax(0,1fr); }
-  .contact h2 { font-size: 3rem; }
   footer .origin { font-size: min(3.9vw, 1em); gap: .45em; }
   footer .brand { width: 6.5rem; }
   footer a[href="#preguntas"] { order: 2; }

@@ -110,10 +110,11 @@
   <link rel="stylesheet" href="trayectoria.css">
   <link rel="stylesheet" href="pasajeros.css">
   <link rel="stylesheet" href="recorrido.css">
+  <link rel="stylesheet" href="whatsapp.css">
   <noscript>
     <style>
       .products .tabs, .products .panel .visual, .products .panel figure, .scene-controls, .watch, .lab,
-      .mobile-stage, .toggle, .use-cases, .fold-play, .connection, .bespoke-stage, .clients button, .contact-form { display: none; }
+      .mobile-stage, .toggle, .use-cases, .fold-play, .connection, .bespoke-stage, .clients button { display: none; }
       .products .panel { display: block !important; margin: 3rem auto 0; max-width: 48rem; }
       .fleet .steps [hidden] { display: block !important; }
       .mobile .wrap, .mobile .fold-caption { display: block; }
@@ -149,7 +150,7 @@
   <script src="alma.js" defer></script>
   <script src="particulas.js" defer></script>
   <script src="recorrido.js" defer></script>
-  <script src="../contacto.js" defer></script>
+  <script src="whatsapp.js" defer></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -904,37 +905,42 @@
     </section>
 
     <section class="contact section" id="contact" aria-labelledby="contact-title">
-      <div class="wrap duo">
-        <div>
+      <div class="wrap">
+        <div class="wa-copy">
           <h2 id="contact-title">Hablemos.</h2>
-          <p class="body-lead">Cuéntanos qué necesita tu empresa. Conversa por WhatsApp con el equipo comercial de BUSKIT.</p>
-          <a class="pill direct-chat" id="whatsapp-directo" href="https://wa.me/56966488750">
-            <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
-            Abrir WhatsApp
-            <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>
+          <p class="body-lead">Cuéntanos qué necesita tu empresa de buses. El equipo de BUSKIT te orientará sobre ventas, encomiendas y control de flota.</p>
+          <div class="wa-actions">
+            <a class="pill primary direct-chat" id="whatsapp-directo" href="https://wa.me/56966488750">
+              <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
+              Escribir por WhatsApp
+              <svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>
+            </a>
+            <button class="wa-show-qr" type="button" aria-haspopup="dialog" aria-controls="wa-qr" hidden>
+              <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+                <path d="M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM15 15h2v2h-2zM21 15v2m-6 4h2m4-1v1h-1"/>
+              </svg>
+              Ver código QR
+            </button>
+          </div>
+        </div>
+      </div>
+      <div class="wa-scene">
+        <div class="wa-landscape">
+          <canvas width="1817" height="300" aria-hidden="true"></canvas>
+          <i class="wa-beacon" aria-hidden="true"></i>
+          <a class="wa-bubble" href="#whatsapp-directo" aria-label="Abrir esta consulta en WhatsApp" aria-describedby="wa-message">
+            <span class="wa-emblem"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+            <span class="wa-text" id="wa-message">Hola, quiero conocer BUSKIT para mi empresa de buses.</span>
+            <span class="wa-typing" aria-hidden="true"><i></i><i></i><i></i></span>
           </a>
         </div>
-        <form class="contact-form" method="dialog" data-contacto="whatsapp" aria-labelledby="contact-title">
-          <div class="fields">
-            <label>Empresa<input autocomplete="organization" name="empresa" maxlength="120" required></label>
-            <label>Correo (opcional)<input type="email" autocomplete="email" name="correo" maxlength="254"></label>
-          </div>
-          <label>Sistema de interés
-            <select name="sistema">
-              <option value="general">Consulta general</option>
-              <option value="flota">Control de flota</option>
-              <option value="pasajes">Venta de pasajes</option>
-              <option value="klap">Venta a bordo con KLAP</option>
-              <option value="encomiendas">Encomiendas</option>
-              <option value="convenios">Convenios</option>
-              <option value="medida">Desarrollo a medida</option>
-            </select>
-          </label>
-          <label>Consulta<textarea name="mensaje" rows="4" maxlength="3000" required></textarea></label>
-          <button class="pill primary" type="submit" aria-describedby="chat-help">Enviar <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></button>
-          <p class="contact-status" id="chat-help" role="status">Se abrirá WhatsApp con tu consulta. Revisa el mensaje y confirma el envío en el chat.</p>
-        </form>
       </div>
+      <dialog class="wa-qr" id="wa-qr" aria-labelledby="qr-title" aria-describedby="qr-instructions">
+        <button type="button" class="circle" aria-label="Cerrar código QR" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+        <h3 id="qr-title">WhatsApp de BUSKIT</h3>
+        <p id="qr-instructions">Escanea el código con la cámara de tu celular para abrir el chat.</p>
+        <img src="assets/qr-whatsapp.svg" loading="lazy" alt="Código QR de WhatsApp de BUSKIT" width="222" height="222">
+      </dialog>
     </section>
   </main>
   <footer id="footer">

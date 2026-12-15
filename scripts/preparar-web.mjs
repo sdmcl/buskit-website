@@ -23,11 +23,10 @@ assert(!html.includes('noindex'));
 assert(seo['@graph'].some(item => item['@type'] === 'WebSite' && item.url === canonical));
 const company = seo['@graph'].find(item => item['@type'] === 'Organization');
 assert.equal(company.contactPoint.url, canonical + '#contact');
-assert(html.includes('data-contacto="whatsapp"'));
-assert.match(html, /id="whatsapp-directo" href="https:\/\/wa\.me\/569(?!0{8}")\d{8}"/,
-  'Configura el número comercial de WhatsApp antes de preparar la publicación.');
-assert.doesNotMatch(html + read('llms.txt') + read('../contacto.js'), /mailto:|[\w.+-]+@bus-kit\.com/i);
-assert.match(html, /<button [^>]*type="submit"[^>]*>Enviar\s/);
+const chat = html.match(/id="whatsapp-directo" href="(https:\/\/wa\.me\/569\d{5}750)"/);
+assert(chat, 'Comprueba el WhatsApp comercial de BUSKIT.');
+assert(read('assets/qr-whatsapp.svg').includes('<title>' + chat[1] + '</title>'), 'Revisa el destino del QR comercial.');
+assert.doesNotMatch(html + read('llms.txt') + read('whatsapp.js'), /mailto:|[\w.+-]+@bus-kit\.com|<form\b|\/api\/contacto/i);
 assert(!html.includes('Demo sin envío'));
 for (const [, id] of html.matchAll(/<a\b[^>]*href="#([^"]+)"/g)) {
   assert(ids.has(id), 'Enlace interno sin destino ' + id);
