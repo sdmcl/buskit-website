@@ -132,7 +132,7 @@
       <path d="M0 -88V449" stroke="url(#pulse)" stroke-width="3"/>
     </g>`);
 
-  // Un mismo plano de asientos alimenta la demostración y el ejemplo del celular.
+  // Un mismo plano de asientos alimenta el bus y el celular.
   // El bit 1 representa Puerto Montt–Temuco y el 2, Temuco–Santiago.
   const initial = [
     2, 3, 0, 1, 0, 3, 0, 2, 1, 0, 3, 2, 0, 3, 1, 2, 2, 0, 3, 0, 1, 3, 2, 1, 0, 1, 0, 2, 0, 3, 0,
@@ -364,7 +364,7 @@
 })();
 
 // Relieve de la ruta y partículas del escáner. El desplazamiento del terreno
-// y el giro de las ruedas comparten la distancia de la misma simulación.
+// y el giro de las ruedas comparten la distancia del mismo recorrido.
 function createBlueprint(canvas) {
   const ctx = canvas.getContext('2d');
   if (!ctx) return () => {};

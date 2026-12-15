@@ -1,0 +1,290 @@
+/* Una venta enlaza tres puntos de la operación. */
+.connection {
+  color: #f6fcff;
+  background: radial-gradient(ellipse at 50% 50%, #0d3949 0, #071e29 72%);
+  padding-block: clamp(3rem, 5vw, 6rem);
+  overflow: hidden;
+}
+.connection h2 {
+  font-size: clamp(2rem, 3.4vw, 4.1rem);
+  text-align: center;
+  font-weight: 590;
+  line-height: 1.09;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.connection h2 span { color: var(--mint); }
+.connection-stage {
+  position: relative;
+  margin-top: clamp(1.5rem, 2.5vw, 3rem);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  isolation: isolate;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.connection-stage::before, .connection-stage canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.connection-stage::before {
+  content: "";
+  background: radial-gradient(circle, #aaf5ff35 .65px, transparent .9px) 50% 50% / 14px 14px;
+  mask-image: radial-gradient(ellipse at 50% 36%, black 26%, transparent 70%);
+}
+.cx-stop { text-align: center; }
+.cx-model {
+  position: relative;
+  height: 204em;
+  font-size: clamp(.67px, .091vw, 1.48px);
+  display: grid;
+  place-items: center;
+  perspective: 650em;
+}
+.cx-model::before {
+  content: "";
+  position: absolute;
+  width: 200em;
+  height: 50em;
+  background: radial-gradient(ellipse, #03101b 20%, #44e7ff22 46%, transparent 71%);
+  bottom: -2em;
+  transform: rotateX(58deg);
+}
+.cx-detail {
+  margin-top: 1rem;
+  font-size: clamp(.95rem, 1.18vw, 1.28rem);
+  color: var(--mint);
+  font-weight: 580;
+  letter-spacing: -.02em;
+}
+.cx-detail strong {
+  display: block;
+  margin-block: .17em;
+  color: #fff;
+  font-weight: 620;
+  letter-spacing: -.048em;
+  font-size: clamp(1.65rem, 2.5vw, 3rem);
+}
+.cx-detail strong b { font-weight: inherit; }
+.cx-detail span { font-size: .94em; color: #bed3db; font-weight: 480; }
+
+/* Terminal de boletería y pasaje que se desprende de la pantalla. */
+.cx-desk, .cx-fold {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: translateY(-7em) rotateX(-7deg) rotateY(23deg);
+  animation: cx-hover 8.2s ease-in-out infinite paused;
+}
+.cx-running :is(.cx-desk,.cx-fold) { animation-play-state: running; }
+@keyframes cx-hover {
+  0%, 100% { translate: 0 3em; }
+  50% { translate: 0 -6em; }
+}
+.cx-desk { width: 205em; height: 147em; }
+.cx-monitor {
+  position: relative;
+  height: 122em;
+  padding: 11em 14em;
+  border-radius: 10em;
+  background:
+    linear-gradient(120deg, #c8f6ff29, transparent 58%),
+    linear-gradient(190deg, #163e59, #062033);
+  border: 4em solid #07151c;
+  box-shadow: 0 0 0 1.5em #a6bdc9, -2em 1em 0 1.5em #718c9a, -5em 2em 0 1.5em #34475a;
+}
+.cx-monitor img { width: 52em; }
+.cx-seats {
+  display: grid;
+  grid-template-columns: repeat(5, 12em);
+  grid-auto-rows: 10em;
+  gap: 3em;
+  margin-top: 10em;
+}
+.cx-seats i {
+  border-radius: 2em;
+  background: #bccbd7;
+  box-shadow: inset 0 -2em 0 #6d95ab;
+}
+.cx-seats i:nth-child(n+11) { translate: 0 4em; }
+.cx-seats .cx-open { background: #298383; box-shadow: inset 0 -2em 0 #084c54; }
+.cx-seats .cx-nine { background: var(--mint); box-shadow: 0 0 8em #5cf7e7; }
+.cx-total {
+  position: absolute;
+  right: 14em;
+  top: 34em;
+  border-top: 2em solid #84b6ca85;
+  width: 74em;
+  padding-top: 5em;
+  color: white;
+}
+.cx-total b { font-size: 16em; letter-spacing: -.06em; }
+.cx-stand {
+  position: absolute;
+  inset: 110em 81em -4em;
+  background: linear-gradient(#121f30, #94a5b6 85%);
+  transform: translateZ(-12em) rotateX(-24deg);
+  transform-style: preserve-3d;
+}
+.cx-stand::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -22em;
+  width: 88em;
+  height: 45em;
+  border-radius: 4em;
+  background: linear-gradient(115deg, #d7e4ee, #778b9c 35%, #cadbea);
+  box-shadow: 0 2em 0 2em #44546b;
+  transform: rotateX(112deg);
+  transform-origin: bottom;
+}
+.cx-ticket {
+  position: absolute;
+  left: 108em;
+  top: 88em;
+  width: 118em;
+  height: 58em;
+  border-radius: 6em;
+  background: linear-gradient(90deg, #f9feff 69%, #50e9d9 69%);
+  box-shadow: 0 5em 15em #00172a85;
+  transform: translate3d(0,-19em,1em) scale(.6);
+  opacity: 0;
+  transition: transform .62s cubic-bezier(.17,.91,.28,1.2), opacity .28s;
+}
+.cx-paid .cx-ticket { opacity: 1; transform: translate3d(7em,0,36em) rotateY(-32deg) rotateZ(-5deg); }
+.cx-ticket img { position: absolute; left: 10em; width: 59em; top: 13em; }
+.cx-ticket img + img { top: 33em; height: 12em; }
+.cx-ticket b {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 0 0 0 69%;
+  color: var(--ink);
+  font-size: 21em;
+  letter-spacing: -.04em;
+  border-left: 1px dashed #329389;
+}
+
+/* El punto de luz se fija a la ventana del segundo piso. */
+.cx-coach {
+  width: 278em;
+  position: relative;
+  transform: translateY(22em) rotateY(-14deg);
+}
+.cx-coach img { width: 100%; filter: drop-shadow(0 6em 5em #00141f); }
+.cx-marker {
+  position: absolute;
+  left: 36%;
+  bottom: 129%;
+  font-size: 19em;
+  font-weight: 740;
+  letter-spacing: -.04em;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  height: 1.85em;
+  width: 2.55em;
+  border-radius: .5em;
+  color: white;
+  border: 1px solid #a8dfef70;
+  background: #0c2d3d;
+  transition: background .35s, color .35s, box-shadow .35s;
+}
+.cx-marker::before, .cx-marker::after {
+  content: "";
+  position: absolute;
+  background: #9dd5e0;
+  top: 100%;
+  width: 1px;
+  height: 2.25em;
+}
+.cx-marker::after {
+  margin-top: 2em;
+  width: .5em;
+  height: .5em;
+  border-radius: 100%;
+}
+.cx-seated .cx-marker, .cx-seated .cx-marker::after {
+  background: var(--mint);
+  color: var(--sea);
+  box-shadow: 0 0 1.1em #50e9d980;
+}
+.cx-seated .cx-marker::after { box-shadow: 0 0 0 .32em #50e9d95e, 0 0 1em .25em #50e9d9; }
+
+/* Informe móvil en dos paneles unidos por la bisagra. */
+.cx-fold {
+  width: 148em;
+  height: 152em;
+  transform: translateY(-3em) rotateX(-7deg) rotateY(-17deg) rotateZ(5deg);
+  animation-delay: -3.2s;
+}
+.cx-leaf {
+  width: 50%;
+  height: 100%;
+  border: 4em solid #020a13;
+  border-right-width: 1em;
+  border-radius: 10em 1em 1em 10em;
+  background: linear-gradient(120deg, #365978, #0f374b 62%, #061626);
+  position: absolute;
+  box-shadow: 0 0 0 1em #c2dfef, 1em 2em 0 2em #496378;
+  transform-origin: right;
+  transform: rotateY(16deg);
+}
+.cx-leaf + .cx-leaf {
+  inset: 0 0 0 auto;
+  background: linear-gradient(125deg, #091c29, #103d54 27%, #145365);
+  border-radius: 1em 10em 10em 1em;
+  border-width: 4em 4em 4em 1em;
+  box-shadow: 0 0 0 1em #c2dfef, 2em 1em 0 1em #92b0c1, 4em 2em 0 1em #314256;
+  transform-origin: left;
+  transform: rotateY(-16deg);
+  transition: transform .65s;
+}
+.cx-reported .cx-leaf + .cx-leaf { transform: rotateY(-6deg); }
+.cx-leaf img { width: 47em; margin: 14em auto 19em; }
+.cx-leaf svg { width: 52em; }
+.cx-leaf + .cx-leaf svg { width: 58em; margin-top: 22em; }
+.cx-leaf + .cx-leaf::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 5em;
+  width: 5em;
+  height: 5em;
+  background: #05121d;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1em #a5e1e944;
+}
+.cx-notice {
+  position: absolute;
+  bottom: 13em;
+  left: -9em;
+  border-radius: 6em;
+  background: var(--mint);
+  color: var(--sea);
+  padding: 6em 11em;
+  box-shadow: 0 4em 18em #0524327d;
+  transform: translate3d(0,13em,20em);
+  opacity: 0;
+  transition: transform .53s cubic-bezier(.17,.91,.28,1.2), opacity .32s;
+}
+.cx-notice b { font-size: 17em; letter-spacing: -.04em; }
+.cx-reported .cx-notice { opacity: 1; transform: translate3d(0,0,38em) rotateY(22deg) rotateZ(-4deg); }
+
+@media (max-width: 730px) {
+  .connection .wrap { max-width: 29rem; }
+  .connection h2 { text-align: left; font-size: clamp(1.85rem, 6.9vw, 2.35rem); }
+  .connection h2 span { display: block; }
+  .connection-stage { grid-template-columns: 100%; gap: 1.75rem; }
+  .cx-stop { display: grid; grid-template-columns: 46% 54%; align-items: center; text-align: left; }
+  .cx-model { font-size: min(.14vw, .74px); text-align: center; }
+  .cx-detail { padding-left: 6%; margin-top: 0; font-size: clamp(.85rem, 3.82vw, 1.1rem); }
+  .cx-detail strong { font-size: clamp(1.38rem, 6.1vw, 1.85rem); }
+  .cx-ticket { left: 93em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .connection-stage * { transition: none; animation: none; }
+}

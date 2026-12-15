@@ -77,7 +77,7 @@
           <div class="n96-sales">
             <div class="phone-top">
               <img src="assets/marca.svg" alt="">
-              <span>Ejemplo</span>
+              <span>A bordo</span>
             </div>
             <div class="travel-heading">
               <b>Castro <svg class="icon"><use href="#i-next"/></svg> Puerto Montt</b>
@@ -99,7 +99,7 @@
             <strong>$10.000</strong>
             <span>Castro → Puerto Montt</span>
             <span>Asiento 09 · 06:20</span>
-            <small>Venta de ejemplo</small>
+            <small>Pasaje emitido</small>
           </div>
         </div>
         <div class="n96-lens"></div>

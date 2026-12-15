@@ -1,4 +1,4 @@
-// Recorrido de ejemplo. Los datos se mantienen dentro de la ilustración.
+// Convenios. Los datos se mantienen dentro de la ilustración.
 (() => {
   const stage = document.querySelector('.agreements-show');
   if (!stage) return;
@@ -25,7 +25,7 @@
           <div class="cv-screen">
             <div class="cv-head">
               <img src="assets/marca.svg" alt="">
-              <span>${icon('company')}Empresa de ejemplo</span>
+              <span>${icon('company')}Portal empresa</span>
             </div>
             <div class="cv-trip">
               <b>Viajes del equipo</b>

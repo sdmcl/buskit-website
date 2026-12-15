@@ -257,7 +257,7 @@ function montarMapaFlota(map, recorrido = false) {
   }
   function sync() {
     cancelAnimationFrame(frame);
-    const label = paused ? 'Reproducir simulación' : 'Pausar simulación';
+    const label = paused ? 'Reproducir recorrido GPS' : 'Pausar recorrido GPS';
     toggle.setAttribute('aria-label',label);
     toggle.title = label;
     toggle.querySelector('use').setAttribute('href',paused ? '#i-play' : '#i-pause');

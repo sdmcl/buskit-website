@@ -1,0 +1,228 @@
+.bespoke {
+  overflow: hidden;
+  background: radial-gradient(ellipse 40% 48% at 74% 55%, #b7ebe8aa, transparent), var(--paper);
+}
+.bespoke-copy h2 { font-size: clamp(2.5rem, 3.56vw, 4.25rem); }
+.bespoke-copy ul { list-style: none; padding: 0; margin-top: 1.4rem; }
+.bespoke-copy li { display: flex; gap: .7rem; margin-top: .65rem; }
+.bespoke-copy .icon { color: var(--teal); }
+.bespoke-copy li .icon { margin-top: .2em; width: 1.1em; height: 1.1em; stroke-width: 2.3; }
+.bespoke-stage {
+  --bm-motion: paused;
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  aspect-ratio: 1.1;
+  isolation: isolate;
+  user-select: none;
+  pointer-events: none;
+}
+.bespoke-stage:empty { display: none; }
+.bespoke-stage.bm-playing { --bm-motion: running; }
+.bm-scene {
+  position: absolute;
+  inset: 0;
+  perspective: 180cqw;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+}
+
+/* Circuitos en el plano de la placa, con los contactos por encima. */
+.bm-board {
+  position: absolute;
+  inset: 57% 0 auto;
+  height: 35cqw;
+  transform-style: preserve-3d;
+  transform: rotateX(48deg) rotateZ(-8deg);
+}
+.bm-board::before {
+  content: "";
+  position: absolute;
+  inset: -38% -12%;
+  background: radial-gradient(#2a807874 .14cqw, transparent .18cqw) center / 2.5cqw 2.5cqw;
+  mask-image: radial-gradient(ellipse, black 25%, transparent 70%);
+}
+.bm-board > svg { position: absolute; width: 100%; height: 100%; stroke: #70b0b2; stroke-width: 2; fill: none; }
+.bm-signal {
+  stroke: #008476;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 6 94;
+  animation: bm-current 2s linear infinite var(--bm-motion);
+}
+@keyframes bm-current { to { stroke-dashoffset: -100; } }
+.bm-chip, .bm-module {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(140deg, #fff, #d9edee);
+  border-radius: 3cqw;
+  border: .25cqw solid #fff;
+  box-shadow: 0 .5cqw #c7d8da, 0 1cqw #92afb5, 0 1.25cqw #62838b, 0 2.4cqw 2cqw #072a3e38;
+  transform: translateZ(1cqw);
+}
+.bm-module {
+  width: 14%;
+  height: 40%;
+  color: var(--teal);
+  animation: bm-plug 16s ease-in-out infinite var(--bm-motion);
+}
+.bm-module::before {
+  content: "";
+  position: absolute;
+  inset: -.02cqw;
+  border-radius: inherit;
+  background: var(--mint);
+  box-shadow: 0 0 2cqw #22e1d4aa;
+  opacity: 0;
+  animation: bm-active 16s ease-in-out infinite var(--bm-motion);
+}
+.bm-module:is(.bm-box, .bm-camera), .bm-module:is(.bm-box, .bm-camera)::before { animation-delay: -8s; }
+.bm-module .icon { position: relative; width: 7cqw; height: 7cqw; stroke-width: 1.7; }
+@keyframes bm-plug {
+  0%, 26%, 90%, 100% { transform: translateZ(1cqw); }
+  33%, 82% { transform: translateZ(3cqw); }
+}
+@keyframes bm-active {
+  0%, 26%, 90%, 100% { opacity: 1; }
+  33%, 82% { opacity: 0; }
+}
+.bm-ticket { left: 14.5%; top: -2%; }
+.bm-company { left: 5.7%; bottom: -3.4%; }
+.bm-box { right: 14.5%; top: -2%; }
+.bm-camera { right: 5.7%; bottom: -3.4%; }
+.bm-chip {
+  inset: 19% 32%;
+  transform: translateZ(4cqw);
+  border: .22cqw solid #84aab6;
+  background: linear-gradient(140deg, #447184, #122e40 30%, #051822 86%, #3f596a);
+  box-shadow: inset 0 0 0 .48cqw #112836, inset 0 0 0 .65cqw #658999,
+              0 .55cqw #132937, 0 .85cqw #9bfff4, 0 1.5cqw #17d1c3, 0 1.8cqw #02746b,
+              0 2.6cqw #264857, 0 3.1cqw #081e28, 0 4.2cqw 4cqw #214b5499, 0 1.1cqw 5cqw #56fff4;
+}
+.bm-chip img { width: 74%; transform: scaleY(1.18); }
+.bm-projector {
+  position: absolute;
+  inset: 38% 21% 30%;
+  background: linear-gradient(transparent, #25eee44a 75%, #6ef8f193);
+  clip-path: polygon(0 0,100% 0,69% 94%,31% 100%);
+  mask-image: linear-gradient(transparent, black 25% 87%, transparent);
+}
+.bm-projector i {
+  position: absolute;
+  width: .6cqw;
+  height: .6cqw;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 .6cqw .22cqw #14e8dc;
+  animation: bm-rise 1.72s linear infinite var(--bm-motion);
+}
+@keyframes bm-rise {
+  0% { transform: translateY(31cqw); opacity: 0; }
+  15%,65% { opacity: 1; }
+  100% { transform: translateY(0); opacity: 0; }
+}
+
+/* La pantalla se inclina y un barrido revela el nuevo módulo. */
+.bm-display {
+  position: absolute;
+  inset: 5% 11% auto;
+  height: 43cqw;
+  padding: 1.3cqw;
+  transform: rotateX(6deg) rotateY(14deg) rotateZ(-4deg);
+  background: linear-gradient(128deg, #536971, #0b202a 20%, #041721 68%, #334854);
+  border: .17cqw solid #718b97;
+  border-radius: 3cqw;
+  box-shadow: 0 0 0 .19cqw #f6ffff, .2cqw .33cqw #92a8b4, .46cqw .56cqw #506b75,
+              .75cqw .81cqw #304c56, 1.8cqw 3cqw 5cqw #24465947;
+  animation: bm-float 8s ease-in-out infinite var(--bm-motion);
+}
+@keyframes bm-float {
+  50% { transform: translateY(-1.6cqw) rotateX(1deg) rotateY(7deg) rotateZ(-3deg); }
+}
+.bm-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 1.9cqw;
+  overflow: hidden;
+  background: linear-gradient(125deg, #184555, #082531 50%, #0c3344);
+  color: #fff;
+}
+.bm-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(111deg, #e7ffff0d 16%, transparent 38% 76%, #c6fff809 76.1%);
+}
+.bm-report, .bm-reception, .bm-code { position: absolute; inset: 0; padding: 4.3cqw; }
+.bm-glass b { font-size: 4.7cqw; font-weight: 600; letter-spacing: -.045em; }
+.bm-report { animation: bm-report 16s infinite var(--bm-motion); }
+.bm-report div {
+  display: grid;
+  grid-template-columns: 19cqw 1fr 15cqw;
+  gap: 2cqw;
+  align-items: center;
+  margin-top: 4cqw;
+  font-size: 2.92cqw;
+}
+.bm-report i {
+  height: 2.2cqw;
+  background: linear-gradient(90deg, #06a4a1, var(--mint));
+  border-radius: .47cqw;
+  transform-origin: left;
+  animation: bm-grow 16s ease-out infinite var(--bm-motion);
+}
+.bm-report strong { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+.bm-reception { opacity: 0; animation: bm-report 16s -8s infinite var(--bm-motion); }
+.bm-reception > div { margin-top: 3.4cqw; display: flex; gap: 4cqw; align-items: center; font-size: 3cqw; }
+.bm-reception img { width: 29cqw; height: 22cqw; border-radius: 1.3cqw; object-fit: cover; }
+.bm-reception strong { font-size: 3.9cqw; }
+.bm-reception span { display: flex; gap: 1cqw; align-items: center; margin-top: 2cqw; }
+.bm-reception .icon { width: 3.6cqw; height: 3.6cqw; color: var(--mint); }
+.bm-code {
+  background: #071e29;
+  display: grid;
+  align-items: center;
+  font: 3.35cqw/1.75 Consolas, monospace;
+  color: #94ffec;
+  transform: translateY(101%);
+  animation: bm-rule 8s ease-in-out infinite var(--bm-motion);
+}
+.bm-code::before, .bm-code::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: .3cqw;
+  background: white;
+  box-shadow: 0 0 1.6cqw .48cqw #1be9dd;
+}
+.bm-code::after { inset: auto 0 0; }
+.bm-code em { color: #ffca88; font-style: normal; }
+.bm-code span { grid-area: 1/1; animation: bm-rule-text 16s step-end infinite var(--bm-motion); }
+.bm-code span + span { animation-delay: -8s; }
+@keyframes bm-report { 0%, 38%, 100% { opacity: 1; } 39%, 89% { opacity: 0; } 90% { opacity: 1; } }
+@keyframes bm-rule-text { 0% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes bm-rule {
+  0%, 58% { transform: translateY(112%); }
+  69%, 87% { transform: translateY(0); }
+  98%, 100% { transform: translateY(-112%); }
+}
+@keyframes bm-grow { 0%, 42%, 100% { transform: scaleX(1); } 46%, 93% { transform: scaleX(0); } }
+@container (max-width: 26rem) {
+  .bm-display { inset: 1% 6% auto; height: 45.5cqw; }
+  .bm-report div { font-size: 3.58cqw; grid-template-columns: 23cqw 1fr 18cqw; }
+  .bm-reception > div { font-size: 3.64cqw; gap: 3cqw; }
+  .bm-code { font-size: 3.88cqw; }
+}
+@media (max-width: 56rem) {
+  .bespoke { background: radial-gradient(ellipse 76% 35% at 50% 54%, #b7ebe8aa, transparent), var(--paper); }
+  .bespoke .duo { row-gap: 0; }
+  .bespoke-copy { display: contents; }
+  .bespoke-copy .text-link { justify-self: start; }
+  .bespoke-stage { grid-row: 3; max-width: 40rem; justify-self: center; margin-top: 1.9rem; }
+}
+@media (max-width: 36rem) {
+  .bespoke-copy li { font-size: .95rem; }
+  .bespoke-stage { width: 108%; }
+}

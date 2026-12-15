@@ -1,4 +1,4 @@
-// Recorrido de ejemplo a escala. Ningún dato del pasajero sale de la maqueta.
+// Recorrido a escala. Ningún dato del pasajero sale de la maqueta.
 function montarParadero(figure, recorrido = false) {
   const get = selector => figure.querySelector(selector);
   const canvas = get('.boarding-road');
@@ -140,7 +140,7 @@ function montarParadero(figure, recorrido = false) {
     ctx.clearRect(0,0,canvas.width,canvas.height);
     city(t);
     location(t,here);
-    // El boleto gira mientras la siguiente demostración vuelve a empezar.
+    // El boleto gira mientras el recorrido vuelve a empezar.
     ctx.save();
     ctx.globalAlpha = ease(t/.58)*ease((duration-t)/.66);
     signal(t,progress);
@@ -165,7 +165,7 @@ function montarParadero(figure, recorrido = false) {
   }
   function sync() {
     cancelAnimationFrame(frame);
-    pause.setAttribute('aria-label', paused ? 'Reanudar seguimiento de ejemplo' : 'Pausar seguimiento de ejemplo');
+    pause.setAttribute('aria-label', paused ? 'Reanudar seguimiento' : 'Pausar seguimiento');
     get('.boarding-motion use').setAttribute('href', paused ? '#i-play' : '#i-pause');
     if (!visible || document.hidden || tour.open || paused) return;
     last = rendered = performance.now();

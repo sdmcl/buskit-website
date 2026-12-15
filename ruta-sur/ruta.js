@@ -158,7 +158,7 @@
     });
   });
 
-  // Enlaces directos a cada paisaje (por ejemplo, index.html#chiloe).
+  // Enlaces directos a cada paisaje.
   const landscapes = scenes.map(scene => '#' + scene.dataset.city.toLowerCase()
     .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll(' ', '-'));
   function openSection(hash) {
