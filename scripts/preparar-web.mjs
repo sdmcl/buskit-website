@@ -22,8 +22,9 @@ assert(html.includes('name="robots" content="index,follow,'));
 assert(!html.includes('noindex'));
 assert(seo['@graph'].some(item => item['@type'] === 'WebSite' && item.url === canonical));
 const company = seo['@graph'].find(item => item['@type'] === 'Organization');
-assert(html.includes('href="mailto:' + company.contactPoint.email + '"'));
-assert(html.includes('action="mailto:' + company.contactPoint.email + '"'));
+assert.equal(company.contactPoint.url, canonical + '#contact');
+assert(html.includes('data-contacto="correo"'));
+assert.doesNotMatch(html + read('llms.txt'), /mailto:|[\w.+-]+@bus-kit\.com/i);
 assert.match(html, /<button [^>]*type="submit"[^>]*>Enviar\s/);
 assert(!html.includes('Demo sin envío'));
 for (const [, id] of html.matchAll(/<a\b[^>]*href="#([^"]+)"/g)) {

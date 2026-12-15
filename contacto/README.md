@@ -1,6 +1,6 @@
 # Recepción de consultas comerciales
 
-La portada pública en `ruta-sur/` se aloja en GitHub Pages. Su botón **Enviar** prepara un correo dirigido a `pablo@bus-kit.com` con los datos del formulario. El visitante confirma el envío en su aplicación de correo. La dirección también está visible como enlace directo. Esta modalidad no envía datos a un servidor de formularios.
+La portada pública en `ruta-sur/` se aloja en GitHub Pages. Con JavaScript habilitado, el botón **Enviar** prepara la consulta en la aplicación de correo del visitante. La dirección de destino se muestra en esa aplicación al confirmar el envío y se puede deducir del código del navegador. Esta modalidad no envía datos a un servidor de formularios.
 
 ## Portada con receptor HTTP
 

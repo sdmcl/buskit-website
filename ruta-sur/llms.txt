@@ -9,7 +9,7 @@
 - [Venta a bordo](https://www.bus-kit.com/#venta-a-bordo) desde el terminal KLAP N96 con una caja por bus.
 - [Encomiendas](https://www.bus-kit.com/#encomiendas) con registro de bultos, custodia y entrega.
 - [Convenios](https://www.bus-kit.com/#convenios) para empresas que emiten pasajes para su personal.
-- [Complementos móviles](https://www.bus-kit.com/#celular) para emitir pasajes por convenio. El registro fotográfico de encomiendas está en desarrollo.
+- [Complementos móviles](https://www.bus-kit.com/#celular) para emitir pasajes por convenio, escanear etiquetas y fotografiar encomiendas. La agencia puede consultar las fotos en la orden de flete.
 - [Integraciones](https://www.bus-kit.com/#integraciones) con Transbank, recorrido.cl y kupos.cl.
 
 ## Seguimiento para pasajeros
@@ -21,4 +21,4 @@
 
 - [Trayectoria de BUSKIT](https://www.bus-kit.com/#about)
 - [Preguntas frecuentes](https://www.bus-kit.com/#preguntas)
-- [Contacto comercial](https://www.bus-kit.com/#contact) para empresas de transporte. El correo de ventas de BUSKIT es pablo@bus-kit.com. Para comprar, cambiar o devolver un pasaje se debe contactar a la empresa de transporte o al portal de venta.
+- [Formulario de contacto comercial](https://www.bus-kit.com/#contact) para empresas de transporte. Para comprar, cambiar o devolver un pasaje se debe contactar a la empresa de transporte o al portal de venta.
