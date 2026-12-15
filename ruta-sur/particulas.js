@@ -143,8 +143,15 @@
       }
     }
     layer.hills = sample(layer.curve);
-    layer.asphalt = sample(layer.road);
-    layer.small = sample(layer.near);
+    if (layer.effect === effects.Santiago) {
+      // El carril visible queda por delante de la sombra del bus. El segundo
+      // trazado sigue la línea blanca desde la curva hasta el primer plano.
+      layer.asphalt = sample('M1880 654C1680 677 1520 730 1280 735S982 694 690 733S330 804 170 896');
+      layer.stripe = sample('M1880 663C1615 693 1270 769 918 902');
+    } else {
+      layer.asphalt = sample(layer.road);
+      layer.small = sample(layer.near);
+    }
     return layer;
   }
 
@@ -204,6 +211,48 @@
       spark(x + Math.cos(s) * reach * .15, y + point.spread * reach + 9 * Math.sin(s),
         1.5 + point.size * point.size * 5, fade * (.44 + .33 * Math.sin(s)), backdrop);
     }
+  }
+
+  // Dos corrientes a distinta profundidad. La luz viaja por la trama de
+  // puntos con el reloj del bus, incluso después de pausar y reanudar.
+  function santiagoRoad(time) {
+    const small = mobile.matches;
+    const columns = small ? 164 : 222;
+    backdrop.save();
+    backdrop.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < columns; i++) {
+      const u = (i / columns + time * .087) % 1;
+      const { x, y } = position(layer.asphalt, u);
+      if ((small && x < framing.left - 60) || x > framing.right + 60) continue;
+      const depth = .55 + .8 * u;
+      const fade = Math.min(1, u * 19, (1 - u) * 6);
+      const phase = 19 * u - time * 1.41;
+      const pulse = (.5 + .5 * Math.cos(phase - time * 1.4)) ** 5;
+      const radius = (small ? 4.6 : 3.1) * (.84 + .52 * depth);
+      for (let j = -6; j <= 6; j++) {
+        const v = j / 6;
+        const wave = Math.sin(phase + v * 1.8);
+        const dx = depth * (v * 10 + wave * 4);
+        const dy = depth * (v * 20 + wave * 11 + 4 * Math.sin(phase * 1.7 - v));
+        const shimmer = Math.sin(i * 13.7 + j * 7.3 + time * 2);
+        const shine = .75 + .23 * Math.cos(phase + v * 3.4) + .18 * shimmer;
+        // Despeja los controles del recorrido en las pantallas más estrechas.
+        const clearance = small ? clamp((763 - y - dy) / 31) : 1;
+        spark(x + dx, y + dy, radius * (1 + .24 * pulse + .17 * shimmer),
+          fade * clearance * (shine + pulse * .46) * (1 - .42 * v * v), backdrop);
+      }
+    }
+    for (const p of dust) {
+      const edge = p.size > .65;
+      const u = (p.u + time * (.066 + p.size * .051)) % 1;
+      const { x, y } = position(edge ? layer.stripe : layer.asphalt, u);
+      const flicker = .5 + .5 * Math.sin(p.phase + time * 2.3);
+      const fade = Math.min(1, u * 14, (1 - u) * 7);
+      const dy = p.spread * (edge ? 13 : 86) + 5 * Math.sin(p.phase + time);
+      const r = (small ? 1.35 : 1) * (1.5 + 4.4 * flicker ** 2);
+      spark(x, y + dy, r, fade * (.16 + .74 * flicker), backdrop);
+    }
+    backdrop.restore();
   }
 
   const scenery = canvas.parentElement;
@@ -380,7 +429,8 @@
     trailTime = time;
     backdrop.clearRect(0, 0, lights.width, lights.height);
     traceRoad(layer.hills, time, true);
-    traceRoad(mobile.matches ? layer.small : layer.asphalt, time, false);
+    if (layer.stripe) santiagoRoad(time);
+    else traceRoad(mobile.matches ? layer.small : layer.asphalt, time, false);
     if (layer.effect) {
       backdrop.save();
       backdrop.globalAlpha = 1;
