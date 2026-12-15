@@ -1,0 +1,197 @@
+/* Acceso directo al seguimiento desde la barra principal. */
+@media (min-width: 62rem) and (max-width: 83rem) {
+  #menu { font-size: clamp(.8rem, 1.15vw, .96rem); gap: clamp(.63rem, 1.13vw, 1.3rem); }
+}
+@media (min-width: 62rem) and (max-width: 68rem) {
+  .talk { padding-inline: .85rem; font-size: .88rem; gap: .45rem; }
+  .brand { width: 7.3rem; }
+}
+.passenger {
+  background: radial-gradient(ellipse at 27% 50%, #06364a, transparent 57%), #031b28;
+  color: #f7ffff;
+  padding-block: clamp(2.8rem, 4vw, 5rem);
+  overflow: hidden;
+}
+.passenger-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr);
+  gap: 6%;
+  align-items: center;
+}
+.passenger-copy { grid-column: 2; padding-block: 1rem; }
+.passenger-label {
+  display: flex;
+  gap: .65em;
+  align-items: center;
+  color: var(--mint);
+  font-weight: 620;
+  font-size: clamp(.95rem,1.12vw,1.18rem);
+  margin-bottom: 1.1em;
+}
+.passenger-label .icon, .passenger-facts .icon { width: 1.42em; height: 1.42em; color: var(--mint); }
+.passenger h2 span { display: block; color: var(--mint); }
+.passenger .body-lead { max-width: 40ch; color: #c1d7e0; }
+.passenger-facts {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  gap: 1.1em;
+  max-width: 44ch;
+  font-size: clamp(.98rem,1.12vw,1.15rem);
+  margin: 1.8em 0 2.1em;
+}
+.passenger-facts li { display: flex; align-items: flex-start; gap: 1em; }
+.passenger-facts strong { color: var(--mint); font-weight: 620; }
+.passenger-link { background: #f6ffff; color: var(--ink); gap: .68em; font-weight: 650; }
+.passenger-link img { width: 3.65em; }
+.passenger-link:hover { background: var(--mint); }
+.passenger-link:hover .icon { transform: translate(2px,-2px); }
+.passenger :focus-visible { outline-color: var(--mint); }
+
+.boarding {
+  container-type: inline-size;
+  position: relative;
+  grid-area: 1 / 1;
+  width: 100%;
+  max-width: 49rem;
+  aspect-ratio: 1;
+  justify-self: center;
+  isolation: isolate;
+}
+.boarding-view, .boarding-town, .boarding-road {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.boarding-view { perspective: 125cqw; }
+.boarding-town {
+  mask-image: linear-gradient(90deg,transparent,#000 2%,#000 97%,transparent),
+    linear-gradient(transparent,#000 8%,#000 93%,transparent);
+  mask-composite: intersect;
+}
+.boarding-stop {
+  position: absolute;
+  left: 85.5%;
+  bottom: 75%;
+  display: grid;
+  justify-items: center;
+  gap: 1.3cqw;
+  transform: translate(-50%, var(--hover,0px));
+}
+.boarding-stop span {
+  background: #082c3df5;
+  color: #fff;
+  border-radius: 3em;
+  border: 1px solid #77fff7a6;
+  font-size: clamp(.73rem,2.6cqw,1.1rem);
+  font-weight: 610;
+  padding: .34em .85em;
+  white-space: nowrap;
+  box-shadow: 0 .3em 1em #00162188;
+}
+.boarding-stop svg {
+  width: 7.7cqw;
+  filter: drop-shadow(0 0 2cqw #27f7dd88);
+}
+.boarding-hud {
+  position: absolute;
+  right: 1.6%;
+  top: 64%;
+  width: 39%;
+  aspect-ratio: 2.06;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--flip,0deg));
+  font-variant-numeric: tabular-nums;
+  will-change: transform;
+}
+.boarding-ticket, .boarding-eta {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  box-shadow: 0 2cqw 5cqw #000d20a6, 0 .55cqw 0 #183d50;
+  border-radius: 3cqw;
+}
+.boarding-ticket {
+  transform: rotateY(180deg) translateZ(.3cqw);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.3cqw;
+  color: var(--ink);
+  background: linear-gradient(125deg,#fff,#c5efe9);
+}
+.boarding-ticket > div:first-child img { width: 10cqw; margin-bottom: 1.75cqw; }
+.boarding-ticket b, .boarding-ticket small { display: block; font-size: 2.44cqw; line-height: 1.3; }
+.boarding-ticket small { font-size: 2cqw; }
+.boarding-qr { width: 14.3cqw; position: relative; }
+.boarding-qr::after {
+  content: "";
+  position: absolute;
+  top: var(--scan,0%);
+  left: -3%;
+  width: 106%;
+  height: 1.5px;
+  background: #08c6bc;
+  box-shadow: 0 0 .65em .07em #0cccb7;
+}
+.boarding-eta {
+  transform: translateZ(.3cqw);
+  background: linear-gradient(114deg,#0b4254f5,#081e30fa);
+  border: 1px solid #96f7f578;
+  padding: 2.2cqw 3cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.eta-label { color: #cbe8ee; font-weight: 550; font-size: 2.6cqw; line-height: 1.2; }
+.boarding-eta > div { display: flex; align-items: baseline; gap: 1.6cqw; justify-content: space-between; }
+.eta-time { font-size: 5.3cqw; font-weight: 650; line-height: 1.22; letter-spacing: -.045em; }
+.eta-distance { font-size: 2.8cqw; color: var(--mint); font-weight: 600; }
+.eta-track { border-radius: 2em; height: .65cqw; background: #4f7283; }
+.eta-track i {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mint);
+  box-shadow: 0 0 1cqw #4df5dcab;
+  transform-origin: left;
+  transform: scaleX(var(--progress,.46));
+}
+.boarding figcaption, .boarding-motion {
+  position: absolute;
+  bottom: 2.8%;
+  left: 1%;
+  color: #b7d4dc;
+}
+.boarding figcaption { bottom: 3%; font-size: clamp(.72rem,2.35cqw,.94rem); }
+.boarding-motion {
+  left: auto;
+  right: 2.2%;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-color: #add9df66;
+}
+.boarding-motion .icon { width: 1.12rem; height: 1.12rem; }
+
+@media (max-width: 56rem) {
+  .passenger-layout { grid-template-columns: 1fr; gap: 0; }
+  .passenger-copy { display: contents; }
+  .passenger-label { margin-bottom: .8rem; }
+  .passenger h2 span { display: inline; }
+  .boarding { grid-area: 3 / 1; max-width: 30rem; margin-top: .6rem; }
+  .passenger-link { justify-self: start; }
+  .passenger-facts { gap: .8rem; margin: 1.35rem 0 1.7rem; max-width: 54ch; }
+  .passenger .body-lead { max-width: 52ch; }
+}
+@media (max-width: 35rem) {
+  .passenger { padding-block: 2.5rem; }
+  .boarding { width: 106%; }
+  .boarding-stop span { transform: translateX(-1.2cqw); }
+  .boarding-hud { width: 42%; top: 66%; right: 2%; }
+  .eta-label, .eta-distance { font-size: 3.1cqw; }
+  .boarding-motion { width: 2.25rem; height: 2.25rem; bottom: 1%; }
+  .boarding figcaption { left: 3%; bottom: 2%; }
+  .passenger-link { font-size: .93rem; }
+}

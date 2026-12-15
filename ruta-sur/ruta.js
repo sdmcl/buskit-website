@@ -203,6 +203,7 @@
     ['../assets/marcopolo-g8-tec-buskit.webp', 'Antes de salir', 'Tráfico programa el viaje de Puerto Montt a Santiago con escala en Temuco y asigna el bus y la tripulación.', 'programacion'],
     ['../assets/agencia-bus.webp', 'En la boletería', 'La agencia consulta los asientos disponibles para el tramo y registra el pasaje en la caja del turno.', 'pasajes'],
     ['assets/encomiendas-buskit.webp', 'En la bodega', 'El equipo de carga identifica cada bulto y prepara el manifiesto de despacho hacia la agencia de destino.', 'encomiendas'],
+    ['assets/paradero-etm.webp', '¿Dónde viene mi bus?', 'El pasajero escanea el QR del boleto y ve en el mapa cuánto falta para que su bus llegue al paradero.', 'donde-viene-mi-bus'],
     ['../assets/venta-a-bordo.webp', 'A bordo', 'La tripulación verifica los pasajes y puede vender, cobrar e imprimir nuevos boletos con KLAP.', 'venta-a-bordo'],
     ['../assets/buskit-en-ruta.webp', 'En carretera', 'Tráfico consulta la ubicación del bus por GPS e informa a la próxima agencia para que pueda recibirlo.', 'seguimiento']
   ];

@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="convenios.css">
   <link rel="stylesheet" href="encomiendas.css">
   <link rel="stylesheet" href="trayectoria.css">
+  <link rel="stylesheet" href="pasajeros.css">
   <script src="pasaje.js" defer></script>
   <script src="convenios.js" defer></script>
   <script src="encomiendas.js" defer></script>
@@ -30,6 +31,7 @@
   <script src="ruta.js" defer></script>
   <script src="relieve.js" defer></script>
   <script src="bus-flota.js" defer></script>
+  <script src="pasajeros.js" defer></script>
   <script src="flota.js" defer></script>
   <script src="teleferico.js" defer></script>
   <script src="cautin.js" defer></script>
@@ -87,6 +89,7 @@
         </details>
         <a href="#ingenieria">El bus por dentro</a>
         <a href="#seguimiento">Control de flota</a>
+        <a href="#donde-viene-mi-bus">Pasajeros</a>
         <a href="#celular">En el celular</a>
         <a href="#integraciones">Integraciones</a>
         <a href="#about">Empresa</a>
@@ -279,6 +282,64 @@
             <canvas class="fleet-graph" aria-hidden="true"></canvas>
             <div><span>Simulación GPS</span><strong><b class="fleet-speed">84</b> km/h</strong></div>
           </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="passenger section" id="donde-viene-mi-bus" aria-labelledby="passenger-title">
+      <div class="wrap passenger-layout">
+        <div class="passenger-copy">
+          <p class="passenger-label"><svg class="icon" aria-hidden="true"><use href="#i-gps"/></svg>Seguimiento para pasajeros</p>
+          <h2 id="passenger-title">¿Dónde viene <span>mi bus?</span></h2>
+          <p class="body-lead">Desde su celular, cada pasajero puede ver su bus en el mapa, la distancia hasta su paradero y el tiempo estimado de llegada.</p>
+          <ul class="passenger-facts">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-ticket"/></svg>
+              <span>Escanea el QR del boleto o ingresa el número de pasaje y el validador.</span>
+            </li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+              <span>La consulta se habilita <strong>10 minutos antes</strong> de la salida indicada en el boleto.</span>
+            </li>
+          </ul>
+          <a class="pill passenger-link" href="https://seguimiento.etm.cl/" target="_blank" rel="noopener noreferrer">
+            Ver seguimiento en <img src="../buses-etm-logo.png" width="120" height="24" alt="ETM"><svg class="icon" aria-hidden="true"><use href="#i-ext"/></svg>
+          </a>
+        </div>
+        <figure class="boarding" aria-label="Ejemplo de seguimiento de un bus que se acerca al paradero del pasajero">
+          <div class="boarding-view" aria-hidden="true">
+            <img class="boarding-town" src="assets/paradero-etm.webp" width="1254" height="1254" loading="lazy" alt="">
+            <canvas class="boarding-road" width="1254" height="1254"></canvas>
+            <div class="boarding-stop">
+              <span>Tu paradero</span>
+              <svg viewBox="0 0 66 82" fill="none">
+                <defs>
+                  <linearGradient id="stop-rim" x2=".3" y2="1">
+                    <stop stop-color="#e2fffa"/><stop offset=".4" stop-color="#73fff4"/><stop offset="1" stop-color="#029c99"/>
+                  </linearGradient>
+                  <radialGradient id="stop-gem" cx=".3" cy=".1" r=".9">
+                    <stop stop-color="#9cfff8"/><stop offset=".6" stop-color="#25e6d3"/><stop offset="1" stop-color="#04afa9"/>
+                  </radialGradient>
+                </defs>
+                <path fill="url(#stop-rim)" d="M33 81C25 70 2 49 2 31a31 31 0 1 1 62 0C64 49 41 70 33 81Z"/>
+                <path fill="url(#stop-gem)" d="M33 77C23 64 5 46 5 31a28 28 0 1 1 56 0C61 46 43 64 33 77Z"/>
+                <circle cx="33" cy="31" r="14" fill="#073549" stroke="#abfff7" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="boarding-hud">
+              <div class="boarding-ticket">
+                <div><img src="../buses-etm-logo.png" width="120" height="24" alt=""><b>Puerto Montt</b><small>Destino Santiago</small></div>
+                <div class="boarding-qr"><img src="assets/qr-seguimiento-etm.svg" alt="" width="111" height="111"></div>
+              </div>
+              <div class="boarding-eta">
+                <span class="eta-label">Llegada estimada</span>
+                <div><b class="eta-time">4 min</b><span class="eta-distance">2,1 km</span></div>
+                <div class="eta-track"><i></i></div>
+              </div>
+            </div>
+          </div>
+          <figcaption>Viaje de ejemplo</figcaption>
+          <button class="boarding-motion circle" type="button" aria-label="Pausar seguimiento de ejemplo" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+          </button>
         </figure>
       </div>
     </section>
