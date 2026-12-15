@@ -96,7 +96,7 @@
   <link rel="preload" href="assets/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/ruta-alma.webp" as="image">
   <link rel="preload" href="assets/atacama.webp" as="image">
-  <link rel="stylesheet" href="buskit.css?v=6d92c10521e3">
+  <link rel="stylesheet" href="buskit.css?v=29b9770efeb6">
   <noscript>
     <style>
       .products .tabs, .products .panel .visual, .products .panel figure, .scene-controls, .watch, .lab,
@@ -108,7 +108,7 @@
       #other-logos[hidden] { display: flex !important; flex-wrap: wrap; }
     </style>
   </noscript>
-  <script src="buskit.js?v=cf6da048264e" defer></script>
+  <script src="buskit.js?v=8a3ed25cf92e" defer></script>
 </head>
 <body id="home">
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
@@ -918,10 +918,16 @@
 
   <div id="gorbea-relato" role="status"></div>
   <template id="gorbea-escena">
-    <div id="gorbea-vuelo" aria-hidden="true">
-      <div class="gorbea-fondo"></div>
-      <canvas class="gorbea-cielo"></canvas>
-      <canvas class="gorbea-estela"></canvas>
+    <div id="gorbea-vuelo">
+      <audio id="gorbea-pista" preload="none" src="assets/gorbea-488.mp3"></audio>
+      <img id="gorbea-bus" hidden alt="" src="assets/perfil-buskit.webp">
+      <img id="gorbea-tela" hidden alt="" src="assets/buskit-logo.svg">
+      <div id="gorbea-diorama">
+        <div id="gorbea-camara" aria-hidden="true">
+          <canvas id="gorbea-tierra"></canvas>
+          <canvas id="gorbea-luz"></canvas>
+          <canvas id="gorbea-parque"></canvas>
+          <canvas id="gorbea-estela"></canvas>
       <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 600 340" width="1200" height="680" id="avion488">
       <defs>
        <linearGradient id="dural" x1="0" y1="0" x2="0" y2="1">
@@ -959,6 +965,20 @@
        <g id="cabeza"><ellipse rx="12" ry="11" fill="url(#cromo)" stroke="#bcd5ed" stroke-width="1.1"/><path d="M-3-7Q3-9 8-3" fill="none" stroke="white" stroke-width="2.2"/></g>
        <g id="ventana"><rect width="26" height="23" rx="6" fill="#8596a6"/><rect x="2" y="2" width="22" height="19" rx="4" fill="url(#cristal)" stroke="#eff7ff" stroke-width="1.5"/><path d="M6 5H17L5 12Z" fill="white" opacity=".22"/></g>
       </defs>
+      <g id="tren">
+       <g fill="#172f46" stroke="#91b1bc" stroke-width="3">
+        <path d="M318 216 332 282 347 282 369 206 355 208 339 260 327 212Z"/>
+        <path d="M441 171 455 240 463 238 475 167 469 162 457 211 449 162Z"/>
+        <path d="M82 141 81 206 91 206 110 144 102 139 89 188 91 139Z"/>
+       </g>
+       <g id="rueda" transform="translate(338 285) rotate(10)">
+         <ellipse cy="1" rx="21" ry="27" fill="#0d192a"/><ellipse cx="5" rx="20" ry="27" fill="#30495c"/>
+         <ellipse cx="6" rx="19" ry="25" fill="#102133"/><ellipse cx="9" rx="11" ry="16" fill="url(#tubo)" stroke="#223a53" stroke-width="2"/>
+         <ellipse cx="10" rx="6" ry="10" fill="#102234"/><ellipse cx="11" rx="3" ry="6" fill="#afc5cf"/>
+       </g>
+       <use xlink:href="#rueda" transform="translate(458 234) scale(.8) translate(-338 -285)"/>
+       <use xlink:href="#rueda" transform="translate(85 205) scale(.54) translate(-338 -285)"/>
+      </g>
       <!-- Ala de estribor y góndola lejana -->
       <g id="alaLejana">
        <path d="M286 136 509 33Q524 29 555 34Q566 37 559 43L434 158Z" fill="url(#pala)" stroke="#47617a" stroke-width="1.5"/>
@@ -1007,6 +1027,16 @@
       <use xlink:href="#cabeza" transform="translate(412 208)"/>
       <circle id="luz488" cx="351" cy="78" r="5" fill="#ff634d"/>
       </svg>
+        </div>
+      </div>
+      <div id="gorbea-mandos">
+        <button type="button" id="gorbea-sonido" aria-label="Sonido del vuelo" aria-pressed="true">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/><path class="on" d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg>
+        </button>
+        <button type="button" id="gorbea-cerrar" aria-label="Cerrar el vuelo">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
     </div>
   </template>
 
