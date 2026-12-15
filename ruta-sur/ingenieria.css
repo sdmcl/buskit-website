@@ -284,9 +284,6 @@
   text-align: center;
   text-wrap: balance;
 }
-.play-payment { color: var(--mint); border: 1px solid #508c92; margin-top: 1.6rem; }
-.play-payment:hover { background: #103649; }
-.play-payment .icon { width: 1rem; }
 .network :is(.request,.answer) {
   stroke-dasharray: 12 444;
   stroke-dashoffset: -60;

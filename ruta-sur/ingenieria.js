@@ -429,7 +429,6 @@ function createBlueprint(canvas) {
 
 // Secuencia puramente gráfica, sin datos de pago ni comunicación con dispositivos.
 (() => {
-  const button = document.querySelector('.play-payment');
   const graphic = document.querySelector('.payment-path');
   const status = graphic.querySelector('figcaption');
   const steps = [
@@ -442,27 +441,23 @@ function createBlueprint(canvas) {
   const initial = status.textContent;
   let timer;
   let visible = false;
-  let manual = false;
 
   function show(index) {
     graphic.dataset.phase = index + 1;
     status.textContent = steps[index];
-    button.querySelector('span').textContent = 'Repetir ejemplo';
     if (index < steps.length - 1) timer = setTimeout(() => show(index + 1), 1900);
-    else if (!manual) timer = setTimeout(() => show(0), 3900);
+    else timer = setTimeout(() => show(0), 3900);
   }
 
   function sync() {
     const active = visible && !document.hidden && !reduced.matches;
     graphic.classList.toggle('running', active);
-    if (manual) return;
     clearTimeout(timer);
     if (active) {
       timer = setTimeout(() => show(0), 520);
     } else {
       graphic.dataset.phase = 0;
       status.textContent = initial;
-      button.querySelector('span').textContent = 'Ver flujo de pago';
     }
   }
   new IntersectionObserver(entries => {
@@ -471,10 +466,4 @@ function createBlueprint(canvas) {
   }, { threshold: .38 }).observe(graphic);
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
-  button.addEventListener('click', () => {
-    clearTimeout(timer);
-    manual = true;
-    status.setAttribute('aria-live', 'polite');
-    show(0);
-  });
 })();
