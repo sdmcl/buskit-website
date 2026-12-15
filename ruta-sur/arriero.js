@@ -119,6 +119,17 @@ function createArriero(ctx) {
     ctx.stroke();
   }
 
+  function boina() {
+    // Boina de lana con vuelo hacia la nuca y el pequeño rabillo tejido.
+    shape('#151522','M-13 10L1 8L2 13Q-6 13 -13 16Z');
+    shape('#212030','M-11 4L-11.6 .2Q-11.6 -1 -10 -.65L-9 3Z');
+    const wool = 'M-14 14Q-22 15 -22 10Q-21 4 -11 2Q-4 1 2 6Q6 10 2 11Q-6 11 -14 14Z';
+    shape(fade(-10,2,-8,14,'#796568','#394055','#232339','#151521'),wool);
+    shape('#10121f','M-21 12Q-15 13 -10 10Q-4 9 3 10Q-6 11 -13 14Q-19 15 -21 12Z');
+    shape('#b88663','M-21 7Q-17 2 -10 2Q-4 1 2 6Q-6 1 -13 4Z');
+    shape('#555064','M-19 10Q-15 6 -9 5Q-13 7 -19 10Z');
+  }
+
   function rider(phase) {
     ctx.save();
     ctx.translate(0,.7*sin(phase*2-.5));
@@ -129,16 +140,13 @@ function createArriero(ctx) {
     shape('#cb8e55','M6 62L1 82L8 84L11 81',1.35);
     shape('#402221','M1 27L8 36L17 39L14 43L6 42L1 38Z');
     oval('#be815d',16,40,3.1,2.4);
-    // Ala ancha, barba y pañuelo.
+    // Perfil, barba y pañuelo.
     shape('#b86a44','M-9 11L1 9L2 15L4 18L2 19L1 23L-3 23L-5 26L-12 22Z');
     shape(ink,'M-14 12L1 12L-4 15L-5 19L2 19Q2 28 -7 23L-10 21L-15 22L-12 17Z');
     shape('#db9060','M-1 14L2 15L4 18L1 18L0 17L-4 18Z');
     shape('#2e191c','M-2 15L1 14L.6 15.3Z');
     oval('#a95634',-5,16,1.1,1.7);
-    shape('#271b1b','M-14 10L-12 3Q-9 0 -2 2L1 10Z');
-    shape('#83503a','M-13 6Q-6 8 -1 6L0 9L-14 10Z');
-    shape(ink,'M-21 7Q-12 10 9 9Q10 13 -4 13Q-21 13 -21 7Z');
-    shape('#ecaa69','M-21 7Q-11 10 8 9',.85);
+    boina();
     shape('#ead1a0','M-12 20L-3 24L-1 29L-14 23Z');
     ctx.save();
     ctx.translate(-7,25);
