@@ -2,12 +2,32 @@
   const form = document.querySelector('.contact-form');
   const status = form.querySelector('.contact-status');
   const submit = form.querySelector('button[type="submit"]');
+  const initialStatus = status.textContent;
 
   for (const link of document.querySelectorAll('[data-consulta]')) {
     link.addEventListener('click', () => {
       form.elements.sistema.value = link.dataset.consulta;
-      status.textContent = '';
+      status.textContent = initialStatus;
     });
+  }
+
+  // La portada de GitHub Pages usa el correo del visitante. El receptor HTTP
+  // se conserva para las instalaciones que disponen de un servicio de envío.
+  if (form.action.startsWith('mailto:')) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const { empresa, correo, sistema, mensaje } = form.elements;
+      const asunto = 'BUSKIT · ' + sistema.selectedOptions[0].textContent;
+      const texto = [
+        'Empresa: ' + empresa.value.trim(),
+        'Correo de contacto: ' + correo.value.trim(),
+        'Sistema de interés: ' + sistema.selectedOptions[0].textContent,
+        '', mensaje.value.trim()
+      ].join('\r\n');
+      status.textContent = 'Confirma el envío en tu aplicación de correo. Si no se abre, escribe a ' + form.action.slice(7) + '.';
+      location.href = form.action + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(texto);
+    });
+    return;
   }
 
   form.addEventListener('submit', async event => {

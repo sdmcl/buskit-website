@@ -1,5 +1,9 @@
 # Recepción de consultas comerciales
 
+La portada pública en `ruta-sur/` se aloja en GitHub Pages. Su botón **Enviar** prepara un correo dirigido a `pablo@bus-kit.com` con los datos del formulario. El visitante confirma el envío en su aplicación de correo. La dirección también está visible como enlace directo. Esta modalidad no envía datos a un servidor de formularios.
+
+## Portada con receptor HTTP
+
 La portada envía los campos `empresa`, `correo`, `sistema` y `mensaje` a `POST /api/contacto` dentro del mismo origen. El campo oculto `sitio_web` debe quedar vacío. El receptor entrega la consulta por SMTP y responde `200 {"recibida":true}` tras la aceptación del mensaje por el relay. Una indisponibilidad del receptor o del correo debe mostrarse como error de envío.
 
 ## Configuración privada del servicio

@@ -196,6 +196,4 @@
   });
   window.addEventListener('hashchange', () => openSection(location.hash || '#home'));
   if (location.hash) window.addEventListener('load', () => openSection(location.hash), { once: true });
-
-  if (location.protocol === 'file:') get('.local').hidden = false;
 })();
