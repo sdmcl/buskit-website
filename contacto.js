@@ -11,22 +11,22 @@
     });
   }
 
-  // La portada de GitHub Pages usa el correo del visitante. El receptor HTTP
-  // se conserva para las instalaciones que disponen de un servicio de envío.
-  if (form.dataset.contacto === 'correo') {
+  // La portada estática comparte un destino con el acceso directo sin JavaScript.
+  // El visitante revisa y envía el mensaje en WhatsApp.
+  if (form.dataset.contacto === 'whatsapp') {
+    const destino = document.getElementById('whatsapp-directo').href;
+    document.querySelector('.quick-chat').href = destino;
     form.addEventListener('submit', event => {
       event.preventDefault();
       const { empresa, correo, sistema, mensaje } = form.elements;
-      const asunto = 'BUSKIT · ' + sistema.selectedOptions[0].textContent;
       const texto = [
+        'Hola, BUSKIT.',
         'Empresa: ' + empresa.value.trim(),
-        'Correo de contacto: ' + correo.value.trim(),
         'Sistema de interés: ' + sistema.selectedOptions[0].textContent,
+        ...(correo.value.trim() ? ['Correo de contacto: ' + correo.value.trim()] : []),
         '', mensaje.value.trim()
-      ].join('\r\n');
-      const destino = ['pablo', 'bus-kit.com'].join('@');
-      status.textContent = 'Confirma el envío en tu aplicación de correo. Si no se abre, revisa tu aplicación de correo predeterminada.';
-      location.href = 'mailto:' + destino + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(texto);
+      ].join('\n');
+      location.assign(destino + '?text=' + encodeURIComponent(texto));
     });
     return;
   }

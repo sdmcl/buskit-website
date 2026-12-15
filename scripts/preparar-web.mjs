@@ -23,8 +23,10 @@ assert(!html.includes('noindex'));
 assert(seo['@graph'].some(item => item['@type'] === 'WebSite' && item.url === canonical));
 const company = seo['@graph'].find(item => item['@type'] === 'Organization');
 assert.equal(company.contactPoint.url, canonical + '#contact');
-assert(html.includes('data-contacto="correo"'));
-assert.doesNotMatch(html + read('llms.txt'), /mailto:|[\w.+-]+@bus-kit\.com/i);
+assert(html.includes('data-contacto="whatsapp"'));
+assert.match(html, /id="whatsapp-directo" href="https:\/\/wa\.me\/569(?!0{8}")\d{8}"/,
+  'Configura el número comercial de WhatsApp antes de preparar la publicación.');
+assert.doesNotMatch(html + read('llms.txt') + read('../contacto.js'), /mailto:|[\w.+-]+@bus-kit\.com/i);
 assert.match(html, /<button [^>]*type="submit"[^>]*>Enviar\s/);
 assert(!html.includes('Demo sin envío'));
 for (const [, id] of html.matchAll(/<a\b[^>]*href="#([^"]+)"/g)) {
