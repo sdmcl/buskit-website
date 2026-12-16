@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="540" viewBox="0 0 1200 540">
+  <title>Rover de exploración de BUSKIT Labs</title>
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#fffffa"/><stop offset=".33" stop-color="#f0fbff"/>
+      <stop offset=".58" stop-color="#ccd9eb"/><stop offset=".92" stop-color="#7489ae"/><stop offset="1" stop-color="#dfe7f7"/>
+    </linearGradient>
+    <linearGradient id="azul" x1=".15" y1="0" x2=".78" y2="1">
+      <stop stop-color="#608097"/><stop offset=".35" stop-color="#26344d"/>
+      <stop offset=".75" stop-color="#080e20"/><stop offset="1" stop-color="#395275"/>
+    </linearGradient>
+    <linearGradient id="cristal" x2=".25" y2="1">
+      <stop stop-color="#48768d"/><stop offset=".35" stop-color="#0c1834"/><stop offset=".75" stop-color="#090d1e"/><stop offset="1" stop-color="#3c305c"/>
+    </linearGradient>
+    <linearGradient id="uv" x2="0" y2="1">
+      <stop stop-color="#f6edff"/><stop offset=".26" stop-color="#c2a0ff"/><stop offset=".72" stop-color="#7942fc"/>
+      <stop offset="1" stop-color="#301981"/>
+    </linearGradient>
+    <radialGradient id="tire"><stop offset=".65" stop-color="#080e17"/><stop offset=".86" stop-color="#243044"/><stop offset=".98" stop-color="#040818"/></radialGradient>
+    <radialGradient id="iris" cx=".35" cy=".28" r=".75">
+      <stop stop-color="white"/><stop offset=".19" stop-color="#bbcfff"/><stop offset=".45" stop-color="#744ff4"/>
+      <stop offset=".85" stop-color="#130b38"/><stop offset="1" stop-color="#a382ff"/>
+    </radialGradient>
+    <g id="eje">
+      <circle r="111" fill="url(#tire)" stroke="#070d18" stroke-width="12"/>
+      <circle r="114" fill="none" stroke="#202a3d" stroke-width="18" stroke-dasharray="19 10.85"/>
+      <circle r="96" fill="none" stroke="#43516a" stroke-width="9" stroke-dasharray="4 8.57"/>
+      <circle r="75" fill="url(#azul)" stroke="#0a1021" stroke-width="16"/>
+      <circle r="72" fill="none" stroke="url(#metal)" stroke-width="9"/>
+      <circle r="54" fill="none" stroke="#181d37" stroke-width="32"/>
+      <circle r="51" fill="none" stroke="#aabdde" stroke-width="30" stroke-dasharray="12 33.78"/>
+      <circle r="38" fill="#17253c" stroke="#7e69ec" stroke-width="6"/>
+      <circle r="25" fill="url(#iris)" stroke="#dbcaff" stroke-width="4"/>
+      <circle r="10" fill="#f6eeff"/>
+    </g>
+    <g id="sensor">
+      <circle r="38" fill="#02081b" stroke="#7683a2" stroke-width="6"/>
+      <circle r="27" fill="url(#iris)" stroke="#d4e2ff" stroke-width="3"/>
+      <circle r="14" fill="#090c21"/><circle cx="-10" cy="-8" r="7" fill="white"/>
+    </g>
+    <g id="fins" stroke="#536084" stroke-width="7">
+      <path d="M0 0l-12 37M17 0L5 37M34 0 22 37M51 0 39 37M68 0 56 37"/>
+    </g>
+  </defs>
+  <!-- Brazo de la cámara, antena y proyector de cubierta. -->
+  <path d="M1006 160l49-127" stroke="#192139" stroke-width="13"/>
+  <path d="M1005 148l46-116" stroke="#afc0d6" stroke-width="4"/>
+  <circle cx="1055" cy="33" r="12" fill="#ff8174" stroke="#401633" stroke-width="4"/>
+  <path d="M869 132l25-48h64l19 64" fill="url(#azul)" stroke="#101732" stroke-width="6"/>
+  <rect x="887" y="83" width="68" height="15" rx="6" fill="#c69aff"/>
+  <path d="M182 182l49-110 83 8 33 112" fill="url(#azul)" stroke="#101730" stroke-width="8"/>
+  <path d="M211 166l24-61h42l29 61" fill="none" stroke="url(#metal)" stroke-width="16"/>
+  <path d="M73 51l24-32 175-6 55 27-10 62-40 21H90L68 97Z" fill="url(#metal)" stroke="#172038" stroke-width="7"/>
+  <path d="M71 53l20-20 143-3 14 68-13 17H88L67 95Z" fill="url(#cristal)"/>
+  <use href="#sensor" x="113" y="73"/><use href="#sensor" x="198" y="73"/>
+  <path d="M258 46h56l-4 36h-46Z" fill="#383c64"/><path d="M264 57h45" stroke="#bb92ff" stroke-width="10"/>
+  <path d="M416 152l59-54h268l54 54Z" fill="url(#azul)" stroke="#111831" stroke-width="6"/>
+  <ellipse cx="610" cy="104" rx="132" ry="19" fill="#463095" stroke="#aa82ff" stroke-width="5"/>
+  <ellipse cx="610" cy="102" rx="96" ry="10" fill="#fff0ff"/>
+  <!-- Chasis, suspensión y carenado. -->
+  <path d="M105 286L38 235l39-65 152-28 656-18 192 25 97 95-47 97-168 26-665 6Z" fill="url(#azul)" stroke="#080f1b" stroke-width="8"/>
+  <path d="M100 243l54-68 151-28 583-14 180 26 68 83-60 40-690 29-202-58Z" fill="url(#metal)" stroke="#e6f5ff" stroke-width="5"/>
+  <path d="M47 238l32-57 110 3-64 65-28 8Z" fill="url(#cristal)"/>
+  <path d="M55 218l18-26 85 2-22 22Z" fill="#c7f8ff" stroke="#7edcef" stroke-width="5"/>
+  <path d="M216 165l200-14-46 89H154Z" fill="url(#cristal)"/>
+  <use href="#fins" x="235" y="181"/><use href="#fins" x="311" y="181"/>
+  <path d="M839 149l184 14 57 73H875Z" fill="url(#cristal)"/>
+  <use href="#fins" x="901" y="181"/>
+  <path d="M1052 169l36 3 52 59-39-3Z" fill="#ff504f"/>
+  <path d="M91 250l275-7 68 24h374l44-22 257-3-55 56-865 11Z" fill="url(#uv)"/>
+  <path d="M101 253l260-5 70 24h379l46-22h221" stroke="#efe5ff" stroke-width="6" fill="none"/>
+  <path d="M148 236h139l137 72h339l139-72h135l-128 134-591 7Z" fill="url(#azul)" stroke="#10142b" stroke-width="7"/>
+  <path d="M189 407L389 310 604 407 816 310 1015 407" stroke="#12162a" stroke-width="57" fill="none"/>
+  <path d="M189 395L389 303 604 395 816 303 1015 395" stroke="url(#metal)" stroke-width="25" fill="none"/>
+  <path d="M307 380L391 309 483 382M722 381l93-72 77 70" stroke="#a383ff" stroke-width="14" fill="none"/>
+  <g fill="url(#metal)" stroke="#17213b" stroke-width="12"><circle cx="389" cy="305" r="37"/><circle cx="816" cy="305" r="37"/></g>
+  <g fill="#6644e9"><circle cx="389" cy="305" r="17"/><circle cx="816" cy="305" r="17"/></g>
+  <use href="#eje" x="189" y="407"/><use href="#eje" x="604" y="407"/><use href="#eje" x="1015" y="407"/>
+</svg>

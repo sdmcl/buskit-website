@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1500" height="600" viewBox="0 0 1500 600">
+  <title>Camión de reparto BUSKIT</title>
+  <defs>
+    <linearGradient id="chapa" x2=".05" y2="1">
+      <stop stop-color="#ffe8cf"/><stop offset=".13" stop-color="#fff"/>
+      <stop offset=".48" stop-color="#f4f8ff"/><stop offset=".82" stop-color="#d9e4ed"/>
+      <stop offset="1" stop-color="#9cb6cd"/>
+    </linearGradient>
+    <linearGradient id="pintura" x2="0" y2="1">
+      <stop stop-color="#58a6c7"/><stop offset=".12" stop-color="#10447b"/>
+      <stop offset=".6" stop-color="#082659"/><stop offset=".85" stop-color="#031b41"/>
+      <stop offset="1" stop-color="#051327"/>
+    </linearGradient>
+    <linearGradient id="turquesa" x2=".08" y2="1">
+      <stop stop-color="#75fff9"/><stop offset=".22" stop-color="#05dae3"/>
+      <stop offset=".7" stop-color="#00afc6"/><stop offset="1" stop-color="#007fab"/>
+    </linearGradient>
+    <linearGradient id="pulido" x2=".24" y2="1">
+      <stop stop-color="#fff0da"/><stop offset=".22" stop-color="#738da9"/>
+      <stop offset=".4" stop-color="#dae4ea"/><stop offset=".61" stop-color="#304863"/>
+      <stop offset=".77" stop-color="#e3e8eb"/><stop offset="1" stop-color="#537290"/>
+    </linearGradient>
+    <linearGradient id="ventana" x2=".35" y2="1">
+      <stop stop-color="#56859d"/><stop offset=".3" stop-color="#243c57"/>
+      <stop offset=".6" stop-color="#0a1c2d"/><stop offset=".82" stop-color="#142a40"/>
+      <stop offset="1" stop-color="#050d19"/>
+    </linearGradient>
+    <radialGradient id="goma">
+      <stop offset=".59" stop-color="#060a12"/><stop offset=".72" stop-color="#252c37"/>
+      <stop offset=".85" stop-color="#191c27"/><stop offset=".93" stop-color="#323543"/>
+      <stop offset="1" stop-color="#070c11"/>
+    </radialGradient>
+    <g id="tuerca">
+      <ellipse cy="-34" rx="6.4" ry="5.4" fill="#122139"/>
+      <circle cy="-20" r="3.8" fill="#172637"/>
+      <circle cy="-21" r="2.5" fill="#ecf5ff"/>
+    </g>
+    <g id="llanta">
+      <circle r="82" fill="url(#goma)"/>
+      <circle r="74" stroke="#45505f" stroke-width="3.5" stroke-dasharray="3 8" fill="none"/>
+      <circle r="51" fill="url(#pulido)" stroke="#0d111a" stroke-width="5"/>
+      <circle r="44" fill="url(#pulido)" stroke="#d6d7d4" stroke-width="3"/>
+      <use xlink:href="#tuerca"/><use xlink:href="#tuerca" transform="rotate(36)"/>
+      <use xlink:href="#tuerca" transform="rotate(72)"/><use xlink:href="#tuerca" transform="rotate(108)"/>
+      <use xlink:href="#tuerca" transform="rotate(144)"/><use xlink:href="#tuerca" transform="rotate(180)"/>
+      <use xlink:href="#tuerca" transform="rotate(216)"/><use xlink:href="#tuerca" transform="rotate(252)"/>
+      <use xlink:href="#tuerca" transform="rotate(288)"/><use xlink:href="#tuerca" transform="rotate(324)"/>
+      <circle r="16" stroke="#304560" stroke-width="3" fill="url(#pulido)"/>
+      <circle r="8" fill="#132948" stroke="#ceebf6" stroke-width="2"/>
+    </g>
+    <g id="ambar">
+      <rect x="-16" y="-7" width="32" height="14" rx="5" fill="#202337"/>
+      <rect x="-12" y="-5" width="24" height="10" rx="4" fill="#ff801e"/>
+      <path d="M-9-1H9" stroke="#fff9ab" stroke-width="4"/>
+    </g>
+  </defs>
+  <!-- Chasis, ejes y protecciones -->
+  <path d="M82 336H366V268H450V386H1468V491H1362L1348 517H1031L990 496H328L311 521H149Z" fill="#09101b"/>
+  <path d="M336 368H396V517H372V550H345ZM976 438H1393L1392 548H1375V522H985Z" fill="#151e2a"/>
+  <path d="M1376 409H1488V434H1453V514H1484V537H1432V484H1376Z" fill="url(#pulido)" stroke="#0e1c2c" stroke-width="5"/>
+  <path d="M403 420H987V516H403Z" fill="#283f57" stroke="#091424" stroke-width="6"/>
+  <rect x="433" y="432" width="346" height="69" rx="12" fill="url(#pulido)"/>
+  <path d="M480 431V501M732 431V501" stroke="#253748" stroke-width="19"/>
+  <path d="M391 428H1001V455H391ZM391 482H1001V509H391Z" fill="url(#pintura)" stroke="#102441" stroke-width="5"/>
+  <path d="M392 431H1000M392 485H1000" stroke="#4cdedf" stroke-width="4"/>
+  <path d="M404 507H991" stroke="#547390" stroke-width="4"/>
+  <path d="M996 496A100 100 0 0 1 1095 409H1283A100 100 0 0 1 1383 496" fill="none" stroke="#2b415d" stroke-width="16"/>
+  <g fill="url(#pintura)">
+    <path d="M1392 424H1454V489H1400Z"/>
+    <rect x="359" y="152" width="26" height="296" rx="9"/>
+  </g>
+  <rect x="1441" y="441" width="39" height="46" rx="5" fill="#660627" stroke="#070c11" stroke-width="4"/>
+  <rect x="1447" y="449" width="27" height="30" rx="4" fill="#ff313b"/>
+  <path d="M1467 450V474" stroke="#ffb596" stroke-width="6"/>
+  <!-- Caja de carga. Centro libre para el logotipo de BUSKIT. -->
+  <rect x="390" y="14" width="1096" height="405" rx="10" fill="url(#pulido)" stroke="#283e53" stroke-width="4"/>
+  <path d="M403 28H1469V409H403Z" fill="url(#chapa)"/>
+  <path d="M403 375C570 318 1102 345 1469 262V405H403Z" fill="url(#pintura)"/>
+  <path d="M403 294C628 324 1147 311 1469 208V244C1132 333 632 326 403 367Z" fill="url(#turquesa)"/>
+  <path d="M403 286Q645 321 1068 277Q638 333 403 304Z" fill="#002d5e"/>
+  <path d="M403 40H1469" stroke="#fafcff" stroke-width="5"/>
+  <path d="M401 27V391M1470 31V393" stroke="#7b90a9" stroke-width="7"/>
+  <path d="M411 32V298M1458 32V211M395 20H1474" stroke="#ffffff" stroke-width="4" opacity=".8"/>
+  <path d="M396 388H1481" stroke="#c8e3ee" stroke-width="5"/>
+  <path d="M397 401H1481" stroke="#0d2339" stroke-width="19"/>
+  <path d="M409 53H1457M420 380H1457" stroke="#43698f" opacity=".43" stroke-width="3" stroke-dasharray="4 31"/>
+  <path d="M408 24H1462V41H408Z" fill="url(#turquesa)"/>
+  <path d="M1451 24H1473V36H1451Z" fill="#ff592f"/>
+  <use xlink:href="#ambar" x="408" y="402"/><use xlink:href="#ambar" x="694" y="402"/>
+  <use xlink:href="#ambar" x="972" y="402"/><use xlink:href="#ambar" x="1190" y="402"/>
+  <use xlink:href="#ambar" x="1410" y="402"/>
+  <!-- Deflector, cabina panorámica y parabrisas -->
+  <path d="M107 151Q184 34 337 24H369V160Z" fill="url(#chapa)" stroke="#395976" stroke-width="5"/>
+  <path d="M122 132Q211 34 367 30V51Q187 66 122 132Z" fill="#fff"/>
+  <path d="M141 140Q216 79 347 68L353 115Z" fill="#acbfd3"/>
+  <path d="M119 119Q145 103 313 104H350Q372 104 372 135L376 421L361 515H118L73 523L19 514L18 369L28 290L81 164Q95 133 119 119Z" fill="url(#chapa)" stroke="#223957" stroke-width="5"/>
+  <path d="M33 281L82 159Q99 126 129 121H339L352 134V281L303 306H220L172 356H30Z" fill="#071425"/>
+  <path d="M35 282L86 161Q96 141 119 139L77 282Z" fill="url(#ventana)"/>
+  <path d="M39 267L87 161L97 152L48 280L38 282Z" fill="#98d4e2" opacity=".7"/>
+  <path d="M156 143H315Q329 143 329 162V262L278 282H226L161 313H100L134 164Q139 143 156 143Z" fill="url(#ventana)" stroke="#41556a" stroke-width="4"/>
+  <path d="M144 154Q147 149 160 149H308L293 180L105 309L128 207Z" fill="#75bbdc" opacity=".24"/>
+  <path d="M146 147H230L146 252L110 287Z" fill="#fffad5" opacity=".12"/>
+  <path d="M321 149L301 153L298 262L320 254Z" fill="#46657c" opacity=".6"/>
+  <path d="M256 271L257 201Q260 185 275 185H296L292 266Z" fill="#071324"/>
+  <path d="M261 195Q263 184 282 185H291M157 151H255" stroke="#efbb7a" fill="none" stroke-width="4"/>
+  <path d="M116 144Q135 114 176 114H337L351 133H164Q137 133 130 169L96 316L71 330Z" fill="url(#chapa)"/>
+  <path d="M93 140Q110 99 163 99H355L369 121H171Q122 117 93 140Z" fill="url(#turquesa)"/>
+  <path d="M84 154Q94 133 116 130L98 173L75 173Z" fill="#131e32"/>
+  <path d="M35 288L71 286L62 355L26 377Z" fill="#070e1b"/>
+  <path d="M37 295L68 292M34 310L65 306M32 324L64 321M30 339L62 335" stroke="#46607a" stroke-width="5"/>
+  <path d="M347 136L351 386L271 400L140 406L97 421L76 376L84 336L185 332L227 291L286 291L336 271V136Z" fill="url(#chapa)"/>
+  <path d="M79 336L110 180L137 139M77 335L82 391L164 429M337 139V403L355 421" stroke="#788c9f" fill="none" stroke-width="3"/>
+  <path d="M101 346L179 344L214 313L178 351L106 354Z" fill="#90a8b9"/>
+  <rect x="268" y="299" width="47" height="15" rx="6" fill="#20374d"/>
+  <path d="M272 304H310" stroke="#93a7ba" stroke-width="4"/>
+  <path d="M118 370Q198 339 373 339V424L328 419L135 426L112 420Z" fill="url(#turquesa)"/>
+  <path d="M104 409Q227 363 375 370V514H345Q344 410 243 412Q150 417 142 514H113Z" fill="url(#pintura)"/>
+  <path d="M138 523Q150 411 242 411Q341 411 348 514L309 537H167Z" fill="#060c14"/>
+  <path d="M137 516Q149 408 242 408Q339 409 347 511" fill="none" stroke="#a5cadd" stroke-width="7"/>
+  <path d="M148 511Q159 423 242 422Q326 423 336 511" fill="none" stroke="#4a6279" stroke-width="6"/>
+  <!-- Espejo con brazo, ópticas y peldaños -->
+  <path d="M143 142L72 154L54 192M111 275L101 286L55 273L47 234" fill="none" stroke="#091625" stroke-width="10"/>
+  <path d="M137 144L79 155" stroke="url(#pulido)" stroke-width="5"/>
+  <rect x="28" y="170" width="40" height="93" rx="14" fill="#101e33" stroke="#617888" stroke-width="3"/>
+  <path d="M30 186Q30 172 47 173H55L43 241L31 249Z" fill="url(#chapa)"/>
+  <path d="M16 383L90 349L109 370L98 430L75 502H13Z" fill="url(#chapa)" stroke="#1a354b" stroke-width="4"/>
+  <path d="M13 454L77 434L99 403H130L104 513L21 519L10 506Z" fill="url(#pintura)"/>
+  <path d="M22 412L95 384L79 422L18 449Z" fill="#172538"/>
+  <path d="M23 418L86 394L72 418L20 441Z" fill="#fff1b8"/>
+  <path d="M25 435L76 414" stroke="#fff" stroke-width="7"/>
+  <path d="M13 467L78 453L66 501L13 505Z" fill="#041420"/>
+  <path d="M23 482L60 474L56 491L20 496Z" fill="#ffecba"/>
+  <path d="M103 415L169 401L135 512L80 517Z" fill="#102138" stroke="#2c4b66" stroke-width="3"/>
+  <path d="M107 434L151 426M101 466L141 458M94 497L131 492" stroke="url(#pulido)" stroke-width="10"/>
+  <use xlink:href="#ambar" x="349" y="397"/>
+  <use xlink:href="#llanta" x="242" y="508"/>
+  <use xlink:href="#llanta" x="1095" y="508"/>
+  <use xlink:href="#llanta" x="1283" y="508"/>
+</svg>

@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="660" viewBox="0 0 1200 660">
+  <title>Cosechadora de cereales de BUSKIT Agro</title>
+  <defs>
+    <linearGradient id="pintura" x2="0" y2="1">
+      <stop stop-color="#e1ef78"/><stop offset=".09" stop-color="#8ed24d"/>
+      <stop offset=".42" stop-color="#47af4c"/><stop offset=".85" stop-color="#077248"/><stop offset="1" stop-color="#004435"/>
+    </linearGradient>
+    <linearGradient id="casco" x2=".15" y2="1">
+      <stop stop-color="#8ec843"/><stop offset=".23" stop-color="#269248"/><stop offset=".75" stop-color="#055638"/><stop offset="1" stop-color="#002d32"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".12" y2="1">
+      <stop stop-color="#d6dcce"/><stop offset=".25" stop-color="#6a8293"/><stop offset=".62" stop-color="#273847"/><stop offset="1" stop-color="#152533"/>
+    </linearGradient>
+    <linearGradient id="dorado" x2=".12" y2="1">
+      <stop stop-color="#fff8bd"/><stop offset=".2" stop-color="#ffda4e"/><stop offset=".8" stop-color="#ffac18"/><stop offset="1" stop-color="#b75808"/>
+    </linearGradient>
+    <linearGradient id="cristal" x2=".45" y2=".95">
+      <stop stop-color="#ffc88e"/><stop offset=".22" stop-color="#8fcadb"/><stop offset=".52" stop-color="#35738a"/><stop offset=".75" stop-color="#184662"/><stop offset="1" stop-color="#102534"/>
+    </linearGradient>
+    <radialGradient id="caucho">
+      <stop offset=".5" stop-color="#071217"/><stop offset=".61" stop-color="#34424a"/><stop offset=".72" stop-color="#14202a"/>
+      <stop offset=".84" stop-color="#0d151e"/><stop offset=".97" stop-color="#202733"/><stop offset="1" stop-color="#09111d"/>
+    </radialGradient>
+    <radialGradient id="llanta">
+      <stop stop-color="#ffde49"/><stop offset=".5" stop-color="#fbb21b"/><stop offset=".79" stop-color="#c16508"/>
+      <stop offset=".92" stop-color="#ffce2e"/><stop offset="1" stop-color="#ffe777"/>
+    </radialGradient>
+    <g id="diente">
+      <path fill="#101a24" d="M-15-139v-13q15-5 29-1l3 15-18 16-10-3 11-9Z"/>
+      <path fill="#40515b" d="M-15-152l24-2-14 4-3 15 10 6-12 4Z"/>
+    </g>
+    <g id="sector">
+      <use xlink:href="#diente"/><use xlink:href="#diente" transform="rotate(15)"/><use xlink:href="#diente" transform="rotate(30)"/>
+      <circle cx="0" cy="-39" r="6" fill="#343535"/><circle cx="-1" cy="-40" r="3" fill="#faf4c7"/>
+    </g>
+    <g id="rueda">
+      <circle r="145" fill="url(#caucho)"/>
+      <circle r="103" stroke="#46515a" stroke-width="3" fill="none"/>
+      <circle r="89" fill="url(#llanta)" stroke="#030c13" stroke-width="7"/>
+      <circle r="50" fill="#f8ac21" stroke="#ffe475" stroke-width="4"/>
+      <circle r="26" fill="#414144" stroke="#b2660c" stroke-width="5"/>
+      <circle r="18" fill="#ffd948"/><circle r="11" fill="#d88e12"/>
+      <use xlink:href="#sector"/><use xlink:href="#sector" transform="rotate(45)"/>
+      <use xlink:href="#sector" transform="rotate(90)"/><use xlink:href="#sector" transform="rotate(135)"/>
+      <use xlink:href="#sector" transform="rotate(180)"/><use xlink:href="#sector" transform="rotate(225)"/>
+      <use xlink:href="#sector" transform="rotate(270)"/><use xlink:href="#sector" transform="rotate(315)"/>
+    </g>
+    <g id="aspa">
+      <path fill="url(#dorado)" d="M-14-4L-6-92H4L14-4Z"/>
+      <path stroke="#fcb927" stroke-width="6" fill="none" d="M-24-92H9L27-103"/>
+      <circle cy="-90" r="8" fill="#fff3b6"/>
+    </g>
+  </defs>
+  <!-- Bastidor y transmisión -->
+  <g stroke-linejoin="round">
+    <path fill="#0a1a23" d="M365 319L1079 319L1059 423L996 463L962 556L838 553L786 493L612 515L481 540L394 439Z"/>
+    <path fill="url(#metal)" d="M670 395H1025L924 453H686Z"/>
+    <path fill="#263645" d="M635 427H907L863 488H685Z"/>
+    <path fill="url(#casco)" d="M655 440H823V531H691Z"/>
+    <path fill="#689242" d="M712 447H823V466H715Z"/>
+    <path stroke="url(#metal)" stroke-width="21" d="M296 540L475 447"/>
+    <path fill="url(#casco)" stroke="#152f2c" stroke-width="6" d="M174 424L416 343L520 419L322 531L166 524Z"/>
+    <path fill="#81bc4d" d="M228 423L427 358L442 384L268 447Z"/>
+    <path fill="#153226" d="M242 481L387 432L375 474L252 527Z"/>
+    <path fill="#1c2930" stroke="#101d27" stroke-width="5" d="M416 196L561 115L741 158V313H626L446 337Z"/>
+    <!-- Tolva plegable, escape y sinfín -->
+    <path fill="#13232d" d="M949 209V59L919 40V21L975 43V192Z"/>
+    <path fill="url(#metal)" d="M946 172V89H981V192Z"/>
+    <path fill="url(#metal)" stroke="#182828" stroke-width="6" d="M521 30L930 30L885 184L599 187Z"/>
+    <path fill="#192731" d="M542 52H909L873 167H605Z"/>
+    <path fill="#3c535b" d="M551 54H891L764 108L604 126Z"/>
+    <path fill="#7e9497" d="M529 23H934L930 39H521Z"/>
+    <path stroke="#ffe697" stroke-width="5" d="M520 24H930"/>
+    <path fill="#0b2025" d="M616 44H633L659 160H643ZM820 44H838L816 160H801Z"/>
+    <path fill="url(#pintura)" stroke="#12392b" stroke-width="5" d="M580 139L610 91L1108 74L1167 111L1145 148L1095 123L648 150Z"/>
+    <path fill="#064635" d="M1095 76L1130 83L1182 108L1160 171L1111 154L1125 121L1095 115Z"/>
+    <path fill="#132229" d="M1111 154L1161 170L1154 192L1100 178Z"/>
+    <path fill="#b1d85a" d="M1100 78L1129 83L1188 109L1184 117L1100 91Z"/>
+    <path stroke="#18382f" stroke-width="9" d="M1051 79L1055 124M878 84L883 129"/>
+    <!-- Carrocería -->
+    <path fill="url(#pintura)" stroke="#12362b" stroke-width="6" d="M545 150Q795 118 1020 144Q1088 149 1092 216L1093 354L1051 400L682 425Q643 325 546 324Z"/>
+    <path fill="#d6f375" d="M596 152Q898 114 1050 155L1035 165Q804 138 596 170Z"/>
+    <path fill="url(#casco)" d="M662 190L995 186L969 310L685 364L667 322Z"/>
+    <path fill="url(#dorado)" d="M660 180L1035 178L1010 203L665 211Z"/>
+    <path fill="#0d2c2c" d="M1024 194H1071L1075 315L978 329L997 206Z"/>
+    <path stroke="#44605d" stroke-width="6" d="M1004 222H1063M1000 241H1063M997 260H1063M992 279H1063M989 298H1063"/>
+    <path fill="#70c842" d="M705 357L1040 296L962 333L713 384Z"/>
+    <path fill="#15392a" d="M708 399L952 337L1059 333L1026 371L720 422Z"/>
+    <path fill="#0b2630" d="M882 355H992L943 378H863Z"/>
+    <path fill="url(#metal)" d="M1066 323H1097V381H1066Z"/>
+    <rect x="1068" y="331" width="25" height="38" rx="5" fill="#f83a23"/>
+    <rect x="1071" y="335" width="19" height="8" fill="#ffc888"/>
+    <!-- Cabina panorámica y barandilla -->
+    <path fill="#091923" d="M334 111H558L551 306L470 343L348 331Q310 263 334 111Z"/>
+    <path fill="url(#cristal)" d="M351 143L509 139L505 286L433 311L348 289Q328 253 351 143Z"/>
+    <path fill="#092331" d="M465 277L467 231Q468 214 481 213L496 220L493 283L446 298L428 276Z"/>
+    <path stroke="#0e2e39" stroke-width="8" fill="none" d="M384 292L398 252M378 240L413 261"/>
+    <path fill="#9ee2f9" opacity=".36" d="M351 144H457L339 251Q338 208 351 144ZM476 143H504L345 277L341 265Z"/>
+    <path fill="#e9edf4" d="M326 240Q328 172 341 139L349 138L334 242Z"/>
+    <path fill="#16242d" d="M379 137H396L394 313H381Z"/>
+    <path fill="url(#pintura)" d="M314 125L333 95Q404 78 552 99L570 131L477 125L362 137Z"/>
+    <path stroke="#fbe79c" stroke-width="6" d="M321 119L337 96Q443 76 552 98"/>
+    <path fill="#1b2f33" d="M372 132H520V144H372Z"/>
+    <path fill="#fcbe36" d="M373 125H516V131H373Z"/>
+    <path fill="#132731" d="M374 91V80H416V91Z"/>
+    <rect x="380" y="57" width="30" height="24" rx="7" fill="#ff8e0b"/>
+    <rect x="384" y="60" width="16" height="18" rx="4" fill="#ffec83"/>
+    <path fill="none" stroke="#20303b" stroke-width="7" d="M360 153L296 169L295 190"/>
+    <rect x="282" y="181" width="23" height="51" rx="7" fill="url(#metal)" stroke="#0d2332" stroke-width="4"/>
+    <path fill="url(#pintura)" d="M321 286L429 308L519 287L505 342L373 357L328 341Z"/>
+    <path fill="#17212c" d="M309 342L461 334L422 365H310Z"/>
+    <path fill="#fffcce" d="M320 120L353 116L350 137L317 139ZM327 301L357 305L351 322L328 321Z"/>
+    <path fill="url(#pintura)" stroke="#2e4531" stroke-width="5" d="M529 142L581 126L654 145L684 336L553 339Z"/>
+    <path fill="#0e3a35" d="M553 164H603L610 299H548Z"/>
+    <path stroke="#b5d360" stroke-width="6" d="M564 171L560 283M594 167L597 286"/>
+    <path fill="#091a24" d="M364 298L431 303L367 496H307Z"/>
+    <path fill="none" stroke="#99a7a0" stroke-width="9" d="M364 302L304 496M428 312L367 496"/>
+    <path stroke="#f5be3d" stroke-width="11" d="M345 351H415M334 391H403M322 432H388M309 476H375"/>
+    <path stroke="#f6c046" stroke-width="7" fill="none" d="M421 320L446 246Q447 232 465 232H519L518 287M643 316L639 208Q638 197 627 197H554V313"/>
+    <path stroke="#ede2c2" stroke-width="4" d="M457 233H515M561 197H628"/>
+    <!-- Guardabarros y ruedas motrices -->
+    <path fill="url(#casco)" stroke="#052d25" stroke-width="8" d="M371 442Q424 262 610 313Q707 347 730 461L683 483L399 473Z"/>
+    <path fill="none" stroke="#9bd659" stroke-width="11" d="M383 424Q456 252 644 334L697 382"/>
+    <path fill="url(#casco)" d="M820 483L883 425Q967 373 1066 427L1116 492L1081 518Z"/>
+    <path fill="none" stroke="#72ab44" stroke-width="10" d="M844 464L884 425Q989 375 1067 428L1101 477"/>
+    <use xlink:href="#rueda" transform="translate(545 495)"/>
+    <use xlink:href="#rueda" transform="translate(973 543) scale(.69)"/>
+    <!-- Cabezal y molinete -->
+    <path fill="url(#pintura)" stroke="#15312b" stroke-width="6" d="M13 590L99 553L143 496L294 393L322 432L284 554L179 606H14Z"/>
+    <path fill="url(#dorado)" d="M6 597L61 567L209 555L173 589L36 607H6Z"/>
+    <path fill="#20353a" d="M31 606H169L270 558L263 578L164 618H24Z"/>
+    <path fill="none" stroke="#74ba38" stroke-width="15" d="M161 474L298 403L326 418"/>
+    <path stroke="#132c33" stroke-width="5" d="M220 540L273 511L282 450" fill="none"/>
+    <g transform="translate(134 426)">
+      <circle r="108" fill="#122331"/>
+      <circle r="95" fill="#23333c" stroke="#e29511" stroke-width="8"/>
+      <circle r="67" fill="#14212a"/>
+      <use xlink:href="#aspa"/><use xlink:href="#aspa" transform="rotate(60)"/>
+      <use xlink:href="#aspa" transform="rotate(120)"/><use xlink:href="#aspa" transform="rotate(180)"/>
+      <use xlink:href="#aspa" transform="rotate(240)"/><use xlink:href="#aspa" transform="rotate(300)"/>
+      <circle r="31" fill="url(#dorado)" stroke="#132b2b" stroke-width="5"/>
+      <circle r="14" fill="#524c32"/>
+    </g>
+  </g>
+</svg>

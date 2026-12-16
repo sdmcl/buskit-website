@@ -111,6 +111,8 @@
     html section .relato[hidden] { display:block !important; margin-top:2rem; }
     .indice { display:none }
   </style></noscript>
+  <link rel="stylesheet" href="../gorbea.css?v=02603d5a5336">
+  <script defer src="../gorbea.js?v=012d9d49f473"></script>
 </head>
 <body data-area="comercio">
   <svg xmlns="http://www.w3.org/2000/svg" class="simbolos" aria-hidden="true">
@@ -302,9 +304,10 @@
     <div class="marco">
       <a href="../"><svg class="ico" aria-hidden="true"><use href="#ant"/></svg> Volver a la portada</a>
       <nav aria-label="Otras divisiones"><a href="../transporte/">Transporte</a><a href="../agro/">Agro</a><a href="../labs/">Labs</a></nav>
-      <span>Desarrollado en la comuna de Gorbea, Chile <svg class="ico" aria-hidden="true"><use href="#pico"/></svg></span>
+      <button class="origin" type="button" aria-label="Desarrollado en la comuna de Gorbea, Chile. Ver el vuelo del avión de Gorbea"><span>Desarrollado en la comuna de Gorbea, Chile <svg class="ico" aria-hidden="true"><use href="#pico"/></svg></span></button>
     </div>
   </footer>
+  <div id="gorbea-relato" role="status"></div>
 
   <script src="../escena.js?v=ebb8a329ed1c"></script>
   <script src="../rubros.js?v=4f04ab2ff4b7"></script>
