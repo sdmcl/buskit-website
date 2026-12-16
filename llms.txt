@@ -1,25 +1,36 @@
 # BUSKIT
 
-> [BUSKIT](https://www.bus-kit.com/) desarrolla software para empresas de buses en Gorbea, La Araucanía, Chile, desde 2007. Las empresas de transporte han vendido más de 60 millones de pasajes a través de BUSKIT. Las animaciones muestran el funcionamiento de la plataforma con datos ilustrativos.
+> [BUSKIT](https://www.bus-kit.com/) desarrolla software en Gorbea, La Araucanía, Chile. Desde 2007 trabaja con empresas de buses. Las empresas de transporte han vendido más de 60 millones de pasajes a través de BUSKIT. Las animaciones y calculadoras usan datos ilustrativos.
+
+## Divisiones
+
+- [BUSKIT Transporte](https://www.bus-kit.com/transporte/) reúne los sistemas para empresas de buses, agencias y pasajeros.
+- [BUSKIT Agro](https://www.bus-kit.com/agro/) desarrolla software agrícola para registrar faenas, controlar maquinaria y calcular el costo por tonelada de cada lote.
+- [BUSKIT Comercio](https://www.bus-kit.com/comercio/) desarrolla software propio de gestión comercial para compras, inventario, ventas, cajas y despachos. Presenta el proyecto de [Ferretería Dimasur](https://www.bus-kit.com/comercio/#dimasur).
+- [BUSKIT Labs](https://www.bus-kit.com/labs/) crea aplicaciones web, móviles y de escritorio, integra sistemas por API y automatiza procesos.
+
+## Contacto
+
+- [Contacto comercial de BUSKIT](https://www.bus-kit.com/#contacto) para elegir una división y conversar por WhatsApp.
 
 ## Sistemas para empresas de transporte
 
-- [Control de flota](https://www.bus-kit.com/#seguimiento) con programación de salidas, seguimiento GPS y manifiestos.
-- [Venta de pasajes](https://www.bus-kit.com/#pasajes) por asiento y tramo en agencias.
-- [Venta a bordo](https://www.bus-kit.com/#venta-a-bordo) desde el terminal KLAP N96 con una caja por bus.
-- [Encomiendas](https://www.bus-kit.com/#encomiendas) con registro de bultos, custodia y entrega.
-- [Convenios](https://www.bus-kit.com/#convenios) para empresas que emiten pasajes para su personal.
-- [Gestión móvil con BUSKIT](https://www.bus-kit.com/#celular) para consultar recaudación y reportes de ventas, vender pasajes, seguir la flota, emitir pasajes por convenio y fotografiar encomiendas desde el celular. La agencia consulta las fotos en la orden de flete.
-- [Desarrollo de software a medida](https://www.bus-kit.com/#a-medida) para empresas de transporte. BUSKIT adapta los procesos, conecta los sistemas existentes y desarrolla reportes y aplicaciones móviles para cada empresa.
-- [Integraciones](https://www.bus-kit.com/#integraciones) con Transbank, recorrido.cl y kupos.cl.
+- [Control de flota](https://www.bus-kit.com/transporte/#seguimiento) con programación de salidas, seguimiento GPS y manifiestos.
+- [Venta de pasajes](https://www.bus-kit.com/transporte/#pasajes) por asiento y tramo en agencias.
+- [Venta a bordo](https://www.bus-kit.com/transporte/#venta-a-bordo) desde el terminal KLAP N96 con una caja por bus.
+- [Encomiendas](https://www.bus-kit.com/transporte/#encomiendas) con registro de bultos, custodia y entrega.
+- [Convenios](https://www.bus-kit.com/transporte/#convenios) para empresas que emiten pasajes para su personal.
+- [Gestión móvil con BUSKIT](https://www.bus-kit.com/transporte/#celular) para consultar recaudación y reportes de ventas, vender pasajes, seguir la flota, emitir pasajes por convenio y fotografiar encomiendas desde el celular. La agencia consulta las fotos en la orden de flete.
+- [Desarrollo de software a medida](https://www.bus-kit.com/transporte/#a-medida) para empresas de transporte. BUSKIT adapta los procesos, conecta los sistemas existentes y desarrolla reportes y aplicaciones móviles para cada empresa.
+- [Integraciones](https://www.bus-kit.com/transporte/#integraciones) con Transbank, recorrido.cl y kupos.cl.
 
 ## Seguimiento para pasajeros
 
-- [¿Dónde viene mi bus?](https://www.bus-kit.com/#donde-viene-mi-bus) explica cómo consultar la ubicación del bus y la llegada estimada al paradero.
+- [¿Dónde viene mi bus?](https://www.bus-kit.com/transporte/#donde-viene-mi-bus) explica cómo consultar la ubicación del bus y la llegada estimada al paradero.
 - [Seguimiento de ETM](https://seguimiento.etm.cl/) es el portal de consulta para pasajeros de ETM. El pasajero ingresa los datos de su boleto directamente en el portal.
 
-## Empresa
+## Empresa y contacto de transporte
 
-- [Trayectoria de BUSKIT](https://www.bus-kit.com/#about)
-- [Preguntas frecuentes](https://www.bus-kit.com/#preguntas)
-- [Contacto comercial por WhatsApp](https://www.bus-kit.com/#contact) para empresas de transporte. Abre el chat de BUSKIT desde la web o escanea el código QR con tu celular. Para comprar, cambiar o devolver un pasaje, contacta a la empresa de transporte o al portal de venta.
+- [Trayectoria de BUSKIT](https://www.bus-kit.com/transporte/#about)
+- [Preguntas frecuentes](https://www.bus-kit.com/transporte/#preguntas)
+- [Contacto comercial por WhatsApp](https://www.bus-kit.com/transporte/#contact) para empresas de transporte. Abre el chat de BUSKIT desde la web o escanea el código QR con tu celular. Para comprar, cambiar o devolver un pasaje, contacta a la empresa de transporte o al portal de venta.

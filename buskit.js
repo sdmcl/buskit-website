@@ -129,7 +129,7 @@ const siteMotion = (() => {
         <div class="cv-lid">
           <div class="cv-screen">
             <div class="cv-head">
-              <img src="assets/marca.svg" alt="">
+              <img src="../assets/marca.svg" alt="">
               <span>${icon('company')}Portal empresa</span>
             </div>
             <div class="cv-trip">
@@ -152,12 +152,12 @@ const siteMotion = (() => {
       </div>
       <div class="cv-pass">
         <div class="cv-printed">
-          <img src="assets/grabado-sur.svg" alt="">
-          <img src="assets/buskit-logo.svg" alt="">
+          <img src="../assets/grabado-sur.svg" alt="">
+          <img src="../assets/buskit-logo.svg" alt="">
           <strong>Puerto Montt ${icon('next')} Santiago</strong>
           <span>Paula Silva · 08:30</span>
         </div>
-        <div class="cv-number">Asiento<b>09</b><img src="assets/folio-09.svg" alt=""></div>
+        <div class="cv-number">Asiento<b>09</b><img src="../assets/folio-09.svg" alt=""></div>
       </div>
     </div>`;
 
@@ -479,7 +479,7 @@ const siteMotion = (() => {
         <div class="n96-display">
           <div class="n96-sales">
             <div class="phone-top">
-              <img src="assets/marca.svg" alt="">
+              <img src="../assets/marca.svg" alt="">
               <span>A bordo</span>
             </div>
             <div class="travel-heading">
@@ -535,7 +535,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
   const reduced = siteMotion;
   const modal = document.querySelector('.tour');
   const icon = name => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
-  const mark = '<img class="fd-mark" src="assets/marca.svg" alt="BUSKIT">';
+  const mark = '<img class="fd-mark" src="../assets/marca.svg" alt="BUSKIT">';
   const status = `<div class="fd-status" aria-hidden="true">14:08
     <svg viewBox="0 0 50 16" fill="none" stroke="currentColor"><path d="M2 13V10M7 13V8M12 13V5M17 13V2" stroke-width="3"/>
       <rect x="24" y="2" rx="3" width="22" height="11"/><path stroke-width="6" d="M26 7.5h15"/><path d="M48 5v5"/></svg></div>`;
@@ -569,7 +569,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
     <g id="fd-gps"><circle r="29" fill="#55edd8" opacity=".24"/><circle r="19" fill="#50e9d9"/>
       <use href="#i-bus" x="-12" y="-12" width="24" height="24" fill="none" stroke="#062c3b" stroke-width="2"/></g>
   </svg>`;
-  const parcel = '<img src="assets/encomiendas-buskit.webp" loading="lazy" alt="Bulto con etiqueta en la agencia">';
+  const parcel = '<img src="../assets/encomiendas-buskit.webp" loading="lazy" alt="Bulto con etiqueta en la agencia">';
   const scenes = {
     management: [
       `${tag('brief', 'Gerencia')}${heading('Recaudación de hoy', '<span id="fd-money">$4.860.000</span>')}
@@ -855,15 +855,15 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
         <div class="cx-desk">
           <div class="cx-stand"></div>
           <div class="cx-monitor">
-            <img src="assets/marca.svg" alt="">
+            <img src="../assets/marca.svg" alt="">
             <div class="cx-seats">${seats}</div>
             <div class="cx-total"><b>$18.000</b></div>
           </div>
         </div>
         <div class="cx-desk cx-foreground">
           <div class="cx-ticket">
-            <img src="assets/buskit-logo.svg" alt="">
-            <img src="assets/folio-09.svg" alt="">
+            <img src="../assets/buskit-logo.svg" alt="">
+            <img src="../assets/folio-09.svg" alt="">
             <b>09</b>
           </div>
         </div>
@@ -873,7 +873,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
     <div class="cx-stop">
       <div class="cx-model" aria-hidden="true">
         <div class="cx-coach">
-          <img src="assets/perfil-buskit.webp" loading="lazy" width="2172" height="724" alt="">
+          <img src="../assets/perfil-buskit.webp" loading="lazy" width="2172" height="724" alt="">
           <div class="cx-marker">09</div>
         </div>
       </div>
@@ -883,7 +883,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
       <div class="cx-model" aria-hidden="true">
         <div class="cx-fold">
           <div class="cx-leaf">
-            <img src="assets/marca.svg" alt="">
+            <img src="../assets/marca.svg" alt="">
             <svg viewBox="0 0 88 88" fill="none">
               <g stroke-width="7" transform="rotate(-90,44,44)">
                 <circle cx="44" cy="44" r="36" stroke="#35637b"/>
@@ -1059,7 +1059,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
           <use href="#bm-traces" transform="translate(1000 0) scale(-1 1)"/>
         </svg>
         ${modules}
-        <div class="bm-chip"><img src="assets/marca.svg" alt=""></div>
+        <div class="bm-chip"><img src="../assets/marca.svg" alt=""></div>
       </div>
       <div class="bm-projector">${sparks}</div>
       <div class="bm-display">
@@ -1070,7 +1070,7 @@ function connectMobile({ deck, format, occupied, sales, showSale, showCargo }) {
           </div>
           <div class="bm-reception">
             <b>Recepción de encomiendas</b>
-            <div><img src="assets/encomiendas-buskit.webp" loading="lazy" alt="">
+            <div><img src="../assets/encomiendas-buskit.webp" loading="lazy" alt="">
               <div><strong>Envío 024</strong><span>${icon('check')} Foto registrada</span>
                 <span>${icon('check')} Orden actualizada</span></div>
             </div>
@@ -1108,7 +1108,7 @@ const busExterior = (() => {
     </g>`).join('');
   return `
     <defs>
-      <image id="coach-side" href="assets/perfil-buskit.webp" x="17" y="0" width="1086" height="362"/>
+      <image id="coach-side" href="../assets/perfil-buskit.webp" x="17" y="0" width="1086" height="362"/>
       <clipPath id="coach-top"><path d="M0 14H1120V122H225L190 112H0Z"/></clipPath>
       <clipPath id="coach-middle"><path d="M0 111H190L225 121H1120V248H0Z"/></clipPath>
       <clipPath id="coach-bottom"><rect y="247" width="1120" height="115"/></clipPath>
@@ -2933,7 +2933,7 @@ function createSouthernEffects(ctx, invalidate) {
   const tren = createTrenCautin(ctx);
   const launch = new Image();
   launch.onload = invalidate;
-  launch.src = 'assets/lancha-puerto-montt.svg';
+  launch.src = '../assets/lancha-puerto-montt.svg';
 
   // Deja fuera los muelles, los mástiles y las embarcaciones amarradas.
   const bay = new Path2D('M1188 205H1620L1580 278H1460L1444 245H1435V232H1423V241H1387V230H1374V240L1349 248 1306 242 1282 223H1247L1240 230H1188Z');
@@ -3471,7 +3471,7 @@ function createNatales(ctx, invalidate) {
   const aurora = createAurora(ctx);
   const natalio = new Image();
   natalio.onload = invalidate;
-  natalio.src = 'assets/natalio.webp';
+  natalio.src = '../assets/natalio.webp';
 
   const head = new Path2D('M145 0H330V179Q262 202 200 184L145 122Z');
   const arm = new Path2D('M0 125H140L154 256Q168 306 136 323L0 335Z');
@@ -5032,32 +5032,32 @@ function createAlma(ctx) {
     {
       name: 'Salida', title: 'Antes de salir', tag: 'Programación',
       text: 'Tráfico asigna el bus y la tripulación para salir de Puerto Montt rumbo a Santiago, con escala en Temuco.',
-      image: 'assets/los-lagos.webp', target: 'programacion', seconds: 8
+      image: '../assets/los-lagos.webp', target: 'programacion', seconds: 8
     },
     {
       name: 'Boletería', title: 'En la boletería', tag: 'Venta de pasajes',
       text: 'La agencia confirma el asiento 09. El pasaje queda asociado al tramo y a la caja del turno.',
-      image: 'assets/agencia-bus.webp', target: 'pasajes', seconds: 9, model: '#pasajes .ticket'
+      image: '../assets/agencia-bus.webp', target: 'pasajes', seconds: 9, model: '#pasajes .ticket'
     },
     {
       name: 'Bodega', title: 'En la bodega', tag: 'Encomiendas',
       text: 'El equipo registra el bulto 024, lo etiqueta y lo incorpora al manifiesto de carga. En destino pueden comprobar quién lo recibió.',
-      image: 'assets/encomiendas-buskit.webp', target: 'encomiendas', seconds: 10, model: '#encomiendas .parcel-show'
+      image: '../assets/encomiendas-buskit.webp', target: 'encomiendas', seconds: 10, model: '#encomiendas .parcel-show'
     },
     {
       name: 'Paradero', title: 'En el paradero', tag: 'Seguimiento para pasajeros',
       text: 'Con el QR de su boleto, el pasajero ve dónde viene el bus y cuánto falta para que llegue a su parada.',
-      image: 'assets/paradero-etm.webp', target: 'donde-viene-mi-bus', seconds: 10, model: '.passenger .boarding'
+      image: '../assets/paradero-etm.webp', target: 'donde-viene-mi-bus', seconds: 10, model: '.passenger .boarding'
     },
     {
       name: 'A bordo', title: 'A bordo', tag: 'Venta con KLAP',
       text: 'La tripulación consulta los asientos libres, cobra el pasaje y entrega el boleto desde el terminal KLAP N96.',
-      image: 'assets/ruta-temuco.webp', target: 'venta-a-bordo', seconds: 9, model: '#venta-a-bordo .klap-show'
+      image: '../assets/ruta-temuco.webp', target: 'venta-a-bordo', seconds: 9, model: '#venta-a-bordo .klap-show'
     },
     {
       name: 'En ruta', title: 'En carretera', tag: 'Control de flota',
       text: 'El equipo de tráfico sigue el bus por GPS desde Puerto Montt, verifica la parada en Temuco y confirma la llegada a Santiago.',
-      image: 'assets/buskit-en-ruta.webp', target: 'seguimiento', seconds: 11, model: '.fleet .map'
+      image: '../assets/buskit-en-ruta.webp', target: 'seguimiento', seconds: 11, model: '.fleet .map'
     }
   ];
   const number = n => String(n).padStart(2,'0');
@@ -5125,7 +5125,7 @@ function createAlma(ctx) {
     const background = new Image();
     background.alt = '';
     background.className = 'story-view';
-    background.src = chapter.model ? chapter.image : 'assets/ruta-puerto-montt.webp';
+    background.src = chapter.model ? chapter.image : '../assets/ruta-puerto-montt.webp';
     layer.append(background);
     const exhibit = document.createElement('div');
     exhibit.className = 'exhibit';
