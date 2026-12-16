@@ -287,7 +287,9 @@ function crearEscenario(){
   }
   // Mismo perfil de la unidad Marcopolo que circula en bus-kit.com.
   const perfilBus=new Path2D('M1064 680Q1055 647 1062 589L1075 485Q1090 416 1108 390Q1128 356 1247 349L1338 348L1729 409Q1747 412 1749 464L1753 645L1708 659Q1700 685 1675 676Q1661 693 1635 674L1449 692Q1438 715 1392 701Q1370 728 1338 705L1212 702Q1111 707 1064 680Z')
-  const ruedas=[[1361,671,20,34],[1422,662,19,34],[1657,642,11,25],[1693,633,12,25]]
+  // Avance en píxeles de la foto por segundo. Incluso a 15 fps los huecos
+  // de las llantas recorren menos de medio intervalo entre dos cuadros.
+  const avanceCalzada=208
   const ciudadCian='36,229,233'
   function carretera(t){
     ctx.save()
@@ -316,7 +318,7 @@ function crearEscenario(){
       }
       for(let k=0;k<440;k++){
         const [u,v,r,b,e]=puntos[k+40]
-        const f=(u+t*(j?.27:.083))%1
+        const f=(u+t*(j?avanceCalzada/ancho:.083))%1
         const X=inicio+ancho*f,Y=curva(X)+(v-.5)*(j?49:14)+(b-.5)*27*e**3
         const a=limitar(5*f)*limitar((1-f)*6)*(.4+.46*r)
         if(k%8===0)chispa(X,Y,j?2.2:1.2,ciudadCian,a)
@@ -329,7 +331,8 @@ function crearEscenario(){
     carretera(t)
     if(!listo(fotos[7]))return
     // El movimiento lento de cámara es independiente de los ejes y la suspensión.
-    const offset=(celular?.64:1)*(47*cos(.63*t)+21*cos(.3*t+.6))
+    const camara=47*cos(.63*t)+21*cos(.3*t+.6)
+    const offset=(celular?.64:1)*camara
     const anchura=(celular?.998:1.052)-offset*.00063
     ctx.save()
     ctx.translate((celular?1378:1370)+offset,690-offset*.128+sin(8.2*t)*.9+sin(4.2*t)*.8)
@@ -352,20 +355,15 @@ function crearEscenario(){
     ctx.save()
     ctx.clip(perfilBus)
     ctx.drawImage(fotos[7],0,0,1817,866)
+    // Los cuatro ejes comparten el recorrido en el plano de la foto. Al
+    // girar el celular cambia el encuadre, pero se conserva el ángulo.
+    const ruedas=window.llantasBus
+    const recorrido=avanceCalzada*t-camara
+    ruedas?.pintar(ctx,ruedas.recta,-recorrido/ruedas.recta[0].radio)
     const frente=1290+680*sin(.4*t)
     const brillo=ctx.createLinearGradient(frente-114,500,frente+105,580)
     brillo.addColorStop(0,'#b1edff00');brillo.addColorStop(.45,'#c2f3ff18');brillo.addColorStop(1,'#b1edff00')
     ctx.fillStyle=brillo;ctx.fillRect(1040,300,740,410)
-    for(const [x,y,rx,ry] of ruedas){
-      ctx.save()
-      ctx.translate(x,y);ctx.scale(rx,ry)
-      ctx.beginPath();ctx.arc(0,0,.814,0,vuelta);ctx.clip()
-      ctx.rotate(-t*9)
-      ctx.scale(1/rx,1/ry);ctx.translate(-x,-y)
-      ctx.drawImage(fotos[7],0,0,1817,866)
-      ctx.restore()
-      luz(x-1,y-ry*.5,rx*.86,ry*.5,'182,210,255',.15)
-    }
     ctx.restore()
     ctx.globalCompositeOperation='lighter'
     for(const [x,y] of [[1068,664],[1220,679]]){

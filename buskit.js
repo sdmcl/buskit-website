@@ -4368,6 +4368,8 @@ function createAlma(ctx) {
   const mobile = matchMedia('(max-width: 46rem)');
   const tour = document.querySelector('.tour');
 
+  // Si el recurso de las llantas no llega, la foto original sigue en movimiento.
+  const rims = window.llantasBus;
   // Coordenadas de diseño por paisaje. El eje de avance sigue la pendiente
   // del carril. La pintura se proyecta dentro de un contorno vectorial cerrado.
   const profiles = {
@@ -4376,7 +4378,7 @@ function createAlma(ctx) {
       nose: [1155,690], slope: .39, travel: [248,130], lamps: [[1086,657],[1217,675]],
       roof: [1320,371], contact: [1592,539],
       lines: 'M1128 411Q1178 426 1264 416L1606 361M1098 494Q1174 513 1244 503L1598 407Q1608 404 1606 367M1084 594Q1156 626 1235 602Q1238 510 1265 421Q1272 391 1327 390L1591 354M1081 626Q1126 704 1259 629M1258 668L1300 591L1606 480M1307 560L1350 473Q1383 451 1594 409M1326 521L1556 459',
-      wheels: [[1324,638,17,31],[1372,616,15,27],[1536,549,10,21],[1560,541,9,20]],
+      wheels: rims?.lago || [],
       beam: [1050,1620],
       road: 'M1610 522C1468 586 1355 647 1160 694C973 732 938 830 744 830S428 743 208 913',
       near: 'M1609 522C1393 629 1290 662 1152 689C991 716 916 667 760 859'
@@ -4386,7 +4388,7 @@ function createAlma(ctx) {
       nose: [1010,726], slope: .32, travel: [275,45], lamps: [[938,698],[1072,713]],
       roof: [1214,428], contact: [1440,620],
       lines: 'M970 468L1106 469L1446 427M945 547Q1012 564 1086 555L1141 516L1100 526M936 632Q1003 662 1085 645Q1081 534 1107 470Q1116 447 1168 451L1432 422M936 672Q1000 731 1109 663M1106 705L1142 638L1452 559M1151 610L1191 526Q1262 502 1447 477M1170 569L1406 528',
-      wheels: [[1170,688,15,24],[1217,671,13,23],[1384,623,9,19],[1410,616,9,18]],
+      wheels: rims?.curva || [],
       beam: [916,1475],
       road: 'M1455 583C1268 647 1151 691 1003 731C843 769 813 855 652 844S362 709 164 920',
       near: 'M1455 583C1253 658 1168 681 1007 724C817 768 772 678 590 896'
@@ -4396,7 +4398,7 @@ function createAlma(ctx) {
       nose: [1157,708], slope: .126, travel: [223,153], lamps: [[1068,664],[1220,679]],
       roof: [1383,356], contact: [1740,649],
       lines: 'M1109 389L1271 377L1746 420M1074 480Q1156 494 1249 475L1265 439L1320 438M1065 594Q1163 610 1245 594Q1248 458 1275 378Q1285 348 1349 368L1743 418M1061 637Q1118 706 1279 622M1280 674L1326 595L1754 580M1335 566L1385 466Q1444 447 1746 479M1364 519L1688 528',
-      wheels: [[1361,671,20,34],[1422,662,19,34],[1657,642,11,25],[1693,633,12,25]],
+      wheels: rims?.recta || [],
       beam: [1040,1760],
       road: 'M1775 642C1480 670 1311 704 1148 706C971 715 821 836 680 821S363 736 160 898',
       near: 'M1767 641C1490 673 1333 697 1145 704C965 705 880 685 688 885'
@@ -4494,9 +4496,10 @@ function createAlma(ctx) {
         });
       }
     }
-    for (const [cx, cy, rx, ry] of layer.wheels) {
+    for (const {x, y, rx, ry, pendiente} of layer.wheels) {
       for (let angle = 0; angle < Math.PI * 2; angle += .115) {
-        layer.edges.push({ x: cx + rx * Math.cos(angle), y: cy + ry * Math.sin(angle) });
+        const dx = rx * Math.cos(angle);
+        layer.edges.push({ x: x + dx, y: y + ry * Math.sin(angle) + dx * pendiente });
       }
     }
     layer.hills = sample(layer.curve);
@@ -4576,17 +4579,7 @@ function createAlma(ctx) {
       c.save();
       c.clip(mask);
       c.drawImage(bus.image,0,0);
-      for (const [cx,cy,rx,ry] of bus.wheels) {
-        c.save();
-        c.translate(cx,cy);
-        c.scale(rx,ry);
-        c.beginPath();
-        c.arc(0,0,.83,0,2*Math.PI);
-        c.clip();
-        c.rotate(-fraction*12);
-        c.drawImage(bus.image,cx-rx,cy-ry,rx*2,ry*2,-1,-1,2,2);
-        c.restore();
-      }
+      rims?.pintar(c, bus.wheels, -fraction * 12);
       c.restore();
       c.globalCompositeOperation = 'lighter';
       for (const [lx,ly] of bus.lamps) spark(lx,ly,24,.54,c);
@@ -4731,8 +4724,8 @@ function createAlma(ctx) {
     ctx.globalAlpha = alpha;
     pool(x + dx * .48, y + dy * .47, dx * .78, 48, heading, '#00050aff');
     pool(x + dx * .44, y + dy * .42, dx * .64, 24, heading, '#010407ef');
-    for (const [cx, cy, rx, ry] of layer.wheels) {
-      pool(cx, cy + ry, rx * 2.4, 10, heading, '#00040afa');
+    for (const rueda of layer.wheels) {
+      pool(rueda.x, rueda.y + rueda.radio, rueda.rx * 3.1, 10, heading, '#00040afa');
     }
     ctx.globalCompositeOperation = 'lighter';
     for (const [lx, ly] of layer.lamps) {
@@ -4742,26 +4735,6 @@ function createAlma(ctx) {
     }
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
-  }
-
-  function wheel(cx, cy, rx, ry, angle) {
-    // En coordenadas circulares gira solo la llanta. La luz del metal no gira.
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.scale(rx / ry, 1);
-    ctx.beginPath();
-    ctx.arc(0, 0, ry * .78, 0, Math.PI * 2);
-    ctx.clip();
-    ctx.rotate(angle);
-    ctx.drawImage(layer.image, cx - rx, cy - ry, rx * 2, ry * 2, -ry, -ry, ry * 2, ry * 2);
-    ctx.rotate(-angle);
-    const sheen = ctx.createLinearGradient(0, -ry, 0, ry);
-    sheen.addColorStop(0, '#efffff80');
-    sheen.addColorStop(.47, '#709ecc00');
-    sheen.addColorStop(1, '#0116277a');
-    ctx.fillStyle = sheen;
-    ctx.fillRect(-ry, -ry, ry * 2, ry * 2);
-    ctx.restore();
   }
 
   function body(time, angle, split) {
@@ -4785,11 +4758,11 @@ function createAlma(ctx) {
     } else {
       ctx.drawImage(layer.image, 0, 0);
     }
+    rims?.pintar(ctx, layer.wheels, angle);
     if (layer.night) {
       ctx.fillStyle = 'rgba(15, 43, 91, .19)';
       ctx.fillRect(left, 300, span, 450);
     }
-    for (const axle of layer.wheels) wheel(...axle, angle);
     // Reflejo en movimiento sobre la carrocería.
     const x = left - 150 + (span + 450) * ((time / 4.7) % 1);
     const reflection = ctx.createLinearGradient(x - 80, 360, x + 40, 409);
@@ -4875,8 +4848,10 @@ function createAlma(ctx) {
     const y = frontY * (1 - scale) - drift * layer.slope;
     const lift = y + suspension;
     // Integra el avance sobre el radio proyectado de la rueda delantera.
-    const angle = -Math.hypot(1, layer.slope) * (far - end) * 1.38 * Math.log(1.38 / depth)
-      / (.48 * layer.wheels[0][3] * maxScale);
+    const angle = layer.wheels.length
+      ? -Math.hypot(1, layer.slope) * (far - end) * 1.38 * Math.log(1.38 / depth)
+        / (.48 * layer.wheels[0].radio * maxScale)
+      : 0;
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     drawLandscape(time);

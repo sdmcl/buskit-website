@@ -111,6 +111,9 @@ body:has(dialog[open]){overflow:hidden}
 .vista img+img{position:absolute;inset:0 6% auto auto;width:50%;height:79%;object-fit:contain}
 .vista:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#061f30,transparent 58%)}
 .vista+.ficha{padding-top:6px}
+[data-tema="origen"] .vista{height:auto;aspect-ratio:1080/514}
+[data-tema="origen"] .vista:after{background:linear-gradient(0deg,#061f30,transparent 5%)}
+[data-tema="origen"] .ficha{padding-top:clamp(14px,2vw,22px)}
 .ficha .linea{color:var(--luz);font-size:16px}
 .ficha .linea .ico{color:inherit}
 .ficha h2{font-size:clamp(32px,3.5vw,50px);line-height:1.03;letter-spacing:-.058em;margin:.46em 0 .42em;font-weight:650}

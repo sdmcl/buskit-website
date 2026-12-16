@@ -187,8 +187,8 @@
     const v=vistas[i]
     return '<a class="proyecto" href="'+ruta(i)+(i===3?'#dimasur':'')+'"><img alt="" src="assets/'+v.imagen+'.webp"><span>'+sub+'</span><strong>'+caption+'</strong>'+icono('arriba')+'</a>'
   }
-  function plantilla(i,tema,imagen,icon,subtitle,title,html){
-    let bloque=imagen?'<div class="vista"><img alt="" src="assets/'+imagen+'.webp">'+(i===4?'<img alt="" src="assets/cubo.webp">':'')+'</div>':''
+  function plantilla(i,tema,imagen,icon,subtitle,title,html,alt=''){
+    let bloque=imagen?'<div class="vista"><img alt="'+alt+'" src="assets/'+imagen+'.webp">'+(i===4?'<img alt="" src="assets/cubo.webp">':'')+'</div>':''
     bloque+='<div class="ficha"><p class="linea">'+icono(icon)+subtitle+'</p><h2 id="vtitulo">'+title+'</h2>'+html+'</div>'
     ventana.style.setProperty('--luz',vistas[i].color)
     detalle.innerHTML=bloque
@@ -205,8 +205,9 @@
       plantilla(0,tema,'lago','capas','Nuestra empresa','Ingeniería desde el sur de Chile.',
        '<p>En BUSKIT desarrollamos software desde 2007. Comenzamos junto a empresas de buses, conectando agencias, tripulaciones y pasajeros.</p><p>Con más de 60 millones de pasajes vendidos a través de BUSKIT, llevamos esa experiencia al agro, al comercio y a los proyectos a medida de Labs.</p><div class="botonera">'+link('Ver proyectos','proyectos')+'<button class="enlace" data-info="contacto-0">Hablemos '+icono('arriba')+'</button></div>')
     }else if(tema==='origen'){
-      plantilla(0,tema,'agro','pico','Gorbea, La Araucanía','Aquí nace BUSKIT.',
-        '<p>Desde la comuna de Gorbea, en el sur de Chile, diseñamos software junto a las personas que lo usan en terreno, en la oficina y en la ruta.</p><div class="botonera">'+link('Conoce BUSKIT','empresa')+'</div>')
+      plantilla(0,tema,'gorbea','pico','Gorbea, La Araucanía','Aquí nace BUSKIT.',
+        '<p>Desde la comuna de Gorbea, en el sur de Chile, diseñamos software junto a las personas que lo usan en terreno, en la oficina y en la ruta.</p><div class="botonera">'+link('Conoce BUSKIT','empresa')+'</div>',
+        'Ilustración de Gorbea al atardecer, con la estación y el avión 488 en la plaza Reinaldo Müller.')
     }else if(tema.startsWith('contacto')){
       const id=tema.includes('-')?Number(tema.split('-')[1]):activo
       plantilla(id,tema,'','whatsapp','Contacto','Hablemos.',
